@@ -1,0 +1,66 @@
+# Very Ominous InDividual: notes for working in this repo
+
+A monochrome 2D platformer where light burns you and darkness heals. Made for Godot Wild Jam #69
+(May 2024; theme "Void", wildcards "Give Me a Minute": cooldown timers, and "Memory Lane": an
+earlier part of the game near the end). The project has a Web export preset. Current milestone:
+none chosen yet; the queue is in [ROADMAP.md](ROADMAP.md), the owner's open questions in
+[QUESTIONS.md](QUESTIONS.md).
+
+## How it plays
+
+- Standing in light drains health (by how bright the player's spot is); in the dark it refills.
+  Death returns you to the last checkpoint.
+- Floor buttons, held by the player, a box or a spider, toggle lamps. Boxes can be grabbed and
+  thrown at spiders.
+- Double jump and dash are picked up on the way. Jump and dash have cooldowns; dash costs health.
+- Four levers turn off the four lamps of the starting corridor, which opens the way left to the
+  void: the ending.
+- Finishing once starts New Game+ (one more jump and dash, a key to return to the checkpoint, an
+  in-game timer toggle). It lasts until the game is closed: nothing is saved.
+
+## Where things are
+
+- `stats.gd`: the only autoload (`Stats`): run state and every global signal.
+- `Scenes/world.tscn` + `world.gd`: the game. The map is eight chunks (`world_1.tscn` to
+  `world_8.tscn`), loaded and freed by `loadder.tscn` triggers at positions fixed in `world.gd`.
+  `world_1` is the start hub and the ending.
+- `Scenes/player.gd`: movement, and light detection (a SubViewport read back every frame).
+- `Scenes/main_menu.tscn` is the main scene; `controls.gd` (root) is the Controls screen's script.
+- `Scenes/debug_room.tscn`: a test room, not reachable from the menu.
+- No `config/version` yet.
+
+## Running Godot
+
+- Godot 4.8 (Steam build), not on PATH:
+  `G:\SteamLibrary\steamapps\common\Godot Engine\godot.windows.opt.tools.64.exe`.
+  From Git Bash, use `"/g/SteamLibrary/steamapps/common/Godot Engine/godot.windows.opt.tools.64.exe"`.
+- **Run Godot from bash only**, with `--log-file <path under build/>` and a timeout.
+- The project is still marked 4.4. It imports and runs on 4.8, which rewrites the `.import` files
+  (N10): don't commit those rewrites with other work.
+- Never kill Godot processes you didn't start. Check visual work with a windowed screenshot.
+
+## Tests
+
+None yet (N8 adds them, with `wimi_test`). Then:
+
+```
+bash addons/wimi_test/run_tests.sh                 # import + compile check + every suite
+bash addons/wimi_test/run_tests.sh --test=<name>   # one suite
+```
+
+## Shared modules
+
+None installed. They come from `J:\GitHub Repositories\wimi-components`:
+
+```
+bash ../wimi-components/tools/wimi.sh status .
+bash ../wimi-components/tools/wimi.sh install . wimi_x
+```
+
+## Rules
+
+- No Python. Use GDScript, bash, awk, sed or PowerShell.
+- Every third-party asset or addon is listed with its licence in `CREDITS.md` (N11 creates it).
+  The in-game Credits screen names the authors today.
+- Git: commit and push finished, tested work to `main` without asking; ask first for experimental
+  changes.

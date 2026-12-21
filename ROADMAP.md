@@ -1,0 +1,197 @@
+# Roadmap
+
+What is planned for Very Ominous InDividual, roughly in order. This file is updated as items land.
+
+## Done
+
+- The Godot Wild Jam #69 game (May 2024), moved to Godot 4.4 (May 2025).
+
+## Now
+
+What's waiting on you, then the work queue, ranked in tiers A to E.
+
+Built items' notes are kept in [docs/roadmap-built.md](docs/roadmap-built.md), in this file's
+order: each leaves a one-line stub here that links to them.
+
+Size: **S** is up to a day, **M** a few days, **L** a week or more.
+
+### Waiting on you
+The questions for you are in [QUESTIONS.md](QUESTIONS.md). Answer there. **The ranking below is a
+first draft: nothing is started until you've ranked it.**
+
+### Work queue (drafted 21 December 2026, not yet ranked by you)
+Work goes **top to bottom, one task at a time**. Claude's agents and Codex's tasks count
+together. An item that touches the same systems as one in flight, or builds on one, waits for it.
+Fixes and improvements come first; new features come last.
+
+**Claiming.** Before starting an item, add `(being built: <name>)` to its line under **Open
+items**, commit and push. Skip items already marked.
+
+**The version** (project.godot's `application/config/version`, added by N10) goes up with every
+landing on main: a new feature raises the middle number and sets the last to 0; a fix or a small
+change raises the last. Docs-only and test-only changes don't bump.
+
+**Effort follows size.**
+- **Small changes get a low-effort build** (S items, or a change kept to one or two systems):
+  make the change, run the tests that cover it, update the item here, commit, and report.
+- **Bigger items** (L, or ones that reach across many systems) are reviewed before they're
+  reported.
+- **A fresh agent for each item,** briefed with the item's text, the files and systems it
+  touches, the items it must not do or make harder, these rules, and what to report.
+
+#### Open items
+The queue at a glance, in its order.
+
+**Tier A**
+- N1 (M) - the whole game is playable on a controller
+- N2 (S) - walking between areas stops filling the log with physics errors
+- N3 (M) - the same cooldowns and light damage on every monitor
+- N4 (S) - a pause menu, so a run can be left
+- N5 (S) - the final time is right
+- N6 (S) - a second thing on a button doesn't undo it
+- N7 (M) - light detection costs less per frame
+
+**Tier B**
+- N8 (M) - automated tests
+- N9 (S) - clearer effects when the player is getting hurt
+- N10 (S) - the project moves to Godot 4.8
+- N11 (S) - credits and licences in a file
+- N12 (S) - leftover files out of the repo and the build
+
+**Tier C**
+- N13 (M) - a UI that is easier to use and looks better (after N1, N4)
+- N14 (M) - volume and fullscreen settings that are kept (after N4)
+
+**Tier D**
+- N15 (S) - New Game+ is still there after closing the game
+
+**Tier E**
+
+#### Added, by date
+
+**Added 21 December 2026:** the first survey of the project (read through, then run on Godot 4.8
+in a scratch copy), as N1 to N8, N10 to N12, N14 and N15. Your request of the same day from the
+dashboard became N9 (the hurt effects) and N13 (the UI).
+
+#### A. Top priority: performance, bugs and broken controls
+
+- <a id="n1"></a>N1. **The whole game is playable on a controller (M).** Added 21 December 2026, from
+  the survey.
+  - `left`, `right`, `jump`, `dash`, `grab` and `respawn` have no controller binding at all.
+  - Controls, Credits and the ending screen focus no button, so a controller can't leave them
+    (checked: d-pad and A do nothing there).
+  - Prompts and the Controls screen name only keys.
+  - `wimi_input` for the device in use and its prompts.
+  - **Done when:** a run from the menu to the ending, and back to the menu, needs no keyboard.
+
+- <a id="n2"></a>N2. **Walking between areas stops filling the log with physics errors (S).** Added 21
+  December 2026, from the survey.
+  - The chunk triggers add areas during a physics callback: "Can't change this state while
+    flushing queries", 90 errors in three loads. The ending changes scene the same way ("Removing
+    a CollisionObject node during a physics callback").
+  - Defer both.
+  - **Done when:** crossing every trigger and reaching the ending logs no error.
+
+- <a id="n3"></a>N3. **The same cooldowns and light damage on every monitor (M).** Added 21 December
+  2026, from the survey.
+  - Jump cooldown (35), dash cooldown (100), light damage and healing all count rendered frames.
+    A full health bar under one lamp lasted 123 frames: about 2 s at 60 Hz, 0.85 s at 144 Hz.
+  - Move them to seconds or the physics tick, keeping the 60 Hz feel.
+  - **Done when:** the numbers are the same at 30, 60 and 144 frames a second.
+
+- <a id="n4"></a>N4. **A pause menu, so a run can be left (S).** Added 21 December 2026, from the
+  survey.
+  - Nothing answers Esc or Start during a run: the only way out is closing the window. Returning
+    to a checkpoint exists only in New Game+, so a player stuck in the first run has no way back.
+  - Pause with Continue and Main Menu, on keyboard and pad.
+  - **Done when:** a run can be paused, resumed and left from either.
+
+- <a id="n5"></a>N5. **The final time is right (S).** Added 21 December 2026, from the survey.
+  - Hours are computed as `time / 60 / 60 / 60`, so an hour shows as 00.
+  - Hundredths are printed with three digits, so 0.84 s reads as `.084`.
+  - `wimi_debug`'s timer may replace the game's own.
+  - **Done when:** 3725.84 s reads `01:02:05.840`.
+
+- <a id="n6"></a>N6. **A second thing on a button doesn't undo it (S).** Added 21 December 2026, from
+  the survey.
+  - A floor button flips its lamps once for each body that arrives or leaves. The player, boxes
+    and spiders all count, so two of them on one button switch the lamps back.
+  - Count the bodies: pressed while at least one is on it. Check the puzzles still solve (see the
+    question about this in QUESTIONS.md).
+  - **Done when:** a button stays pressed until the last body leaves.
+
+- <a id="n7"></a>N7. **Light detection costs less per frame (M).** Added 21 December 2026, from the
+  survey.
+  - The player renders the world a second time into a SubViewport, reads it back from the GPU and
+    resizes it to one pixel, every frame. This is usually expensive, more so on the Web build.
+    The cost is not measured yet.
+  - Measure first; then read a small region, or work out the light from the lamps themselves,
+    keeping shadows from walls and boxes.
+  - **Done when:** the before and after frame times are in the notes, and the same spots burn.
+
+#### B. Small improvements
+
+- <a id="n8"></a>N8. **Automated tests (M).** Added 21 December 2026, from the survey.
+  - There are none. Install `wimi_test`; cover loading every area, dying in light, the levers,
+    buttons and the ending. The first item built installs the module, whichever it is.
+  - **Done when:** one command runs the suites and fails on any script error.
+
+- <a id="n9"></a>N9. **Clearer effects when the player is getting hurt (S).** Added 21 December 2026,
+  from the dashboard: "Make the game's UI easier to use and more visually appealing, also add
+  clearer VFX for the player when they are getting hurt" (the UI half is N13).
+  - Today light damage shows only as the health bar shrinking and a fire sound; a spider hit is a
+    sound and a knockback. The sprite doesn't react.
+  - Burning (a tint or flash, smoke or embers) and a hit (a flash, a short shake) read at a glance
+    on the near-black art.
+  - **Done when:** with the sound off, you can tell you're being hurt without looking at the bar.
+
+- <a id="n10"></a>N10. **The project moves to Godot 4.8 (S).** Added 21 December 2026, from the survey.
+  - It imports and runs on 4.8 with no errors at startup. 4.8 rewrites the `.import` files:
+    commit that alone, and set the engine feature and `config/version`.
+  - Move the deprecated `TileMap` in `tile_map.tscn` to `TileMapLayer`.
+  - **Done when:** opening the project changes no file, and every area looks as before.
+
+- <a id="n11"></a>N11. **Credits and licences in a file (S).** Added 21 December 2026, from the survey.
+  - The Credits screen names the authors (OpenGameArt sounds, Kenney's and Redshrike's art,
+    Tsorthan Grove's song), with no licence or link. There is no `CREDITS.md`.
+  - It credits a jump sound, but jumping plays none.
+  - **Done when:** every asset has its source and licence in `CREDITS.md`, and the screen matches.
+
+- <a id="n12"></a>N12. **Leftover files out of the repo and the build (S).** Added 21 December 2026,
+  from the survey.
+  - Editor leftovers (`Scenes/*.tmp`), sounds kept in two or three formats, unused files
+    (`fall.wav`, `sfx.gd`, `sfxHandler.gd`), and `.psd` sources exported with "all resources".
+  - **Done when:** the build holds only what the game loads; the sources stay in the repo.
+
+#### C. Bigger improvements
+
+- <a id="n13"></a>N13. **A UI that is easier to use and looks better (M).** Added 21 December 2026,
+  from the dashboard: "Make the game's UI easier to use and more visually appealing, also add
+  clearer VFX for the player when they are getting hurt" (the effects are N9).
+  - What the screenshots show: the title is barely readable on black; the menu buttons are placed
+    by a fixed offset; the health and cooldown bars are thin white lines with no label; Credits and
+    the ending screen are crowded or off balance; default Godot buttons throughout.
+  - One look for all screens, readable bars, controller focus, text through `tr()`. `wimi_ui`,
+    `wimi_scene` (fades) and `wimi_input` (prompts).
+  - **Done when:** you've looked at each screen and accepted it.
+
+- <a id="n14"></a>N14. **Volume and fullscreen settings that are kept (M).** Added 21 December 2026,
+  from the survey.
+  - There are no settings, and the game sets the Master volume to -15 dB every time the song
+    loops. `wimi_settings`.
+  - **Done when:** music and effects volume and fullscreen survive a restart.
+
+#### D. New features (last)
+
+- <a id="n15"></a>N15. **New Game+ is still there after closing the game (S).** Added 21 December 2026,
+  from the survey.
+  - Nothing is saved, so New Game+ and the timer toggle are lost on quit. `wimi_storage`.
+  - **Done when:** New Game+ survives a restart (if you want it to: see QUESTIONS.md).
+
+#### E. Lower priority for now
+
+### Loose ends
+Bugs and gaps found while building something else, not fixed on the way.
+
+## Later
+Ideas outside the queue, not to be started until you say so.

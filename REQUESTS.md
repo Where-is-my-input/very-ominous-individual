@@ -9,4 +9,3 @@ its link in the roadmap item, and the file.
 Don't edit this file while it has changes not committed: the dashboard may be
 writing it.
 
-- **Sent 21 December 2026:** Make the game's UI easier to use and more visually appealing, also add clearer VFX for the player when they are getting hurt
