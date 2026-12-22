@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scenes/look.gd" id="1"]
+[ext_resource type="Shader" path="res://Scenes/backdrop.gdshader" id="2"]
+[ext_resource type="Texture2D" path="res://Art/ink/edges.png" id="4"]
+[ext_resource type="Texture2D" path="res://Art/ink/hatch.png" id="5"]
+[ext_resource type="Texture2D" path="res://Art/ink/lamp.png" id="6"]
+[ext_resource type="Texture2D" path="res://Art/ink/mist.png" id="7"]
+[ext_resource type="Texture2D" path="res://Art/ink/shapes.png" id="8"]
+
+[sub_resource type="ShaderMaterial" id="Backdrop"]
+resource_local_to_scene = true
+shader = ExtResource("2")
+shader_parameter/mist = ExtResource("7")
+shader_parameter/shapes = ExtResource("8")
+shader_parameter/hatch = ExtResource("5")
+
+[sub_resource type="CanvasItemMaterial" id="Unlit"]
+light_mode = 1
+
+[node name="Look" type="Node2D"]
+script = ExtResource("1")
+edges = ExtResource("4")
+hatch = ExtResource("5")
+lampPicture = ExtResource("6")
+unlit = SubResource("Unlit")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+z_index = -9
+material = SubResource("Backdrop")
+mouse_filter = 2
+
+[node name="Ink" type="Node2D" parent="."]
+z_index = -5
+
+[node name="Lamps" type="Node2D" parent="."]
+z_index = -4
+

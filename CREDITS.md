@@ -54,6 +54,13 @@ The Credits screen says "Code and some art: Ikkisoad", without saying which art.
 - `Art/Player.psd`, `playerGameOver.psd`, `title.psd`, `void.psd` and `button.psd` (their sources)
   and `player.png` (an earlier player drawing). Not used.
 
+## Made for this game, by a script
+
+`tools/ink_art.gd` draws these, the same every time (N18). No outside art, font or AI image went into them.
+
+- `Art/ink/edges.png` (the outlines of the walls), `hatch.png` (what fills them), `shapes.png` (what
+  stands in the fog), `mist.png` (the fog) and `lamp.png` (all used, in area 1).
+
 The modules in `addons/wimi_*` are Where Is My Input's own.
 
 ## Godot Wild Jam

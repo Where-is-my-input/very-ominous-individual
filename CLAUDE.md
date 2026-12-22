@@ -47,6 +47,13 @@ full release (saves, settings, translations), not new areas; the queue is in
   (`LightOccluder2D`s) and `walls` (tile maps). Something new that shines or gives shade joins its group.
   The darkness (`AMBIENT`) and the player's sprite (`SKIN`) are constants there: change them with the
   world's DirectionalLight2D and `Art/Player.png`.
+- `Scenes/look.tscn` + `look.gd` (in `world_1.tscn` only, N18, on trial): the hand-drawn look. It draws the
+  walls over the tile map, whose own tiles are invisible there (`layer_0/modulate`) but still collide and
+  give shade, and lamps over the lamps. `backdrop.gdshader` is all that is behind the level, the liquid fog
+  included: nothing of the look is in front of the player. `fog_field.gd` is the fog's memory, a grid worked
+  out in the physics tick. Tunables: the exports of `look.gd`, the constants of `fog_field.gd`, the `tones`
+  of the shader. The pictures in `Art/ink/` come from `tools/ink_art.gd` (its header has the command), then
+  `--import`.
 - `Scenes/main_menu.tscn` is the main scene; `controls.gd` (root) is the Controls screen's script.
 - `Scenes/debug_room.tscn`: a test room, not reachable from the menu.
 - No `config/version` yet.
@@ -65,7 +72,7 @@ full release (saves, settings, translations), not new areas; the queue is in
 
 `tests/*_test.gd`, run by `wimi_test`. They cover playing on a controller (N1), crossing between
 areas (N2), timing (N3), the pause menu (N4), the light (N7), the settings (N14), New Game+ kept (N15),
-hanging on walls and returning to a checkpoint (N19), what the build ships (N12: a file nothing loads
+the liquid fog (N18), hanging on walls and returning to a checkpoint (N19), what the build ships (N12: a file nothing loads
 goes in `exclude_filter`, in `export_presets.cfg`), and the game itself (N8): the levers and the way to the
 void, floor buttons with one thing on them (two wait for N6), moving platforms, power-ups, spiders and
 boxes, and a run from the menu to the ending and New Game+, without the platforming in between. Run them on a copy
