@@ -51,13 +51,13 @@ blend_mode = 1
 [node name="sfxBackground" parent="." instance=ExtResource("2_cjpjo")]
 
 [node name="Player" parent="." instance=ExtResource("3_c0y7f")]
-position = Vector2(-704, 248)
+position = Vector2(-704, 324)
 
 [node name="RemoteTransform2D2" parent="Player" index="10"]
 remote_path = NodePath("../../Camera2D")
 
 [node name="Camera2D" type="Camera2D" parent="."]
-position = Vector2(-704, 248)
+position = Vector2(-704, 324)
 position_smoothing_enabled = true
 
 [node name="hud" parent="." instance=ExtResource("11_kg7ch")]

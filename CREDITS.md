@@ -34,7 +34,7 @@ recording, sample or AI audio went into them.
 
 - `SFX/button.wav` (the floor buttons), `lever.wav`, `burning.wav` (in the light), `hit.wav` (bitten, or dead), `dash.wav`,
   `spider.wav`, and the winds: `wind_long.wav`, `wind_twice.wav` and `wind_short.wav` (all used).
-- `SoundTracks/drone.wav` (used): what plays until the game has its own track (`MUSIC` in `Scenes/world.gd`).
+- `SoundTracks/drone.wav` (used): what plays until the game has its own track (`MUSIC` in `Scenes/music.gd`).
 
 ## Pictures, by a script
 

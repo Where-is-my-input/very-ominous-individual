@@ -13,6 +13,8 @@ func _init() -> void:
 func after_each() -> void:
 	for axis: JoyAxis in [JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y, JOY_AXIS_TRIGGER_RIGHT]:
 		push(axis, 0.0)
+	while Loading.isCovering: # a run still coming in
+		await frames(1)
 	get_tree().paused = false
 	if get_tree().current_scene != null:
 		get_tree().unload_current_scene()
@@ -71,11 +73,11 @@ func open(scene: String) -> void:
 	get_tree().change_scene_to_file(scene)
 	check(await arrived(scene), "%s opens" % scene)
 
-## Waits for `scene` to be the one on screen.
+## Waits for `scene` to be the one on screen, with no black over it.
 func arrived(scene: String) -> bool:
 	var there := await wait_until(func() -> bool:
 		var current := get_tree().current_scene
-		return current != null && current.scene_file_path == scene, 5.0)
+		return current != null && current.scene_file_path == scene && !Loading.isCovering, 5.0)
 	await settle()
 	return there
 

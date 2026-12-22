@@ -15,6 +15,7 @@ func _ready() -> void:
 	screens.changed.connect(func(screen: WimiMenuScreen) -> void: (%Heading as Label).text = screen.title)
 	start_game.grab_focus()
 	fadeIn(self)
+	Loading.prepare()
 
 ## What there is only once the game was finished.
 func showProgress() -> void:
@@ -26,7 +27,7 @@ static func fadeIn(page: Control) -> void:
 	page.create_tween().tween_property(page, "modulate:a", 1.0, FADE).from(0.0)
 
 func _on_start_game_pressed() -> void:
-	get_tree().change_scene_to_file("res://Scenes/world.tscn")
+	Loading.start()
 
 func _on_credits_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/credits.tscn")
