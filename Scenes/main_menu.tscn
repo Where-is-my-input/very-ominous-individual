@@ -10,6 +10,7 @@
 [ext_resource type="Script" path="res://Scenes/ink_switch.gd" id="11_switch"]
 [ext_resource type="Shader" path="res://Scenes/title.gdshader" id="12_title"]
 [ext_resource type="PackedScene" path="res://Scenes/heading.tscn" id="13_heading"]
+[ext_resource type="PackedScene" path="res://Scenes/language_rows.tscn" id="14_language"]
 
 [sub_resource type="AtlasTexture" id="Title"]
 atlas = ExtResource("6_frn6b")
@@ -116,6 +117,7 @@ size_flags_horizontal = 0
 theme_override_constants/separation = 34
 
 [node name="Heading" parent="SettingsPage/Column" instance=ExtResource("13_heading")]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Settings"
 
@@ -126,6 +128,10 @@ script = ExtResource("7_stack")
 
 [node name="SettingsRows" parent="SettingsPage/Column/Screens" instance=ExtResource("8_settings")]
 unique_name_in_owner = true
+layout_mode = 2
+
+[node name="LanguageRows" parent="SettingsPage/Column/Screens" instance=ExtResource("14_language")]
+visible = false
 layout_mode = 2
 
 [connection signal="pressed" from="MainMenu/Column/Rows/StartGame" to="MainMenu" method="_on_start_game_pressed"]

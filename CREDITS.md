@@ -33,6 +33,12 @@ Copies: `SFX/zipclick.flac` holds the same audio as `zipclick.wav`, and
 `TailWhip.flac` the same as `TailWhip.wav`. `Wind.m4a` and `Wind2.m4a` go with the two `.wav` files
 of the same names. None of these is used.
 
+## Letters
+
+| File | Title | Author | Source | Licence | Changes made |
+|---|---|---|---|---|---|
+| `Fonts/zh_CN.otf`, `zh_TW.otf`, `ja.otf`, `ko.otf` (used: Chinese, Japanese and Korean) | Noto Sans CJK 2.004 | Copyright 2014-2021 Adobe | [notofonts/noto-cjk](https://github.com/notofonts/noto-cjk) | SIL Open Font License 1.1, in `Fonts/OFL.txt`, which ships with the game | only the letters the game uses, each language's own shapes, under another name ("Ominous CJK"), by `tools/fonts.gd` |
+
 ## Art
 
 | File | Title | Author | Source | Licence | Changes made |
@@ -93,7 +99,7 @@ the cards.
 | What | Author | Source | Licence |
 |---|---|---|---|
 | Godot Engine | Copyright (c) 2014-present Godot Engine contributors. Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur. | [godotengine.org/license](https://godotengine.org/license/) | MIT |
-| Open Sans, Godot's default font (all the game's text) | The Open Sans Project Authors | [Godot's COPYRIGHT.txt](https://github.com/godotengine/godot/blob/master/COPYRIGHT.txt) | SIL Open Font License 1.1 |
+| Open Sans, Godot's default font (all the text but the Chinese, Japanese and Korean) | The Open Sans Project Authors | [Godot's COPYRIGHT.txt](https://github.com/godotengine/godot/blob/master/COPYRIGHT.txt) | SIL Open Font License 1.1 |
 | `icon.svg`, the Godot logo (not used) | Andrea Calabró | [godotengine.org/press](https://godotengine.org/press/) | CC BY 4.0 |
 
 ## What the licences ask for
@@ -103,7 +109,7 @@ the cards.
 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | yes | none required (given anyway) | free |
 | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | yes | author, title, the licence or its address, and the link the author gives | must be marked as changed; need not be shared |
 | MIT (Godot) | yes | the copyright lines and the licence text; Godot's site accepts a link to its licence page in the credits | free |
-| OFL 1.1 (Open Sans) | yes, as part of a game | its copyright notice and licence go with the font | not edited here |
+| OFL 1.1 (Open Sans, Noto Sans CJK) | yes, as part of a game | its copyright notice and licence go with the font | under another name if the font reserves its own, and under the same licence; Open Sans is not edited here |
 
 - **CC BY 3.0 and DRM:** section 4(a) forbids technological measures that stop people using the work
   as the licence allows. Upload the game without DRM, and look at this again before any store that

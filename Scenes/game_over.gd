@@ -17,7 +17,7 @@ func _ready() -> void:
 	new_game.text = tr("New Game+ %d") % (Stats.newGame - 1)
 	lbl_deaths.text = str(Stats.deaths)
 	lbl_time.text = "%02d:%02d:%02d.%03d" % [Stats.hours, Stats.minutes, Stats.seconds, Stats.msec]
-	lbl_percent.text = "%02d%%" % int(Stats.collected / Stats.maxCollectibles * 100.0)
+	lbl_percent.text = tr("%s%%") % ("%02d" % int(Stats.collected / Stats.maxCollectibles * 100.0))
 	MainMenu.fadeIn($Page)
 	get_tree().create_timer(FOCUS_DELAY).timeout.connect(offerTheWayOut)
 

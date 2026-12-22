@@ -57,6 +57,7 @@ theme_override_constants/h_separation = 9
 theme_override_constants/v_separation = 6
 alignment = 1
 script = ExtResource("3_keys")
+widest = 960.0
 
 [node name="tmrNotice" type="Timer" parent="."]
 

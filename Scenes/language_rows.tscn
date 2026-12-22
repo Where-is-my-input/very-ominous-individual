@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scenes/language_rows.gd" id="1_rows"]
+
+[node name="LanguageRows" type="VBoxContainer"]
+custom_minimum_size = Vector2(580, 0)
+theme_override_constants/separation = 5
+script = ExtResource("1_rows")
+screen_id = "language"
+title = "Language"
+
+[node name="Back" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Back"
+alignment = 0
+
+[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]

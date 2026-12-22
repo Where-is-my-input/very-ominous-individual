@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://Scenes/settings_rows.gd" id="1_rows"]
 [ext_resource type="Script" path="res://Scenes/ink_slider.gd" id="2_slider"]
 [ext_resource type="Script" path="res://Scenes/ink_switch.gd" id="3_switch"]
+[ext_resource type="Script" path="res://Scenes/ink_choice.gd" id="4_choice"]
 
 [node name="SettingsRows" type="VBoxContainer"]
 custom_minimum_size = Vector2(580, 0)
@@ -43,9 +44,17 @@ theme_type_variation = &"Quiet"
 text = "Press a key or click to go fullscreen"
 autowrap_mode = 2
 
+[node name="Language" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Language"
+alignment = 0
+script = ExtResource("4_choice")
+
 [node name="Back" type="Button" parent="."]
 layout_mode = 2
 text = "Back"
 alignment = 0
 
+[connection signal="pressed" from="Language" to="." method="_on_language_pressed"]
 [connection signal="pressed" from="Back" to="." method="_on_back_pressed"]

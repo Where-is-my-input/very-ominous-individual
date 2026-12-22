@@ -8,11 +8,13 @@ const VEIL := 0.75 # over what is behind the settings
 @onready var start_game: Button = %StartGame
 @onready var timer: BaseButton = %Timer
 @onready var settingsPage: Control = %SettingsPage
+@onready var screens: WimiMenuStack = %Screens
 
 func _ready() -> void:
 	timer.visible = Stats.newGame > 0
 	timer.set_pressed_no_signal(Stats.showTimer)
 	behind.isPictureShown = Stats.newGame > 0
+	screens.changed.connect(func(screen: WimiMenuScreen) -> void: (%Heading as Label).text = screen.title)
 	start_game.grab_focus()
 	fadeIn(self)
 
@@ -34,7 +36,7 @@ func _on_controls_pressed() -> void:
 
 func _on_settings_pressed() -> void:
 	turnTo(settingsPage, self, VEIL)
-	(%Screens as WimiMenuStack).reset(%SettingsRows as WimiMenuScreen)
+	screens.reset(%SettingsRows as WimiMenuScreen)
 
 func _on_settings_back() -> void:
 	turnTo(self, settingsPage, 0.0)

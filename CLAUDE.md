@@ -32,6 +32,9 @@ full release (saves, settings, translations), not new areas; the queue is in
   once in `user://settings.cfg`. `Scenes/settings_rows.tscn` is its screen, in the main menu and the pause menu.
   A sound names its bus, `Music` or `Sfx`, never Master; 100% is the bus's level in `default_bus_layout.tres`.
   In a browser, fullscreen waits for a key or a click.
+- `languages.gd`: the 12 languages, which one a player starts in, and the font of each (Open Sans, and `Fonts/<code>.otf` for
+  Chinese, Japanese and Korean, with only the letters the game uses). `settings.gd` keeps the choice; the list is
+  `Scenes/language_rows.tscn`. No font borrows letters from the system: a browser has none.
 - `Scenes/world.tscn` + `world.gd`: the game. The map is eight chunks (`world_1.tscn` to
   `world_8.tscn`), loaded and freed by `loadder.tscn` triggers at positions fixed in `world.gd`.
   `world_1` is the start hub and the ending.
@@ -77,6 +80,19 @@ full release (saves, settings, translations), not new areas; the queue is in
 - `Scenes/debug_room.tscn`: a test room, not reachable from the menu.
 - `config/version` in `project.godot`: when it goes up is in ROADMAP.md.
 
+## Texts
+
+The English text is the key; the others are in `locale/<code>.po`. To add or change one:
+
+1. Write it in English, through `tr()` in a script (a `text` in a scene goes by itself), and say where it shows in
+   `tools/l10n_config.gd` (`WHERE`). A name that stays as it is takes a `# l10n-skip: why`.
+2. `<godot> --headless --path . --log-file build/texts.log --script res://tools/texts.gd` puts it in `game.pot` and
+   every `.po`; write the 11 translations there. (`-- --table=build/texts.md` writes them all in a table.)
+3. `... --script res://tools/fonts.gd -- --from="J:/GitHub Repositories/MountainBall/assets/fonts"` writes the fonts again,
+   then `--import`. A letter that is missing fails `tests/languages_test.gd`.
+4. Run `--test=languages` and `--test=screens`: nothing may be cut off in any language, and a Chinese, Japanese or Korean
+   text stays on one line. The tests speak English unless they say otherwise (`tests/pad_case.gd`).
+
 ## Running Godot
 
 - Godot 4.8 (Steam build), not on PATH:
@@ -90,7 +106,7 @@ full release (saves, settings, translations), not new areas; the queue is in
 
 `tests/*_test.gd`, run by `wimi_test`. They cover playing on a controller (N1), crossing between
 areas (N2), timing (N3), the pause menu (N4), the light (N7), the settings (N14), New Game+ kept (N15),
-the look and the liquid fog (N18), the screens and bars (N13), hanging on walls and returning to a checkpoint (N19), what the build ships (N12: a file nothing loads
+the look and the liquid fog (N18), the screens and bars (N13), hanging on walls and returning to a checkpoint (N19), the languages (N16), what the build ships (N12: a file nothing loads
 goes in `exclude_filter`, in `export_presets.cfg`), and the game itself (N8): the levers and the way to the
 void, floor buttons with one thing on them (two wait for N6), moving platforms, power-ups, spiders and
 boxes, and a run from the menu to the ending and New Game+, without the platforming in between. While the
@@ -119,6 +135,7 @@ timeout 300 "<godot>" --path . --log-file build/light.log res://tests/light_pict
 
 `wimi_input` (device in use, button names), `wimi_ui` (the menus' stack, screens and rows),
 `wimi_settings` (the settings, saved through `wimi_storage`),
+`wimi_l10n` (finds the texts and checks the translations, never shipped),
 `wimi_release` (checks on the build, never shipped) and
 `wimi_test`. They come from `J:\GitHub Repositories\wimi-components`:
 

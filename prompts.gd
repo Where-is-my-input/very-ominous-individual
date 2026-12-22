@@ -9,13 +9,24 @@ signal changed
 ## The pad in use was unplugged or ran out of battery.
 signal padLost
 
+## What the engine calls some of the keys, and wimi_input some of a pad's buttons: the
+## names a language may have its own for.
+const NAMED: Array[String] = ["Space", "Enter", "Escape", "Shift", "Ctrl", "Cross", "Circle", "Square"] # l10n
+const MOVES: Array[StringName] = [&"up", &"left", &"down", &"right"]
+
 var device := WimiInputDevice.new()
 ## The pad used last, or -1.
 var padId := -1
+## What this keyboard has where an English one has a letter.
+var layout: Callable = onThisKeyboard
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	Input.joy_connection_changed.connect(_onJoyConnectionChanged)
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED:
+		changed.emit()
 
 func _input(event: InputEvent) -> void:
 	var switched := device.note(event)
@@ -39,7 +50,36 @@ func list(action: StringName) -> PackedStringArray:
 
 ## What moves the player, as one name instead of four actions' worth.
 func movement() -> PackedStringArray:
-	return [tr("Left stick"), tr("D-pad")] if onPad() else [tr("WASD"), tr("Arrow Keys")]
+	return [tr("Left stick"), tr("D-pad")] if onPad() else [letters(), tr("Arrow Keys")]
+
+## The four letters that move: ZQSD on a French keyboard. One that hasn't four letters there
+## gets the English ones.
+func letters() -> String:
+	var here := ""
+	var english := ""
+	for action in MOVES:
+		for event in InputMap.action_get_events(action):
+			if event is InputEventKey && isLetter(event.physical_keycode):
+				english += OS.get_keycode_string(event.physical_keycode)
+				here += letter(event)
+	return here if here.length() == english.length() else english
+
+## The letter `event` is on this keyboard, or "".
+func letter(event: InputEvent) -> String:
+	if !(event is InputEventKey) || !isLetter(event.physical_keycode):
+		return ""
+	var here: Key = layout.call(event.physical_keycode)
+	return OS.get_keycode_string(here) if isLetter(here) else ""
+
+static func isLetter(code: Key) -> bool:
+	return code >= KEY_A && code <= KEY_Z
+
+## Not what is printed there, which on a Russian or a Greek keyboard is in its own
+## letters: there the English ones are on the keys too.
+static func onThisKeyboard(code: Key) -> Key:
+	if DisplayServer.get_name() == "headless" || OS.has_feature("web"):
+		return code # there is none to ask
+	return DisplayServer.keyboard_get_keycode_from_physical(code)
 
 ## The names of `action`'s buttons: a pad's in `style`, or the keyboard's.
 func names(action: StringName, pad: bool, style: WimiInputEvents.PadStyle) -> PackedStringArray:
@@ -49,8 +89,12 @@ func names(action: StringName, pad: bool, style: WimiInputEvents.PadStyle) -> Pa
 		if WimiInputEvents.slot_of(event) != slot:
 			continue
 		var buttonName := WimiInputEvents.label(event, style)
-		if buttonName.begins_with("Kp "):
+		if letter(event) != "":
+			buttonName = letter(event)
+		elif buttonName.begins_with("Kp "):
 			buttonName = tr("KeyPad %s") % buttonName.trim_prefix("Kp ")
+		elif event is InputEventKey:
+			buttonName = tr(buttonName)
 		found.append(buttonName)
 	return found
 

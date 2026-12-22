@@ -5,6 +5,11 @@ extends WimiNodeTestCase
 const PAD := 0
 const MENU := "res://Scenes/main_menu.tscn"
 
+# In English whatever this PC speaks, also after Settings.reset_all().
+func _init() -> void:
+	Settings.systemLocale = "en"
+	Settings._set_locale("")
+
 func after_each() -> void:
 	for axis: JoyAxis in [JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y, JOY_AXIS_TRIGGER_RIGHT]:
 		push(axis, 0.0)
