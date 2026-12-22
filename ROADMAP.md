@@ -53,7 +53,7 @@ The queue at a glance, in its order.
 
 **Tier C**
 - N13 (M) - a UI that is easier to use and looks better (after N1, N4)
-- N18 (L) - the whole visuals reworked (area 1 done; the other seven areas being built: Claude)
+- N18 (L) - the whole visuals reworked (all eight areas done; the objects next, after N22)
 - N22 (M) - the main character redrawn and animated (being built: Claude)
 
 **Tier D**
@@ -195,8 +195,19 @@ run, and R no longer does it); N18 has its look, its style and who makes it.
     - Still in the old style: boxes, spiders, buttons, the player. Area 2 still starts with the old tiles.
     - **Your answer (22 December 2026):** is this the look for the whole game? "Yes, use it". So the
       watchers, the amount of fog, its outline and the brighter step where burning starts stay as shown.
-    - Next: the other seven areas (M), then the boxes, spiders, buttons, platforms and power-ups. The
-      main character is N22.
+  - 🔶 **Second phase built (22 December 2026).** The look is in all eight areas, with no seam between them.
+    - One drawing for the whole world (`stage.tscn`): the walls, the trees behind and the fog go on across
+      borders, whatever loads or goes. An area brings only its lamps, and loads faster.
+    - Four more watchers stand in areas 2, 6, 7 and 8, and fade away when you come near. High places
+      have trees of their own.
+    - A lamp in area 8 was drawn upside down; its light is as it was.
+    - **The numbers:** 0 to 2 ms more a frame on this PC. In Chrome about as before; the slowest frames,
+      with several areas loaded, 25 to 32 ms (20 to 30 before).
+    - **Tests:** all 144 pass, and the light that burns is still the light on screen, in every area.
+      Built by an Opus agent at high effort.
+    - **Not verified:** a run on foot, a weaker PC, how it looks in a browser (only timed there).
+    - Next: the boxes, spiders, buttons, levers, platforms and power-ups. Boxes and buttons are faint in
+      the dark, and the lever is drawn over the player.
 
 - <a id="n22"></a>N22. **The main character redrawn and animated (M).** Added 22 December 2026, from the
   dashboard: "Don't forget to fully redraw and animate the main character".
