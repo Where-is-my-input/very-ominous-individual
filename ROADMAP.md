@@ -60,7 +60,7 @@ The queue at a glance, in its order.
 
 **Tier C**
 - N13 (M) - a UI that is easier to use and looks better (after N1, N4)
-- N14 (M) - volume and fullscreen settings that are kept (after N4)
+- N14 (M) - volume and fullscreen settings that are kept (being built: Claude)
 - N18 (L) - the whole visuals reworked (after N19)
 
 **Tier D**
