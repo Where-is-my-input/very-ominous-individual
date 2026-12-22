@@ -49,8 +49,6 @@ The queue at a glance, in its order.
 - N26 (S) - starting a run in the browser doesn't freeze (being built: Claude)
 
 **Tier B**
-- N11 (S) - credits and licences in a file (built; what is left goes with N23)
-- N23 (M) - our own sounds, and nothing by third parties (being built: Claude)
 - N24 (M) - settings: louder, a volume for the ambience, Erase progress (being built: Claude)
 
 **Tier C**
@@ -143,35 +141,11 @@ goes on itch.io; N27 (1.0.0 and its page) last.
 - N10. The project moves to Godot 4.8. ✅ Built 22 December 2026
   ([notes](docs/roadmap-built.md#n10-the-project-moves-to-godot-48)).
 
-- <a id="n11"></a>N11. **Credits and licences in a file (S).** Added 21 December 2026, from the survey.
-  - The Credits screen names the authors (OpenGameArt sounds, Kenney's and Redshrike's art,
-    Tsorthan Grove's song), with no licence or link. There is no `CREDITS.md`.
-  - It credits a jump sound, but jumping plays none.
-  - The release is paid (your answer to N17, 21 December 2026): check that each licence allows selling
-    the game, and name any asset that has to be replaced.
-  - **Done when:** every asset has its source and licence in `CREDITS.md`, and the screen matches.
-  - 🔶 **Partly built (22 December 2026).** `CREDITS.md` lists every asset with its source, licence and
-    what the licence asks for. The Credits screen shows each licence, and Godot's, which was missing.
-    - The jump sound stays credited: it is probably the dash sound.
-    - **Not verified:** OpenGameArt, Kenney and the Blender Foundation refuse automated reading, so the
-      licences come from search results describing the pages: CC0 or CC BY 3.0, both of which allow a
-      paid game. **The music (Endless Void) has no known licence yet.** The questions are in
-      QUESTIONS.md.
-    - **Tests:** the screens suite passes. Built by an Opus agent at medium effort.
+- N11. Credits and licences in a file. ✅ Built 22 December 2026
+  ([notes](docs/roadmap-built.md#n11-credits-and-licences-in-a-file)).
 
-- <a id="n23"></a>N23. **Our own sounds, and nothing by third parties (M).** Added 22 December 2026, from your
-  answers to N11: "Just recreate every sound and remove third party content" and, on the music, "Prompt a new
-  song to suno".
-  - Every sound is made again by a script (`wimi_audio`): the button's click, the winds, the lever, the burning,
-    the spider, the bite and the dash.
-  - The music: a prompt for Suno waits for you in QUESTIONS.md. Until your track is in, a quiet drone made by
-    the same script plays, so Endless Void can go now.
-  - Kenney's tiles, the old sprites, the jam's pictures and every sound that isn't ours leave the repo. The
-    spider, drawn after Redshrike's, gets a design of its own.
-  - What stays: Godot and the letters (Open Sans, Noto Sans CJK), whose licences allow a paid game. Your own
-    drawings stay too.
-  - The Credits and Licences screens, `CREDITS.md` and the release's page say the same.
-  - **Done when:** the build has nothing by third parties but the engine and the letters, and the sounds fit.
+- N23. Our own sounds, and nothing by third parties. ✅ Built 22 December 2026
+  ([notes](docs/roadmap-built.md#n23-our-own-sounds-and-nothing-by-third-parties)).
 
 - N12. Leftover files out of the repo and the build. ✅ Built 22 December 2026
   ([notes](docs/roadmap-built.md#n12-leftover-files-out-of-the-repo-and-the-build)).

@@ -9,12 +9,17 @@ committed: the questions of items landed meanwhile wait, and are added once your
 taken in. So save, then say so.
 
 **Tier B**
-- [N23](ROADMAP.md#n23) (the music). **Suno prompt:** plays during the whole run, from Start Game to the ending; lonely,
+- [N23](docs/roadmap-built.md#n23-our-own-sounds-and-nothing-by-third-parties) (the music). **Suno prompt:** plays during the whole run, from Start Game to the ending; lonely,
   uneasy and mysterious; loops, 2 to 3 minutes; replaces Endless Void (a quiet drone plays until then). Save it as
   `SoundTracks/ominous.mp3`, and check that your Suno plan lets the game take donations with it.
   `dark ambient, eerie and mysterious, slow 60 bpm, low bowed cello drones, detuned music box, distant breathy textures, soft tape hiss, sparse deep piano notes, foggy, lonely, seamless loop, instrumental`
 
-- [N23](ROADMAP.md#n23) (what looks like yours and stays): the first player, the ending drawing, the title, the void, the
+- [N23](docs/roadmap-built.md#n23-our-own-sounds-and-nothing-by-third-parties) (the new sounds and the spider: `build/sounds/`):
+  - Listen to the sounds: do they fit? Which ones should change, and how?
+  - Is the new spider fine? It has long white hair and one eye, like the main character.
+  - Credits now says "Made by Ikkisoad" instead of "Code and some art": right?
+
+- [N23](docs/roadmap-built.md#n23-our-own-sounds-and-nothing-by-third-parties) (what looks like yours and stays): the first player, the ending drawing, the title, the void, the
   button and the light. Did you draw them all yourself, and which font is the title lettered in?
 
 **Tier C**

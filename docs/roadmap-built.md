@@ -317,6 +317,57 @@ open in these notes are gathered in [QUESTIONS.md](../QUESTIONS.md).
       still the light on screen. Built by an Opus agent at medium effort.
     - **See it:** `build/character/grey_before_after.png`.
 
+### N11. Credits and licences in a file
+
+- N11. **Credits and licences in a file (S).** Added 21 December 2026, from the survey.
+  - The Credits screen names the authors (OpenGameArt sounds, Kenney's and Redshrike's art,
+    Tsorthan Grove's song), with no licence or link. There is no `CREDITS.md`.
+  - It credits a jump sound, but jumping plays none.
+  - The release is paid (your answer to N17, 21 December 2026): check that each licence allows selling
+    the game, and name any asset that has to be replaced.
+  - **Done when:** every asset has its source and licence in `CREDITS.md`, and the screen matches.
+  - 🔶 **Partly built (22 December 2026).** `CREDITS.md` lists every asset with its source, licence and
+    what the licence asks for. The Credits screen shows each licence, and Godot's, which was missing.
+    - The jump sound stays credited: it is probably the dash sound.
+    - **Not verified:** OpenGameArt, Kenney and the Blender Foundation refuse automated reading, so the
+      licences come from search results describing the pages: CC0 or CC BY 3.0, both of which allow a
+      paid game. **The music (Endless Void) has no known licence yet.** The questions are in
+      QUESTIONS.md.
+    - **Tests:** the screens suite passes. Built by an Opus agent at medium effort.
+  - ✅ **Settled by N23 (22 December 2026).** Everything whose licence was in doubt is gone from the game.
+
+### N23. Our own sounds, and nothing by third parties
+
+- N23. **Our own sounds, and nothing by third parties (M).** Added 22 December 2026, from your
+  answers to N11: "Just recreate every sound and remove third party content" and, on the music, "Prompt a new
+  song to suno".
+  - Every sound is made again by a script (`wimi_audio`): the button's click, the winds, the lever, the burning,
+    the spider, the bite and the dash.
+  - The music: a prompt for Suno waits for you in QUESTIONS.md. Until your track is in, a quiet drone made by
+    the same script plays, so Endless Void can go now.
+  - Kenney's tiles, the old sprites, the jam's pictures and every sound that isn't ours leave the repo. The
+    spider, drawn after Redshrike's, gets a design of its own.
+  - What stays: Godot and the letters (Open Sans, Noto Sans CJK), whose licences allow a paid game. Your own
+    drawings stay too.
+  - The Credits and Licences screens, `CREDITS.md` and the release's page say the same.
+  - **Done when:** the build has nothing by third parties but the engine and the letters, and the sounds fit.
+  - ✅ **Built (22 December 2026).** The game has nothing by others but Godot and the letters.
+    - **Sounds:** nine, made from nothing by `tools/sounds.gd`, as long as the old ones and about as loud. The button
+      sounds at once; the old one waited 85 ms.
+    - **Music:** a quiet drone of 72 s. Your track only has to be put in `SoundTracks/` as `ominous.mp3` (or .ogg,
+      .wav): the game plays it instead.
+    - **The spider** is a head of long white hair on eight thin legs, with one pale eye; its teeth show when it runs
+      at you. It moves and collides as before.
+    - **The tiles** have a plain picture of ours. Every tile, collision and shadow is the same.
+    - **Gone:** Endless Void, every old sound, Kenney's tiles and sprites, Redshrike's spiders, the jam's pictures,
+      Godot's icon, and `fall.wav`, whose origin nobody knew.
+    - **The numbers:** the browser game's main file goes from 20.4 to 9.5 MB.
+    - **Tests:** eight new ones; all 206 pass, and the light that burns is still the light on screen. Built by an
+      Opus agent at high effort, with `wimi_audio` 1.8.0 installed and `wimi_ui` updated to 1.16.1.
+    - **Try by hand:** listen to `build/sounds/`; in the game, a button, a lever, burning for more than 5 s, a spider
+      that chases and bites, a dash.
+    - **Not verified:** how any of it sounds: nobody has listened. An .mp3 may leave a short gap where it loops.
+
 ## C. Bigger improvements
 
 ### N14. Volume and fullscreen settings that are kept
