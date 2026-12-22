@@ -132,7 +132,7 @@ func test_everything_stops_while_paused() -> void:
 	var music := world.get_node("background/AudioStreamPlayer") as AudioStreamPlayer
 	check(music.can_process(), "the music goes on")
 	check(!(player.get_node("sfxBurning") as Node).can_process(), "the fire is silent")
-	check(!(world.get_node("sfxBackground/AudioStreamPlayer2D") as Node).can_process(), "so are the caves")
+	check(!(world.get_node("sfxBackground/Winds") as Node).can_process(), "so are the caves")
 	var health: float = player.get("health")
 	var time := Stats.time
 	key(KEY_ESCAPE, true)

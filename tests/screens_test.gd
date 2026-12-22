@@ -40,6 +40,7 @@ func after_each() -> void:
 	Stats.savePath = savedIn
 	await super()
 	Settings.reset_all()
+	Settings.onWeb = false
 
 func speakLonger() -> void:
 	longer = Longer.new()
@@ -255,7 +256,7 @@ func inLanguages(from: int) -> void:
 func fitsItsRow(code: String) -> void:
 	var rows := scene().get_node("%SettingsRows")
 	var font := rows.get_node("%Music").get_theme_font(&"font", &"Button") as Font
-	for row: InkSlider in [rows.get_node("%Music"), rows.get_node("%Effects")]:
+	for row: InkSlider in [rows.get_node("%Music"), rows.get_node("%Effects"), rows.get_node("%Ambience")]:
 		var wide := font.get_string_size(tr(row.title), HORIZONTAL_ALIGNMENT_LEFT, -1, 27).x
 		check_le(wide, row.size.x * InkSlider.NAME_PART - 8.0, "%s: %s" % [code, tr(row.title)])
 		check_le(font.get_string_size(tr("%s%%") % 100, HORIZONTAL_ALIGNMENT_LEFT, -1, 27).x, InkSlider.VALUE_ROOM, code)
@@ -272,6 +273,10 @@ func everyScreen(how: String) -> void:
 	(scene().get_node("%Settings") as Button).pressed.emit()
 	await settle()
 	laidOut("the settings " + how)
+	check((scene().get_node("%SettingsRows/%Erase") as Control).is_visible_in_tree(), "with all its rows")
+	(scene().get_node("%SettingsRows/%Erase") as Button).pressed.emit()
+	await settle()
+	questionFits("the question " + how)
 	(scene().get_node("%SettingsRows/%Language") as Button).pressed.emit()
 	await settle()
 	laidOut("the languages " + how)
@@ -302,6 +307,36 @@ func everyScreen(how: String) -> void:
 	(scene().get_node("pauseMenu/%SettingsRows/%Language") as Button).pressed.emit()
 	await settle()
 	laidOut("its languages " + how, scene().get_node("pauseMenu"))
+	get_tree().paused = false
+
+## The question of Erase progress: its answers in letters as large as any row, and what a
+## browser could not cut into lines in one.
+func questionFits(where: String) -> void:
+	var question := scene().get_node("%SettingsPage/WimiMenuConfirm") as WimiMenuConfirm
+	laidOut(where, question)
+	for answer: Button in [question.safe_button, question.act_button]:
+		check_eq(answer.get_theme_font_size(&"font_size"), 27, "%s: %s" % [where, answer.text])
+	for text: Label in question.find_children("*", "Label", true, false):
+		if Languages.LETTERS.has(Settings.spoken()):
+			check_eq(text.get_line_count(), 1, "%s: %s" % [where, text.text])
+	question.choose(false)
+
+func test_the_settings_have_room_for_the_browsers_hint() -> void:
+	speakLonger()
+	Stats.newGame = 1
+	Settings.onWeb = true
+	Settings.setFullscreen(true)
+	await wait_until(Settings.showsHint, 2.0)
+	await open(MENU)
+	(scene().get_node("%Settings") as Button).pressed.emit()
+	await settle()
+	check((scene().get_node("%SettingsRows/%Hint") as Control).is_visible_in_tree(), "it shows")
+	laidOut("the settings")
+	await open(WORLD)
+	await tapKey(KEY_ESCAPE)
+	pauseRow("Settings").pressed.emit()
+	await settle()
+	laidOut("the settings, paused", scene().get_node("pauseMenu"))
 	get_tree().paused = false
 
 ## All that says or shows something is on the screen, as large as it needs to be, and

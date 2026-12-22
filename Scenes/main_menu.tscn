@@ -129,6 +129,7 @@ script = ExtResource("7_stack")
 [node name="SettingsRows" parent="SettingsPage/Column/Screens" instance=ExtResource("8_settings")]
 unique_name_in_owner = true
 layout_mode = 2
+canErase = true
 
 [node name="LanguageRows" parent="SettingsPage/Column/Screens" instance=ExtResource("14_language")]
 visible = false

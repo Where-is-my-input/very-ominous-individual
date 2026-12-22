@@ -55,6 +55,17 @@ func loadProgress() -> void:
 	newGame = maxi(int(finished as float), 0) if finished is float else 0
 	showTimer = timer if timer is bool else false
 
+func hasProgress() -> bool:
+	return newGame > 0 || showTimer
+
+## As before the first run. The file is written anew once it and its backup are gone, as a
+## browser keeps what is written, not what is deleted: without it the old one would be back.
+func eraseProgress() -> void:
+	newGame = 0
+	showTimer = false
+	WimiStorage.delete(savePath)
+	saveProgress()
+
 func _process(delta):
 	time += delta
 	msec = int(fmod(time, 1) * 1000)

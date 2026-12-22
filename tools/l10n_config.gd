@@ -21,7 +21,13 @@ const WHERE: Dictionary[String, String] = {
 	"Licences": "The Credits screen, a button, and the title of the screen it opens: the licences of what the game is made with, which stay in English.",
 	"Back": "The last row of the settings, of the languages and of the licences.",
 	"Music volume": "Settings, before a line with a handle and a percentage.",
-	"Effects volume": "Settings, before a line with a handle and a percentage. All sounds but the music.",
+	"Effects volume": "Settings, before a line with a handle and a percentage. All sounds but the music and the ambience.",
+	"Ambience volume": "Settings, before a line with a handle and a percentage. The winds that blow now and then.",
+	"Erase progress": "Settings in the main menu, a row: what is kept of the endings reached (New Game+) is forgotten, after a question. A run is never kept.",
+	"Erase progress?": "The question it asks first, over the buttons Cancel and Erase.",
+	"New Game+ will be lost for good. Your settings stay.": "Under the question whether to erase the progress. Two short sentences.",
+	"Erase": "The button that does erase the progress.",
+	"Cancel": "The button that leaves the progress as it is, beside Erase.",
 	"Fullscreen": "Settings, a switch.",
 	"Press a key or click to go fullscreen": "Settings, in a browser only, under the switch: the browser waits for a press.",
 	"Language": "Settings, before the name of the language; and the title of the list it opens.",
@@ -65,4 +71,5 @@ func _init() -> void:
 	template_path = "res://locale/game.pot"
 	skip_files["res://Scenes/debug_room.tscn"] = "a test room no player reaches"
 	key_functions["Notice.new"] = [0]
+	key_functions["WimiMenuConfirm.ask"] = [1, 2, 3, 5]
 	hidden_functions.append_array(["bind", "get_volume"]) # what they are given here is a bus

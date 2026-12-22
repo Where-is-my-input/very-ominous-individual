@@ -1,5 +1,5 @@
 extends WimiSettings
-## Autoload "Settings": music and effects volume, fullscreen and the language. A change is
+## Autoload "Settings": music, effects and ambience volume, fullscreen and the language. A change is
 ## applied and saved at once (user://settings.cfg), and the file is read before
 ## the first scene, so before the first sound.
 ## 100% is the level default_bus_layout.tres gives the bus.
@@ -18,7 +18,7 @@ var waitingSince := 0
 var systemLocale := OS.get_locale()
 
 func _init() -> void:
-	audio_buses = ["Music", "Sfx"] # l10n-skip: buses
+	audio_buses = ["Music", "Sfx", "Ambience"] # l10n-skip: buses
 	language_codes = Languages.NAMES.keys()
 	# No rebinding: the Input Map stays as the project has it.
 	bindable_groups = [{"title": "", "actions": []}]
@@ -30,6 +30,12 @@ func _ready() -> void:
 	super()
 	if DisplayServer.get_name() != "headless":
 		get_tree().process_frame.connect(func() -> void: followWindow(get_window().mode))
+
+## A file from before the ambience had its own volume: it was one of the effects.
+func from_config(config: ConfigFile) -> void:
+	if !config.has_section_key(AUDIO, "Ambience"):
+		config.set_value(AUDIO, "Ambience", config.get_value(AUDIO, "Sfx", 1.0)) # l10n-skip: buses
+	super(config)
 
 ## The language of the game now: the chosen one, or the nearest to the system's.
 func spoken() -> String:

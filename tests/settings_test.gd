@@ -5,8 +5,8 @@ extends "res://tests/pad_case.gd"
 const SETTINGS := "res://settings.gd"
 const WORLD := "res://Scenes/world.tscn"
 const KINDS: Array[String] = ["AudioStreamPlayer", "AudioStreamPlayer2D", "AudioStreamPlayer3D"]
-## Music and Sfx at 100%: what the Master bus was set to before there were settings.
-const FULL := -15.0
+## Each volume at 100%: 15 dB over the jam game (N24).
+const FULL := 0.0
 
 var file := ""
 
@@ -20,8 +20,8 @@ func after_each() -> void:
 
 func levels() -> Array[float]:
 	var found: Array[float] = []
-	for bus: String in ["Master", "Music", "Sfx"]:
-		found.append(snappedf(AudioServer.get_bus_volume_db(AudioServer.get_bus_index(bus)), 0.01))
+	for bus: String in ["Master", "Music", "Sfx", "Ambience"]:
+		found.append(roundf(AudioServer.get_bus_volume_db(AudioServer.get_bus_index(bus)) * 100.0) / 100.0)
 	return found
 
 ## Another session's Settings, on the test's own file.
@@ -46,27 +46,53 @@ func test_the_settings_survive_a_restart() -> void:
 	var first := session()
 	first.call("set_volume", "Music", 0.3)
 	first.call("set_volume", "Sfx", 0.0)
+	first.call("set_volume", "Ambience", 0.7)
 	first.call("setFullscreen", true)
 	check(FileAccess.file_exists(file), "saved at once, not on leaving")
 	# As a crash or a closed browser tab leaves it: nothing more is written.
 	first.set("save_on_quit", false)
 	first.free()
 	Settings.apply_all()
-	check_eq(levels(), [0.0, FULL, FULL], "full volume again")
+	check_eq(levels(), [0.0, FULL, FULL, FULL], "full volume again")
 	var second := session()
 	check_near(second.call("get_volume", "Music"), 0.3, 0.001, "the music")
 	check_eq(second.call("get_volume", "Sfx"), 0.0, "the effects")
+	check_near(second.call("get_volume", "Ambience"), 0.7, 0.001, "the ambience")
 	check(second.call("isFullscreen"), "fullscreen")
 	check_near(levels()[1], FULL + linear_to_db(0.3), 0.02, "and applied as it starts")
 	check(AudioServer.is_bus_mute(AudioServer.get_bus_index("Sfx")), "0% is silent")
 
+func test_an_older_file_gives_the_ambience_the_effects_volume() -> void:
+	for effects: float in [0.4, 0.0]:
+		var first := session()
+		first.call("set_volume", "Sfx", effects)
+		first.call("set_volume", "Music", 0.6)
+		first.free()
+		var kept := ConfigFile.new()
+		kept.load(file)
+		kept.erase_section_key("audio", "Ambience")
+		kept.save(file)
+		var second := session()
+		check_near(second.call("get_volume", "Ambience"), effects, 0.001, "what moved the winds until then")
+		check_near(second.call("get_volume", "Music"), 0.6, 0.001, "the rest as it was")
+		second.call("set_volume", "Ambience", 0.9)
+		second.free()
+		var third := session()
+		check_near(third.call("get_volume", "Ambience"), 0.9, 0.001, "its own from then on")
+		check_near(third.call("get_volume", "Sfx"), effects, 0.001, "and the effects theirs")
+		third.free()
+		WimiStorage.delete(file)
+
 func test_each_volume_moves_only_its_bus() -> void:
-	check_eq(levels(), [0.0, FULL, FULL], "at 100%")
+	check_eq(levels(), [0.0, FULL, FULL, FULL], "at 100%")
 	Settings.set_volume("Music", 0.5)
-	check_near(levels(), [0.0, FULL - 6.02, FULL], 0.02, "music")
+	check_near(levels(), [0.0, FULL - 6.02, FULL, FULL], 0.02, "music")
 	Settings.set_volume("Music", 1.0)
 	Settings.set_volume("Sfx", 0.5)
-	check_near(levels(), [0.0, FULL, FULL - 6.02], 0.02, "effects")
+	check_near(levels(), [0.0, FULL, FULL - 6.02, FULL], 0.02, "effects")
+	Settings.set_volume("Sfx", 1.0)
+	Settings.set_volume("Ambience", 0.5)
+	check_near(levels(), [0.0, FULL, FULL, FULL - 6.02], 0.02, "ambience")
 
 func test_every_sound_is_on_a_bus_with_a_setting() -> void:
 	var players := 0
@@ -81,7 +107,7 @@ func test_every_sound_is_on_a_bus_with_a_setting() -> void:
 			for player in found:
 				players += 1
 				var bus: StringName = player.get("bus")
-				var wanted := &"Music" if player.name == &"AudioStreamPlayer" && scene == "world.tscn" else &"Sfx"
+				var wanted: StringName = {"background/AudioStreamPlayer": &"Music", "sfxBackground/Winds": &"Ambience", "Winds": &"Ambience"}.get(String(root.get_path_to(player)), &"Sfx")
 				check_eq(bus, wanted, "%s in %s" % [root.get_path_to(player), scene])
 		root.free()
 	check_gt(players, 8, "found the players")
@@ -158,6 +184,13 @@ func useTheRows() -> void:
 	stick(0.0, 0.0)
 	await settle()
 	check_near(Settings.get_volume("Sfx"), 0.9, 0.001, "the stick lowers the effects")
+	check_eq(Settings.get_volume("Ambience"), 1.0, "and not the ambience")
+	await tap(JOY_BUTTON_DPAD_DOWN)
+	check_eq(focused().name, &"Ambience", "which is the next row")
+	await tap(JOY_BUTTON_DPAD_LEFT)
+	await tapKey(KEY_LEFT)
+	check_near(Settings.get_volume("Ambience"), 0.8, 0.001, "a pad and keys lower it")
+	check_near(Settings.get_volume("Sfx"), 0.9, 0.001, "alone")
 	await tap(JOY_BUTTON_DPAD_DOWN)
 	check_eq(focusedText(), "Fullscreen", "the switch")
 	await tap(JOY_BUTTON_A)

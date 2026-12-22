@@ -91,9 +91,13 @@ msgstr "Zurück zum Checkpoint"
 msgid "Music volume"
 msgstr "Musik"
 
-#. Settings, before a line with a handle and a percentage. All sounds but the music.
+#. Settings, before a line with a handle and a percentage. All sounds but the music and the ambience.
 msgid "Effects volume"
 msgstr "Effekte"
+
+#. Settings, before a line with a handle and a percentage. The winds that blow now and then.
+msgid "Ambience volume"
+msgstr "Umgebung"
 
 #. Settings, a switch.
 msgid "Fullscreen"
@@ -102,6 +106,10 @@ msgstr "Vollbild"
 #. Settings, in a browser only, under the switch: the browser waits for a press.
 msgid "Press a key or click to go fullscreen"
 msgstr "Für Vollbild eine Taste drücken oder klicken"
+
+#. Settings in the main menu, a row: what is kept of the endings reached (New Game+) is forgotten, after a question. A run is never kept.
+msgid "Erase progress"
+msgstr "Fortschritt löschen"
 
 #. A key, as it is printed on the keyboard. Drawn as a key, on the Controls screen and in the notices.
 msgid "Space"
@@ -194,3 +202,19 @@ msgstr "Drücke %s für einen Dash"
 #. In play, at the top of the screen, for 5 seconds. Short: there is a game going on. %s is where the keys are drawn, one to three of them side by side.
 msgid "Press %s to grab boxes or interact with levers"
 msgstr "Mit %s Kisten greifen oder Hebel umlegen"
+
+#. The question it asks first, over the buttons Cancel and Erase.
+msgid "Erase progress?"
+msgstr "Fortschritt löschen?"
+
+#. Under the question whether to erase the progress. Two short sentences.
+msgid "New Game+ will be lost for good. Your settings stay."
+msgstr "Neues Spiel+ geht endgültig verloren. Die Einstellungen bleiben."
+
+#. The button that does erase the progress.
+msgid "Erase"
+msgstr "Löschen"
+
+#. The button that leaves the progress as it is, beside Erase.
+msgid "Cancel"
+msgstr "Abbrechen"

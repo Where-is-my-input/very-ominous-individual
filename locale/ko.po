@@ -91,9 +91,13 @@ msgstr "체크포인트로 돌아가기"
 msgid "Music volume"
 msgstr "배경음"
 
-#. Settings, before a line with a handle and a percentage. All sounds but the music.
+#. Settings, before a line with a handle and a percentage. All sounds but the music and the ambience.
 msgid "Effects volume"
 msgstr "효과음"
+
+#. Settings, before a line with a handle and a percentage. The winds that blow now and then.
+msgid "Ambience volume"
+msgstr "환경음"
 
 #. Settings, a switch.
 msgid "Fullscreen"
@@ -102,6 +106,10 @@ msgstr "전체 화면"
 #. Settings, in a browser only, under the switch: the browser waits for a press.
 msgid "Press a key or click to go fullscreen"
 msgstr "아무 키나 누르거나 클릭하면 전체 화면으로 바뀝니다"
+
+#. Settings in the main menu, a row: what is kept of the endings reached (New Game+) is forgotten, after a question. A run is never kept.
+msgid "Erase progress"
+msgstr "진행 데이터 삭제"
 
 #. A key, as it is printed on the keyboard. Drawn as a key, on the Controls screen and in the notices.
 msgid "Space"
@@ -194,3 +202,19 @@ msgstr "%s 눌러 대시"
 #. In play, at the top of the screen, for 5 seconds. Short: there is a game going on. %s is where the keys are drawn, one to three of them side by side.
 msgid "Press %s to grab boxes or interact with levers"
 msgstr "%s 눌러 상자를 잡거나 레버를 당기기"
+
+#. The question it asks first, over the buttons Cancel and Erase.
+msgid "Erase progress?"
+msgstr "진행 데이터를 삭제할까요?"
+
+#. Under the question whether to erase the progress. Two short sentences.
+msgid "New Game+ will be lost for good. Your settings stay."
+msgstr "새 게임+ 기록이 완전히 사라집니다. 설정은 유지됩니다."
+
+#. The button that does erase the progress.
+msgid "Erase"
+msgstr "삭제"
+
+#. The button that leaves the progress as it is, beside Erase.
+msgid "Cancel"
+msgstr "취소"

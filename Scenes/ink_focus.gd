@@ -21,6 +21,9 @@ func _init() -> void:
 
 func _process(delta: float) -> void:
 	var now := inUse()
+	# A row may be gone: the answers of a question.
+	if !is_instance_valid(row):
+		row = null
 	if now != row:
 		light(row, false)
 		row = now
@@ -42,7 +45,7 @@ func inUse() -> Control:
 
 ## Black on the chalk; as the theme has it elsewhere.
 func light(which: Control, on: bool) -> void:
-	if !is_instance_valid(which):
+	if which == null:
 		return
 	if which is Button:
 		which.theme_type_variation = &"" if !on else &"LitCheckButton" if which is CheckButton else &"LitButton"

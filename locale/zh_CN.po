@@ -91,9 +91,13 @@ msgstr "返回检查点"
 msgid "Music volume"
 msgstr "音乐音量"
 
-#. Settings, before a line with a handle and a percentage. All sounds but the music.
+#. Settings, before a line with a handle and a percentage. All sounds but the music and the ambience.
 msgid "Effects volume"
 msgstr "音效音量"
+
+#. Settings, before a line with a handle and a percentage. The winds that blow now and then.
+msgid "Ambience volume"
+msgstr "环境音量"
 
 #. Settings, a switch.
 msgid "Fullscreen"
@@ -102,6 +106,10 @@ msgstr "全屏"
 #. Settings, in a browser only, under the switch: the browser waits for a press.
 msgid "Press a key or click to go fullscreen"
 msgstr "按任意键或点击以进入全屏"
+
+#. Settings in the main menu, a row: what is kept of the endings reached (New Game+) is forgotten, after a question. A run is never kept.
+msgid "Erase progress"
+msgstr "清除进度"
 
 #. A key, as it is printed on the keyboard. Drawn as a key, on the Controls screen and in the notices.
 msgid "Space"
@@ -194,3 +202,19 @@ msgstr "按 %s 冲刺"
 #. In play, at the top of the screen, for 5 seconds. Short: there is a game going on. %s is where the keys are drawn, one to three of them side by side.
 msgid "Press %s to grab boxes or interact with levers"
 msgstr "按 %s 抓住箱子或拉动拉杆"
+
+#. The question it asks first, over the buttons Cancel and Erase.
+msgid "Erase progress?"
+msgstr "要清除进度吗？"
+
+#. Under the question whether to erase the progress. Two short sentences.
+msgid "New Game+ will be lost for good. Your settings stay."
+msgstr "新游戏+将永久丢失，无法恢复。设置会保留。"
+
+#. The button that does erase the progress.
+msgid "Erase"
+msgstr "清除"
+
+#. The button that leaves the progress as it is, beside Erase.
+msgid "Cancel"
+msgstr "取消"

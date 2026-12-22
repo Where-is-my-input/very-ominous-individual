@@ -30,6 +30,15 @@ value = 100.0
 script = ExtResource("2_slider")
 title = "Effects volume"
 
+[node name="Ambience" type="Range" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+step = 10.0
+value = 100.0
+script = ExtResource("2_slider")
+title = "Ambience volume"
+
 [node name="Fullscreen" type="CheckButton" parent="."]
 unique_name_in_owner = true
 layout_mode = 2
@@ -51,10 +60,19 @@ text = "Language"
 alignment = 0
 script = ExtResource("4_choice")
 
+[node name="Erase" type="Button" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "Erase progress"
+alignment = 0
+
 [node name="Back" type="Button" parent="."]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Back"
 alignment = 0
 
 [connection signal="pressed" from="Language" to="." method="_on_language_pressed"]
+[connection signal="pressed" from="Erase" to="." method="_on_erase_pressed"]
 [connection signal="pressed" from="Back" to="." method="_on_back_pressed"]

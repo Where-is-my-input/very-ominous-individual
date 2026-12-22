@@ -17,7 +17,7 @@ full release (saves, settings, translations), not new areas; the queue is in
 - Four levers turn off the four lamps of the starting corridor, which opens the way left to the
   void: the ending.
 - Finishing once starts New Game+ (one more jump and dash, an in-game timer toggle).
-  New Game+ and the toggle are kept in `user://progress.json`
+  New Game+ and the toggle are kept in `user://progress.json` until Settings > Erase progress
   (`stats.gd`); a run in progress is not.
 
 ## Where things are
@@ -28,9 +28,12 @@ full release (saves, settings, translations), not new areas; the queue is in
   what shows one listens to `changed`.
 - The bindings, keyboard and pad, are in the Input Map (`project.godot`). A stick counts as a d-pad
   (`player.gd`): never a fraction of the speed. Esc and Start are `pause`; the pad's Y and Back are free.
-- `settings.gd` (autoload `Settings`, on `wimi_settings`): music and effects volume and fullscreen, saved at
+- `settings.gd` (autoload `Settings`, on `wimi_settings`): music, effects and ambience volume and fullscreen, saved at
   once in `user://settings.cfg`. `Scenes/settings_rows.tscn` is its screen, in the main menu and the pause menu.
-  A sound names its bus, `Music` or `Sfx`, never Master; 100% is the bus's level in `default_bus_layout.tres`.
+  A sound names its bus, `Music`, `Sfx` or `Ambience` (the winds, `Scenes/sfx_background.tscn`), never Master; 100% is the bus's level in
+  `default_bus_layout.tres`: as loud as it can be with everything at once under full scale (`tests/mix_test.gd` adds it up). Master has a
+  limiter for the rest, but in a browser only the winds go through it: a louder sound or bus has to pass that test, not lean on it.
+  Its Erase progress (`canErase`, in the main menu only) calls `Stats.eraseProgress()`.
   In a browser, fullscreen waits for a key or a click.
 - `languages.gd`: the 12 languages, which one a player starts in, and the font of each (Open Sans, and `Fonts/<code>.otf` for
   Chinese, Japanese and Korean, with only the letters the game uses). `settings.gd` keeps the choice; the list is
@@ -76,7 +79,7 @@ full release (saves, settings, translations), not new areas; the queue is in
   the threads to what a button switched, `void.gdshader` the void. `tests/objects_test.gd` covers them.
 - `Scenes/hurt_fx.tscn` (in the player): all that shows on a hurt player, drawn in physics ticks from the player's signals
   and light; its numbers are at the top of the script. No lights in it. `tests/hurt_test.gd` covers it.
-- The UI (N13): `Default.tres` is the look of every control (variations: `Heading`, `Quiet`, `Key`, `Notice`, `LitButton`).
+- The UI (N13): `Default.tres` is the look of every control (variations: `Heading`, `Quiet`, `Key`, `Notice`, `LitButton`; `HeadingLabel` and `MutedLabel` are `WimiMenuConfirm`'s).
   `Scenes/ink_*.gd` draw in chalk with the pictures of `Art/ui/`, made by `tools/ui_art.gd` (its header has the
   command, then `--import`): `ink_focus` the stroke under the row in use (first child of a menu; the mouse moves the
   focus too), `ink_slider`, `ink_switch`, `ink_gauge` (health), `ink_symbol` (jump, dash and the other symbols).
@@ -120,7 +123,7 @@ The English text is the key; the others are in `locale/<code>.po`. To add or cha
 ## Tests
 
 `tests/*_test.gd`, run by `wimi_test`. They cover playing on a controller (N1), crossing between
-areas (N2), timing (N3), the pause menu (N4), the light (N7), the settings (N14), New Game+ kept (N15),
+areas (N2), timing (N3), the pause menu (N4), the light (N7), the settings (N14), New Game+ kept (N15) and erased (N24), how loud it all is together (`mix`, N24),
 the look and the liquid fog (N18), the sounds and the music (N23), the screens and bars (N13), the main character's animations (N22) and that a jump, a dash and a run stay as
 long, hanging on walls and returning to a checkpoint (N19), the languages (N16), what the build ships (N12: a file nothing loads
 goes in `exclude_filter`, in `export_presets.cfg`), and the game itself (N8): the levers and the way to the

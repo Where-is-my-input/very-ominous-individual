@@ -14,9 +14,10 @@ stream_2/stream = ExtResource("3_a5lde")
 [node name="sfxBackground" type="Node"]
 script = ExtResource("1_lh4mp")
 
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+[node name="Winds" type="AudioStreamPlayer" parent="."]
 stream = SubResource("AudioStreamRandomizer_dpevh")
-bus = &"Sfx"
+volume_db = -10.0
+bus = &"Ambience"
 
 [node name="Timer" type="Timer" parent="."]
 

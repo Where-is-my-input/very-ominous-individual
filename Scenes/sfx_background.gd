@@ -1,6 +1,8 @@
 extends Node
+## The winds, now and then, in every area: they come from nowhere, so they are as loud
+## wherever the player is.
 @onready var timer = $Timer
-@onready var audio_stream_player_2d = $AudioStreamPlayer2D
+@onready var winds: AudioStreamPlayer = $Winds
 
 func _ready():
 	timer.start(randf_range(0,10))
@@ -8,6 +10,6 @@ func _ready():
 
 
 func _on_timer_timeout():
-	if !audio_stream_player_2d.playing:
-		audio_stream_player_2d.play()
+	if !winds.playing:
+		winds.play()
 	timer.start(randf_range(0,10))

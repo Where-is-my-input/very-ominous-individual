@@ -112,9 +112,14 @@ msgstr ""
 msgid "Music volume"
 msgstr ""
 
-#. Settings, before a line with a handle and a percentage. All sounds but the music.
+#. Settings, before a line with a handle and a percentage. All sounds but the music and the ambience.
 #: Scenes/settings_rows.tscn
 msgid "Effects volume"
+msgstr ""
+
+#. Settings, before a line with a handle and a percentage. The winds that blow now and then.
+#: Scenes/settings_rows.tscn
+msgid "Ambience volume"
 msgstr ""
 
 #. Settings, a switch.
@@ -125,6 +130,11 @@ msgstr ""
 #. Settings, in a browser only, under the switch: the browser waits for a press.
 #: Scenes/settings_rows.tscn
 msgid "Press a key or click to go fullscreen"
+msgstr ""
+
+#. Settings in the main menu, a row: what is kept of the endings reached (New Game+) is forgotten, after a question. A run is never kept.
+#: Scenes/settings_rows.tscn
+msgid "Erase progress"
 msgstr ""
 
 #. A key, as it is printed on the keyboard. Drawn as a key, on the Controls screen and in the notices.
@@ -240,4 +250,24 @@ msgstr ""
 #. In play, at the top of the screen, for 5 seconds. Short: there is a game going on. %s is where the keys are drawn, one to three of them side by side.
 #: Scenes/hud.gd
 msgid "Press %s to grab boxes or interact with levers"
+msgstr ""
+
+#. The question it asks first, over the buttons Cancel and Erase.
+#: Scenes/settings_rows.gd
+msgid "Erase progress?"
+msgstr ""
+
+#. Under the question whether to erase the progress. Two short sentences.
+#: Scenes/settings_rows.gd
+msgid "New Game+ will be lost for good. Your settings stay."
+msgstr ""
+
+#. The button that does erase the progress.
+#: Scenes/settings_rows.gd
+msgid "Erase"
+msgstr ""
+
+#. The button that leaves the progress as it is, beside Erase.
+#: Scenes/settings_rows.gd
+msgid "Cancel"
 msgstr ""
