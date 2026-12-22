@@ -21,3 +21,11 @@ taken in. So save, then say so.
   turns its lamp off. If you then drop a box on the same button while you're still standing there,
   the lamp comes back on: each thing that arrives flips it again. When two things are on a button,
   should the lamp stay off until both have left?
+
+**Tier C**
+- [N18](ROADMAP.md#n18) (the visuals reworked). Three choices:
+  - The look: keep the black, white and grey world with better art, or bring in colour? A game or
+    picture you'd like it to feel like helps most.
+  - The art: pixel art, smooth drawn shapes, or something else?
+  - Who makes it: you draw it, Claude generates it (from code or Blender), or packs you pick? Pack
+    licences must allow a paid game.

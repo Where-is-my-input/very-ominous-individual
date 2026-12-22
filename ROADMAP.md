@@ -46,7 +46,8 @@ The queue at a glance, in its order.
 
 **Tier A**
 - N6 (S) - a second thing on a button doesn't undo it (waiting on your answer in QUESTIONS.md)
-- N7 (M) - light detection costs less per frame (being built: Claude)
+
+- N19 (S) - no hanging on walls, and no returning to a checkpoint that isn't there (being built: Claude)
 
 **Tier B**
 - N8 (M) - automated tests
@@ -58,6 +59,7 @@ The queue at a glance, in its order.
 **Tier C**
 - N13 (M) - a UI that is easier to use and looks better (after N1, N4)
 - N14 (M) - volume and fullscreen settings that are kept (after N4)
+- N18 (L) - the whole visuals reworked (waiting on your answer in QUESTIONS.md)
 
 **Tier D**
 - N15 (S) - New Game+ is still there after closing the game
@@ -78,6 +80,11 @@ build). N15 (saving New Game+) is settled by it: yes.
 **Your answers, 21 December 2026:** itch.io and paid (N17, N11); Return to checkpoint moves to the
 pause menu (N4); the stick's full speed stays (N1); the jam logos go (N13); the languages follow
 Steam's (N16).
+
+**Added 21 December 2026, from the dashboard:** N18 (the visuals), in tier C with the UI it belongs
+with. It needs your direction before it starts.
+
+**Added 21 December 2026, from the Loose ends:** N19, two bugs found while building N2, in tier A.
 
 #### A. Top priority: performance, bugs and broken controls
 
@@ -104,14 +111,16 @@ Steam's (N16).
     question about this in QUESTIONS.md).
   - **Done when:** a button stays pressed until the last body leaves.
 
-- <a id="n7"></a>N7. **Light detection costs less per frame (M).** Added 21 December 2026, from the
-  survey.
-  - The player renders the world a second time into a SubViewport, reads it back from the GPU and
-    resizes it to one pixel, every frame. This is usually expensive, more so on the Web build.
-    The cost is not measured yet.
-  - Measure first; then read a small region, or work out the light from the lamps themselves,
-    keeping shadows from walls and boxes.
-  - **Done when:** the before and after frame times are in the notes, and the same spots burn.
+- N7. Light detection costs less per frame. ✅ Built 21 December 2026
+  ([notes](docs/roadmap-built.md#n7-light-detection-costs-less-per-frame)).
+
+- <a id="n19"></a>N19. **No hanging on walls, and no returning to a checkpoint that isn't there (S).** Added 21
+  December 2026, from two Loose ends of N2.
+  - Jumping while pushing against a wall can leave the player hanging in the air, even after letting go:
+    seen in area 1 near (3846, 146).
+  - Dying, or returning to a checkpoint, moves the player but loads no area and sets no camera limits. If
+    the checkpoint's area was freed, the player may drop into nothing. Read in the code, not reproduced.
+  - **Done when:** both are reproduced in a test, and fixed.
 
 #### B. Small improvements
 
@@ -133,6 +142,7 @@ Steam's (N16).
   - It imports and runs on 4.8 with no errors at startup. 4.8 rewrites the `.import` files:
     commit that alone, and set the engine feature and `config/version`.
   - Move the deprecated `TileMap` in `tile_map.tscn` to `TileMapLayer`.
+    (`light_meter.gd` names the type too, since N7).
   - **Done when:** opening the project changes no file, and every area looks as before.
 
 - <a id="n11"></a>N11. **Credits and licences in a file (S).** Added 21 December 2026, from the survey.
@@ -168,6 +178,18 @@ Steam's (N16).
     loops. `wimi_settings`.
   - **Done when:** music and effects volume and fullscreen survive a restart.
 
+- <a id="n18"></a>N18. **The whole visuals reworked (L).** Added 21 December 2026, from the dashboard:
+  "Rework the whole visuals".
+  - What is there now: Kenney's tiles in near-black greys, a hand-drawn player with no animation, three
+    spider frames, flat grey light cones, a plain dark background, and large areas that read as one
+    black mass.
+  - Which style, and who makes the art, is yours to say (QUESTIONS.md). Split into phases then: a look
+    tried in one area first, then the tiles and backgrounds, the player and spiders, the lights.
+  - The light must stay readable: what burns is what looks lit. The player's brightness and the darkness
+    are constants in `light_meter.gd` (N7), and `tests/light_picture.tscn` checks them.
+  - The UI (N13) and the hurt effects (N9) should share the look.
+  - **Done when:** you've seen every area in the new look and accepted it.
+
 #### D. New features (last)
 
 - <a id="n15"></a>N15. **New Game+ is still there after closing the game (S).** Added 21 December 2026,
@@ -200,13 +222,11 @@ Bugs and gaps found while building something else, not fixed on the way.
 - `tests/` and the modules' own tests would ship in the Web build, which exports everything (from N1;
   for N12 or N17).
 
-- Jumping while pushing against a wall can leave the player hanging in the air, even after letting
-  go: seen in area 1 near (3846, 146) (from N2).
-- Dying after the last checkpoint's area was freed may drop the player into nothing: returning to a
-  checkpoint loads no area and moves no camera limits. Read in the code, not reproduced (from N2).
 - A spider hit or a dash takes health without telling the bar, which catches up a moment later (from
   N3).
-- With the player outside the camera's limits, a dark spot reads as lit and burns (from N2; for N7).
+
+- `LightWithShadow` in `light_bulb.tscn` is hidden, so it lights nothing, though it looks meant to
+  cast the player's shadow (from N7; for N18).
 
 ## Later
 Ideas outside the queue, not to be started until you say so.

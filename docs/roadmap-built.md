@@ -115,6 +115,33 @@ open in these notes are gathered in [QUESTIONS.md](../QUESTIONS.md).
       Built by Claude (Opus).
     - **Try by hand:** finish a run and read the time.
 
+### N7. Light detection costs less per frame
+
+- N7. **Light detection costs less per frame (M).** Added 21 December 2026, from the
+  survey.
+  - The player renders the world a second time into a SubViewport, reads it back from the GPU and
+    resizes it to one pixel, every frame. This is usually expensive, more so on the Web build.
+    The cost is not measured yet.
+  - Measure first; then read a small region, or work out the light from the lamps themselves,
+    keeping shadows from walls and boxes.
+  - **Done when:** the before and after frame times are in the notes, and the same spots burn.
+  - ✅ **Built (21 December 2026).** The light that burns is worked out from the lamps and what gives
+    shade, once per physics tick. The player no longer draws the world a second time.
+    - **The numbers:** a frame with every lamp of the area on, before and now, against no light
+      reading at all. Desktop (RTX 4070), area 1: 6.5 ms, now 4.3 (4.2 without). Area 4: 2.7, now
+      1.5 (1.6). Area 6: 3.6, now 2.1 (2.5). In Chrome: 22.8, now 14.6 (14.2); 10.6, now 6.0 (5.7);
+      12.8, now 8.8 (8.8). Medians on a shared PC, so the last decimals are noise.
+    - **The same spots burn:** compared every 6 px in all 8 areas, 0.07% of 615,572 spots differ,
+      all within 3 px of a shadow's edge.
+    - The Loose end from N2 is gone too: off camera, the old reading froze, so a dark spot could go on
+      burning.
+    - The small dot at the player's feet is gone: it was the old reading's picture. Something drawn
+      over the player no longer changes how much the light burns.
+    - **Tests:** `light_test.gd`; all 79 of the game's tests pass. `tests/light_picture.tscn` compares
+      the burning light with the one on screen, in a window. Built by an Opus agent at high effort.
+    - **Not verified:** a full run on foot, weaker graphics cards, browsers other than Chrome.
+    - **Try by hand:** stand at the edge of a light, behind a box and under a moving platform.
+
 ## B. Small improvements
 
 ## C. Bigger improvements
