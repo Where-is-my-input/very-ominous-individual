@@ -3,6 +3,7 @@ extends MarginContainer
 @onready var credits = %Credits
 @onready var check_button = $CenterContainer/VBoxContainer/CheckButton
 @onready var texture_rect_4 = $"../TextureRect4"
+@onready var settingsPage: CanvasLayer = %SettingsPage
 
 func _ready():
 	check_button.visible = false
@@ -27,3 +28,11 @@ func _on_check_button_toggled(toggled_on):
 
 func _on_controls_pressed():
 	get_tree().change_scene_to_file("res://Scenes/controls.tscn")
+
+func _on_settings_pressed() -> void:
+	settingsPage.visible = true
+	(%Screens as WimiMenuStack).reset(%SettingsRows as WimiMenuScreen)
+
+func _on_settings_back() -> void:
+	settingsPage.visible = false
+	(%Settings as Button).grab_focus()

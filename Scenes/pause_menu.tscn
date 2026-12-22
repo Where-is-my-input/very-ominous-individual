@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://Scenes/pause_menu.gd" id="1_pause"]
 [ext_resource type="Script" path="res://addons/wimi_ui/wimi_menu_stack.gd" id="2_stack"]
 [ext_resource type="Script" path="res://addons/wimi_ui/wimi_menu_screen.gd" id="3_screen"]
+[ext_resource type="PackedScene" path="res://Scenes/settings_rows.tscn" id="4_settings"]
 
 [node name="pauseMenu" type="CanvasLayer"]
 process_mode = 3
@@ -29,6 +30,7 @@ mouse_filter = 2
 layout_mode = 2
 
 [node name="Label" type="Label" parent="CenterContainer/VBoxContainer"]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Paused"
 horizontal_alignment = 1
@@ -43,6 +45,7 @@ unique_name_in_owner = true
 layout_mode = 2
 script = ExtResource("3_screen")
 screen_id = "pause"
+title = "Paused"
 
 [node name="Continue" type="Button" parent="CenterContainer/VBoxContainer/Screens/Rows"]
 layout_mode = 2
@@ -53,10 +56,20 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "Return to checkpoint"
 
+[node name="Settings" type="Button" parent="CenterContainer/VBoxContainer/Screens/Rows"]
+layout_mode = 2
+text = "Settings"
+
 [node name="MainMenu" type="Button" parent="CenterContainer/VBoxContainer/Screens/Rows"]
 layout_mode = 2
 text = "Main Menu"
 
+[node name="SettingsRows" parent="CenterContainer/VBoxContainer/Screens" instance=ExtResource("4_settings")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
 [connection signal="pressed" from="CenterContainer/VBoxContainer/Screens/Rows/Continue" to="." method="close"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/Screens/Rows/Checkpoint" to="." method="_on_checkpoint_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Screens/Rows/Settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/Screens/Rows/MainMenu" to="." method="_on_main_menu_pressed"]

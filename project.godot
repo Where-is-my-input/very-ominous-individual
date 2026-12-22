@@ -17,6 +17,7 @@ config/icon="res://Art/playerGameOver.png"
 
 [autoload]
 
+Settings="*res://settings.gd"
 Stats="*res://stats.gd"
 Prompts="*res://prompts.gd"
 

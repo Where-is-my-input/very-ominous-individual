@@ -58,7 +58,7 @@ func test_from_the_menu_to_the_ending_and_back() -> void:
 	check(await wait_until(func() -> bool: return focusedText() == "Main Menu", 3.0), "the ending focuses its button")
 	await tap(JOY_BUTTON_A)
 	check(await arrived(MENU), "A goes back to the menu")
-	for i in 3:
+	for i in 4:
 		await tap(JOY_BUTTON_DPAD_DOWN)
 	await tap(JOY_BUTTON_A)
 	check(Stats.showTimer, "the New Game+ timer switch is reached and flipped")

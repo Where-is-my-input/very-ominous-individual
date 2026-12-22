@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://ciovatly52v81"]
+[gd_scene load_steps=9 format=3 uid="uid://ciovatly52v81"]
 
 [ext_resource type="Script" uid="uid://bt6nglepp30wg" path="res://Scenes/main_menu.gd" id="1_x5788"]
 [ext_resource type="Texture2D" uid="uid://34skb887xd71" path="res://Art/GWJ/GWJ-Full-Logo-tag-4k.png" id="2_qilxn"]
@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://dohu0lqfgieqk" path="res://Art/GWJ/69-All-Cards.png" id="4_tboj6"]
 [ext_resource type="Texture2D" uid="uid://ccegoscbxx6fx" path="res://Art/playerGameOver.png" id="5_wymxu"]
 [ext_resource type="Texture2D" uid="uid://bsj0d8qnks6fu" path="res://Art/title.png" id="6_frn6b"]
+[ext_resource type="Script" path="res://addons/wimi_ui/wimi_menu_stack.gd" id="7_stack"]
+[ext_resource type="PackedScene" path="res://Scenes/settings_rows.tscn" id="8_settings"]
 
 [node name="Node" type="Node"]
 
@@ -38,6 +40,11 @@ text = "Credits"
 unique_name_in_owner = true
 layout_mode = 2
 text = "Controls"
+
+[node name="Settings" type="Button" parent="MainMenu/CenterContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Settings"
 
 [node name="CheckButton" type="CheckButton" parent="MainMenu/CenterContainer/VBoxContainer"]
 layout_mode = 2
@@ -90,7 +97,46 @@ pivot_offset = Vector2(474.382, 356.558)
 mouse_filter = 2
 texture = ExtResource("6_frn6b")
 
+[node name="SettingsPage" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+visible = false
+
+[node name="Black" type="ColorRect" parent="SettingsPage"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="SettingsPage"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SettingsPage/CenterContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SettingsPage/CenterContainer/VBoxContainer"]
+layout_mode = 2
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="Screens" type="Container" parent="SettingsPage/CenterContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("7_stack")
+
+[node name="SettingsRows" parent="SettingsPage/CenterContainer/VBoxContainer/Screens" instance=ExtResource("8_settings")]
+unique_name_in_owner = true
+layout_mode = 2
+
 [connection signal="pressed" from="MainMenu/CenterContainer/VBoxContainer/StartGame" to="MainMenu" method="_on_start_game_pressed"]
 [connection signal="pressed" from="MainMenu/CenterContainer/VBoxContainer/Credits" to="MainMenu" method="_on_credits_pressed"]
 [connection signal="pressed" from="MainMenu/CenterContainer/VBoxContainer/Controls" to="MainMenu" method="_on_controls_pressed"]
 [connection signal="toggled" from="MainMenu/CenterContainer/VBoxContainer/CheckButton" to="MainMenu" method="_on_check_button_toggled"]
+[connection signal="pressed" from="MainMenu/CenterContainer/VBoxContainer/Settings" to="MainMenu" method="_on_settings_pressed"]
+[connection signal="back_requested" from="SettingsPage/CenterContainer/VBoxContainer/Screens/SettingsRows" to="MainMenu" method="_on_settings_back"]

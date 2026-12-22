@@ -17,7 +17,7 @@ full release (saves, settings, translations), not new areas; the queue is in
 - Four levers turn off the four lamps of the starting corridor, which opens the way left to the
   void: the ending.
 - Finishing once starts New Game+ (one more jump and dash, a return to the checkpoint: R or a row of the
-  pause menu, an in-game timer toggle). It lasts until the game is closed: nothing is saved.
+  pause menu, an in-game timer toggle). It lasts until the game is closed: only the settings are saved.
 
 ## Where things are
 
@@ -26,6 +26,10 @@ full release (saves, settings, translations), not new areas; the queue is in
   buttons, read from the Input Map. Text that names a button asks it and listens to `changed`.
 - The bindings, keyboard and pad, are in the Input Map (`project.godot`). A stick counts as a d-pad
   (`player.gd`): never a fraction of the speed. Esc and Start are `pause`; the pad's Y and Back are free.
+- `settings.gd` (autoload `Settings`, on `wimi_settings`): music and effects volume and fullscreen, saved at
+  once in `user://settings.cfg`. `Scenes/settings_rows.tscn` is its screen, in the main menu and the pause menu.
+  A sound names its bus, `Music` or `Sfx`, never Master; 100% is the bus's level in `default_bus_layout.tres`.
+  In a browser, fullscreen waits for a key or a click.
 - `Scenes/world.tscn` + `world.gd`: the game. The map is eight chunks (`world_1.tscn` to
   `world_8.tscn`), loaded and freed by `loadder.tscn` triggers at positions fixed in `world.gd`.
   `world_1` is the start hub and the ending.
@@ -55,7 +59,7 @@ full release (saves, settings, translations), not new areas; the queue is in
 ## Tests
 
 `tests/*_test.gd`, run by `wimi_test`. So far they cover playing on a controller (N1), crossing between
-areas (N2), timing (N3), the pause menu (N4), the light (N7) and what the build ships (N12: a file nothing
+areas (N2), timing (N3), the pause menu (N4), the light (N7), the settings (N14) and what the build ships (N12: a file nothing
 loads goes in `exclude_filter`, in `export_presets.cfg`); N8 adds the rest. Run them on a copy
 (`WIMI_TEST_COPY=1`, made in `build/`) until N10: the import step rewrites the `.import` files.
 
@@ -69,15 +73,16 @@ WIMI_TEST_COPY=1 bash addons/wimi_test/run_tests.sh --test=res://tests  # only t
 
 After changing a lamp, what gives shade, the player's sprite or `light_meter.gd`, check that the light that
 burns is the light on screen, everywhere. It draws, so it needs a window (1 min; on a copy, imported).
-`-- --area=4` does one area, `-- --out=<dir>` saves the pictures:
+`--area=4` does one area, `--out=<dir>` saves the pictures; `--profile` keeps it off the player's settings:
 
 ```
-timeout 300 "<godot>" --path . --log-file build/light.log res://tests/light_picture.tscn
+timeout 300 "<godot>" --path . --log-file build/light.log res://tests/light_picture.tscn -- --profile=light
 ```
 
 ## Shared modules
 
-`wimi_input` (device in use, button names), `wimi_ui` (the pause menu's stack and screen),
+`wimi_input` (device in use, button names), `wimi_ui` (the menus' stack, screens and rows),
+`wimi_settings` (the settings, saved through `wimi_storage`),
 `wimi_release` (checks on the build, never shipped) and
 `wimi_test`. They come from `J:\GitHub Repositories\wimi-components`:
 

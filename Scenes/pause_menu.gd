@@ -11,10 +11,13 @@ signal checkpointAsked
 @onready var screens: WimiMenuStack = %Screens
 @onready var rows: WimiMenuScreen = %Rows
 @onready var checkpointRow: Button = %Checkpoint
+@onready var settingsRows: WimiMenuScreen = %SettingsRows
+@onready var title: Label = %Label
 
 func _ready() -> void:
 	visible = false
 	rows.back_requested.connect(close)
+	screens.changed.connect(func(screen: WimiMenuScreen) -> void: title.text = screen.title)
 	Prompts.padLost.connect(open)
 
 func _notification(what: int) -> void:
@@ -52,6 +55,9 @@ func _shortcut_input(event: InputEvent) -> void:
 func _on_checkpoint_pressed() -> void:
 	close()
 	checkpointAsked.emit()
+
+func _on_settings_pressed() -> void:
+	screens.push(settingsRows)
 
 func _on_main_menu_pressed() -> void:
 	# The run leaves the tree first and still paused, so that nothing more can

@@ -316,13 +316,13 @@ func checkFree(box: RigidBody2D, label: String) -> void:
 
 func test_the_checkpoint_row_is_for_new_game_plus() -> void:
 	await pause()
-	check_eq(rowNames(), ["Continue", "Main Menu"], "a first run")
+	check_eq(rowNames(), ["Continue", "Settings", "Main Menu"], "a first run")
 	world.call("returnToCheckpoint")
 	check_eq(world.get("checkpointCount"), 0, "and nothing else returns there")
 	await tap(JOY_BUTTON_START)
 	await start(1)
 	await pause()
-	check_eq(rowNames(), ["Continue", "Return to checkpoint", "Main Menu"], "New Game+")
+	check_eq(rowNames(), ["Continue", "Return to checkpoint", "Settings", "Main Menu"], "New Game+")
 
 func test_returning_to_the_checkpoint_and_putting_the_boxes_back() -> void:
 	await start(1)

@@ -95,7 +95,6 @@ func death():
 	player.respawn(checkPoint)
 
 func playST(st):
-	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Master"), -15)
 	audio_stream_player.stream = st
 	audio_stream_player.play()
 

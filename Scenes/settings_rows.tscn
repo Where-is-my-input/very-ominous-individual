@@ -1,0 +1,60 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://Scenes/settings_rows.gd" id="1_rows"]
+[ext_resource type="Script" path="res://addons/wimi_ui/wimi_number_row.gd" id="2_number"]
+[ext_resource type="Script" path="res://addons/wimi_ui/wimi_toggle_row.gd" id="3_toggle"]
+
+[node name="SettingsRows" type="VBoxContainer"]
+script = ExtResource("1_rows")
+screen_id = "settings"
+title = "Settings"
+
+[node name="Music" type="SpinBox" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+step = 10.0
+value = 100.0
+suffix = "%"
+script = ExtResource("2_number")
+title = "Music volume"
+accept_steps = false
+drag_steps = false
+title_color = Color(0, 0, 0, 1)
+arrow_color = Color(0, 0, 0, 1)
+arrow_focus_color = Color(0, 0, 0, 1)
+
+[node name="Effects" type="SpinBox" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+step = 10.0
+value = 100.0
+suffix = "%"
+script = ExtResource("2_number")
+title = "Effects volume"
+accept_steps = false
+drag_steps = false
+title_color = Color(0, 0, 0, 1)
+arrow_color = Color(0, 0, 0, 1)
+arrow_focus_color = Color(0, 0, 0, 1)
+
+[node name="Fullscreen" type="CheckButton" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Fullscreen"
+script = ExtResource("3_toggle")
+
+[node name="Hint" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Press a key or click to go fullscreen"
+horizontal_alignment = 1
+
+[node name="Back" type="Button" parent="."]
+layout_mode = 2
+text = "Back"
+
+[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]

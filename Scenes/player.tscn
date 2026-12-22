@@ -42,6 +42,7 @@ bus = &"Sfx"
 
 [node name="sfxHit" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("4_2l08b")
+bus = &"Sfx"
 
 [node name="sfxBurning" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("4_twatu")
