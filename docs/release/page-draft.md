@@ -60,7 +60,7 @@ Traditional Chinese, Japanese, Korean
 > IgnasD, TinyWorlds, qubodup, spookymodem and the Blender Foundation. Tiles by Kenney. The spiders are drawn after those of Stephen
 > Challener (Redshrike) and Poss. Made with Godot Engine. Every licence is in the game, under Credits.
 >
-> **Made with AI:** much of the code written since the jam, the scripts that draw the world, the objects and the menus, and the
+> **Made with AI:** much of the code written since the jam, the scripts that draw the world, the main character, the objects and the menus, and the
 > translations were made with the help of an AI (Claude). No image generator was used. The music and the sounds are by the
 > people above.
 
@@ -105,7 +105,7 @@ Traditional Chinese, Japanese, Korean
 > IgnasD, TinyWorlds, qubodup, spookymodem e Blender Foundation. Tiles de Kenney. As aranhas foram desenhadas a partir das de Stephen
 > Challener (Redshrike) e Poss. Feito com Godot Engine. Todas as licenças estão no jogo, em Créditos.
 >
-> **Feito com IA:** boa parte do código escrito depois da jam, os scripts que desenham o mundo, os objetos e os menus, e as
+> **Feito com IA:** boa parte do código escrito depois da jam, os scripts que desenham o mundo, a personagem, os objetos e os menus, e as
 > traduções foram feitos com a ajuda de uma IA (Claude). Nenhum gerador de imagens foi usado. A música e os sons são das
 > pessoas acima.
 
@@ -113,4 +113,3 @@ Traditional Chinese, Japanese, Korean
 
 - The music's credit depends on its licence (N11).
 - The sentence on AI is a draft of the disclosure: yours to decide.
-- After the new main character lands (N22), say in the AI lines how she was drawn.

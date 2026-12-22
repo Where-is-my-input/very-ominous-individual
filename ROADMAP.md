@@ -54,7 +54,6 @@ The queue at a glance, in its order.
 **Tier C**
 - N13 (M) - a UI that is easier to use and looks better (built; waiting for you to look at each screen)
 - N18 (L) - the whole visuals reworked (all built; waiting for you to see every area and accept it)
-- N22 (M) - the main character redrawn and animated (built on branch `n22`, waiting on your answer in QUESTIONS.md)
 
 **Tier D**
 
@@ -231,26 +230,8 @@ run, and R no longer does it); N18 has its look, its style and who makes it.
       light on screen. Built by an Opus agent at high effort.
     - **Not verified:** a run by hand, a browser, a weaker PC, the void with the corridor lit.
 
-- <a id="n22"></a>N22. **The main character redrawn and animated (M).** Added 22 December 2026, from the
-  dashboard: "Don't forget to fully redraw and animate the main character".
-  - Today it is one still picture, `Art/Player.png`, flipped to face the other way.
-  - Redrawn in the pen strokes of N18, from the same character: the scribbled hair and the thin legs.
-    Drawn by a script, like the rest.
-  - Animated: standing, running, jumping, falling, landing, dashing, carrying a box, pulling a lever,
-    being hurt and dying. The hurt effects (N9) go with it.
-  - What burns must not change: the brightness of the picture is `SKIN` in `light_meter.gd`. Its size and
-    collision stay. The ending's picture and the icon follow the new drawing.
-  - **Done when:** you've seen it move in the game and accepted it.
-  - 🔶 **Built (22 December 2026), on the branch `n22`, not in the game yet.** She is redrawn from your picture and
-    drawn in pen strokes as the game runs, her hair trailing behind her.
-    - She breathes, blinks, runs, turns, jumps, falls, lands, dashes, holds a box, pulls a lever, is
-      bitten, burns, dies and gets up at the checkpoint. Left alone for 7 seconds, she tilts her head and
-      stares.
-    - She now faces the way she runs, and is brighter in the dark. How she moves and what burns her are
-      unchanged.
-    - The ending, the menus and the icon have a new picture, after yours.
-    - **Tests:** all 156 pass. Built by an Opus agent at high effort.
-    - **Not verified:** a run by hand, a browser, a weaker PC.
+- N22. The main character redrawn and animated. ✅ Built 22 December 2026
+  ([notes](docs/roadmap-built.md#n22-the-main-character-redrawn-and-animated)).
 
 #### D. New features (last)
 

@@ -307,6 +307,32 @@ open in these notes are gathered in [QUESTIONS.md](../QUESTIONS.md).
       open it again.
     - **For you to decide:** whether 100% should be louder, and whether the wind counts as an effect.
 
+### N22. The main character redrawn and animated
+
+- N22. **The main character redrawn and animated (M).** Added 22 December 2026, from the
+  dashboard: "Don't forget to fully redraw and animate the main character".
+  - Today it is one still picture, `Art/Player.png`, flipped to face the other way.
+  - Redrawn in the pen strokes of N18, from the same character: the scribbled hair and the thin legs.
+    Drawn by a script, like the rest.
+  - Animated: standing, running, jumping, falling, landing, dashing, carrying a box, pulling a lever,
+    being hurt and dying. The hurt effects (N9) go with it.
+  - What burns must not change: the brightness of the picture is `SKIN` in `light_meter.gd`. Its size and
+    collision stay. The ending's picture and the icon follow the new drawing.
+  - **Done when:** you've seen it move in the game and accepted it.
+  - 🔶 **Built (22 December 2026), on the branch `n22`, not in the game yet.** She is redrawn from your picture and
+    drawn in pen strokes as the game runs, her hair trailing behind her.
+    - She breathes, blinks, runs, turns, jumps, falls, lands, dashes, holds a box, pulls a lever, is
+      bitten, burns, dies and gets up at the checkpoint. Left alone for 7 seconds, she tilts her head and
+      stares.
+    - She now faces the way she runs, and is brighter in the dark. How she moves and what burns her are
+      unchanged.
+    - The ending, the menus and the icon have a new picture, after yours.
+    - **Tests:** all 156 pass. Built by an Opus agent at high effort.
+    - **Not verified:** a run by hand, a browser, a weaker PC.
+  - ✅ **In the game since 22 December 2026 (0.7.0).** Your answer, on whether she is ready to go in: "Yes, put her in".
+    - **Tests:** all 191 of the game's pass with everything else in it, and the light that burns is still the
+      light on screen.
+
 ## D. New features (last)
 
 ### N15. New Game+ is still there after closing the game

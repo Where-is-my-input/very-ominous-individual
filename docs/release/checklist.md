@@ -11,7 +11,7 @@ and no account was touched.
 - [ ] **The music, Endless Void (Tsorthan Grove): no licence is known.** Open
       [its page](https://opengameart.org/content/endless-void) (probably that one). If it doesn't allow a paid game, the
       music has to be replaced.
-- [ ] **The art said to be yours:** `Art/Player.png` (until N22 lands), `playerGameOver.png` (also the icon), `title.png`
+- [ ] **The art said to be yours:** `Art/Player.png` and `playerGameOver.png` (the character now is drawn after them), `title.png`
       and `light.png`. Is all of it your own? Which font is the title lettered in, and may it be used in a logo?
 - [ ] **CC BY 3.0, as search results describe them:** Fire Loop, Spider Chattering, Fire Whip Hit and Jump Sound Effect
       (both Yo Frankie!), and the spiders the new ones are drawn after. CC BY 3.0 allows a paid game with credit, which
@@ -24,11 +24,11 @@ Settled: Godot (MIT) and the letters (Open Sans and Noto Sans CJK, OFL 1.1). The
 
 ## Before uploading
 
-- [ ] Wait for what should be in the release (the main character, N22), then make the builds again: `bash tools/release.sh`.
+- [ ] The builds of 0.7.0 are ready, the main character included. After any later change, make them again: `bash tools/release.sh`.
       `bash tools/release.sh --check` plays the Windows one from the menu to the ending.
-- [ ] Decide the version: `config/version` in `project.godot`. 0.6.0 today; 1.0.0 for the release? Both builds take it
+- [ ] Decide the version: `config/version` in `project.godot`. 0.7.0 today; 1.0.0 for the release? Both builds take it
       from there.
-- [ ] Take the screenshots again after N22: those of today show the old main character.
+- [ ] Look at the screenshots, taken again from 0.7.0 with the new main character.
 - [ ] Play the Windows build once yourself, with sound and with your pad.
 
 ## The account
@@ -94,7 +94,7 @@ listings); for games it asks for it, and a false answer costs the place in the l
 
 - **Code: yes.** Much of the code since the jam was written by an AI (Claude).
 - **Text: yes.** The translations were written by it, and not yet read by native speakers.
-- **Graphics: yes.** No image generator was used, but the walls, trees, fog, objects, spiders and menus are drawn by
+- **Graphics: yes.** No image generator was used, but the main character (after your own drawing), walls, trees, fog, objects, spiders and menus are drawn by
   scripts that the AI wrote.
 - **Sound: no.** The sounds and the music are by the people named in the credits.
 
