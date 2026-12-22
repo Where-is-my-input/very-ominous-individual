@@ -19,6 +19,9 @@ const JUMP_READY = 35.0
 const COOLDOWN_RATE = 60.0
 const BURN_RATE = 60.0 # in the brightest light; less in a dimmer one
 const HEAL_RATE = 60.0
+# Areas meet a pixel out of line (world.gd): where a wall goes on from one to the
+# other, its lower part sticks out by that much. Less than this is no floor.
+const LEDGE = 1.5
 
 # Get the gravity from the project settings to be synced with RigidBody nodes.
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
@@ -57,6 +60,12 @@ var stickIsDown = false
 
 # Just back from the pause menu: a press from this very moment was for the menu.
 var backThisTick = false
+
+func _ready() -> void:
+	# True, as it is by default, makes a floor of the wall for a player who pushes
+	# against it as the floor under them goes (a platform, a box): they hang there,
+	# sinking a pixel a tick, with every jump back, for as long as they push.
+	floor_block_on_wall = false
 
 # Told in the same physics tick it burns in, so it is always the light of where
 # the player stands, and nothing is read while the game is paused.
@@ -174,6 +183,8 @@ func _physics_process(delta):
 		if c.get_collider() is RigidBody2D:
 			c.get_collider().apply_central_impulse(-c.get_normal() * push_force)
 
+	slipOffLedge()
+
 	if isDashing:
 		dashLeft -= delta
 		if dashLeft <= 0:
@@ -181,6 +192,17 @@ func _physics_process(delta):
 	coolDown(delta)
 	readLight()
 	burnOrHeal(delta)
+
+# A ledge that thin, sticking out of a wall, held the player up in mid-air: past it.
+func slipOffLedge() -> void:
+	if !is_on_floor() || isDashing:
+		return
+	for side: float in [-1.0, 1.0]:
+		var away := Vector2(-side * LEDGE, 0)
+		var there := global_transform.translated(away)
+		if test_move(global_transform, -away) && !test_move(global_transform, away) && !test_move(there, Vector2.DOWN * 2):
+			position += away + Vector2.DOWN
+			return
 
 #Fall through one way platform
 func fallThrough() -> void:
@@ -265,5 +287,8 @@ func jumpPowerUp():
 
 func respawn(v):
 	global_position = v
+	# Nothing of the way they died: no fall, knockback or dash goes on from there.
+	velocity = Vector2.ZERO
+	isDashing = false
 	isLit = false
 	luminance = 0.0

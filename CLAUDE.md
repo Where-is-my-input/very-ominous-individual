@@ -34,10 +34,14 @@ full release (saves, settings, translations), not new areas; the queue is in
 - `Scenes/world.tscn` + `world.gd`: the game. The map is eight chunks (`world_1.tscn` to
   `world_8.tscn`), loaded and freed by `loadder.tscn` triggers at positions fixed in `world.gd`.
   `world_1` is the start hub and the ending.
+  A checkpoint keeps its area and the areas loaded there: dying or returning loads those, frees the others
+  and sets the camera to it (`backToCheckpoint()`), after whatever the triggers asked for in that tick.
 - `Scenes/pause_menu.tscn` (in the world): pauses the tree, so everything in a run stops but the music.
   Also opened by losing the window or the pad in use. On `wimi_ui`'s menu stack: a new row is a button in
   `Rows`. What is pressed in it must not reach the game: `backFromPause()` in `player.gd`.
 - `Scenes/player.gd`: movement, and `isLit` and `luminance`, told anew in every physics tick.
+  `floor_block_on_wall` is off and `slipOffLedge()` drops the player past the pixel where areas are out of
+  line: either one, undone, lets a wall hold the player up in the air (`tests/walls_test.gd`).
 - `Scenes/light_meter.gd`: how bright a spot is, worked out from the lamps and what gives shade; nothing
   is drawn or read back. It finds them by group: `lamps` (the light in `light_bulb.tscn`), `shades`
   (`LightOccluder2D`s) and `walls` (tile maps). Something new that shines or gives shade joins its group.
@@ -60,9 +64,9 @@ full release (saves, settings, translations), not new areas; the queue is in
 ## Tests
 
 `tests/*_test.gd`, run by `wimi_test`. So far they cover playing on a controller (N1), crossing between
-areas (N2), timing (N3), the pause menu (N4), the light (N7), the settings (N14), New Game+ kept (N15)
-and what the build ships (N12: a file nothing loads goes in `exclude_filter`, in `export_presets.cfg`); N8
-adds the rest. Run them on a copy
+areas (N2), timing (N3), the pause menu (N4), the light (N7), the settings (N14), New Game+ kept (N15),
+hanging on walls and returning to a checkpoint (N19), and what the build ships (N12: a file nothing loads
+goes in `exclude_filter`, in `export_presets.cfg`); N8 adds the rest. Run them on a copy
 (`WIMI_TEST_COPY=1`, made in `build/`) until N10: the import step rewrites the `.import` files.
 
 ```

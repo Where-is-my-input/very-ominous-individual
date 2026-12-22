@@ -19,6 +19,9 @@ const CHUNKS: Dictionary[int, Dictionary] = {
 }
 const ENDLESS_VOID_LOOP = preload("res://SoundTracks/endless_void_loop.wav")
 var checkPoint: Vector2 = Vector2(0,0)
+# The area the checkpoint is in, and every area that was loaded there.
+var checkPointArea := 1
+var checkPointLoaded: Array[int] = [1]
 var checkpointCount = 0
 # The areas made so far, by number. A freed one stays here: ask isLoaded().
 @onready var chunks: Dictionary[int, Variant] = {
@@ -73,8 +76,41 @@ func unloadWorlds():
 func _on_btn_reset_pressed():
 	get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")
 
-func setCheckPoint(v, w):
+func setCheckPoint(v: Vector2, w: int) -> void:
 	checkPoint = v
+	checkPointArea = w
+	afterRequests(noteLoaded)
+
+# What the triggers here ask for in this same tick counts too.
+func noteLoaded() -> void:
+	checkPointLoaded.assign(chunks.keys().filter(isLoaded))
+
+# Puts the player back as things were at the checkpoint: the same areas loaded,
+# its own among them, and the camera kept to it.
+func backToCheckpoint() -> void:
+	# At once, out of the light left behind.
+	player.respawn(checkPoint)
+	afterRequests(restoreAreas)
+
+func restoreAreas() -> void:
+	if !is_inside_tree():
+		return
+	for i: int in CHUNKS:
+		if i == checkPointArea || i in checkPointLoaded:
+			loadWorld(i)
+		else:
+			unloadWorld(i)
+	setCameraBoundaries(checkPointArea)
+	# Again: a tick may have passed with no floor there.
+	player.respawn(checkPoint)
+
+# Once every load, unload and camera limit asked for so far is done, and out of
+# any physics callback (see _ready).
+func afterRequests(what: Callable) -> void:
+	callLater.call_deferred(what)
+
+func callLater(what: Callable) -> void:
+	what.call_deferred()
 
 func _input(event):
 	if event.is_action_pressed("respawn"):
@@ -89,11 +125,11 @@ func returnToCheckpoint() -> void:
 	checkpointCount += 1
 	if checkpointCount > 1:
 		Stats.respawn.emit()
-	player.respawn(checkPoint)
+	backToCheckpoint()
 
 func death():
 	Stats.deaths += 1
-	player.respawn(checkPoint)
+	backToCheckpoint()
 
 func playST(st):
 	audio_stream_player.stream = st
