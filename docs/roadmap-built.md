@@ -74,6 +74,33 @@ open in these notes are gathered in [QUESTIONS.md](../QUESTIONS.md).
     - **For you to decide:** on a fast monitor the light is now gentler and the cooldowns longer
       than they were there. The rates are at the top of `player.gd`.
 
+### N4. A pause menu, so a run can be left
+
+- N4. **A pause menu, so a run can be left (S).** Added 21 December 2026, from the
+  survey.
+  - Nothing answers Esc or Start during a run: the only way out is closing the window. Returning
+    to a checkpoint exists only in New Game+, so a player stuck in the first run has no way back.
+  - Pause with Continue, Return to checkpoint and Main Menu, on keyboard and pad.
+  - **Your answer to N1 (21 December 2026):** Y returning to the checkpoint: "move it to the pause menu".
+  - **Done when:** a run can be paused, resumed and left from either.
+  - ✅ **Built (21 December 2026).** Esc or Start pauses a run: Continue, Return to checkpoint (New
+    Game+) and Main Menu, by keyboard, pad or mouse. Everything stops but the music, the run's timer
+    included.
+    - What is pressed in the menu doesn't reach the game: no jump, dash or grab on closing it. A box
+      let go of in the menu falls.
+    - The pad's Y and Back no longer return to the checkpoint. R still does, in New Game+.
+    - The menu also opens when the window loses focus or the pad in use disconnects. The Controls
+      screen has a Pause row.
+    - Returning to a checkpoint, or dying, no longer burns you with the light of the place you left.
+    - **Tests:** `pause_test.gd`, 12 tests; the bindings, screens and prompts suites follow the new
+      buttons. All 70 of the game's tests pass. Built by an Opus agent at medium effort on `wimi_ui`
+      1.12.0, now installed.
+    - **Not verified:** a real pad being unplugged, really switching windows, the Web build (in a
+      browser's fullscreen, Esc probably also leaves fullscreen).
+    - **Try by hand:** pause in mid-air, in a light and holding a box; leave for the menu and start
+      again.
+    - **For you to decide:** whether the checkpoint row also shows in the first run; whether R stays.
+
 ## B. Small improvements
 
 ## C. Bigger improvements

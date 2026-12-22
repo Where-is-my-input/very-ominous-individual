@@ -13,6 +13,10 @@ taken in. So save, then say so.
   timing on every monitor). One choice:
   - It keeps the 60 Hz feel, about 2 s under a lamp. If you made the game on a faster monitor,
     light is now gentler and cooldowns longer than you remember: fine, or faster?
+- [N4](docs/roadmap-built.md#n4-a-pause-menu-so-a-run-can-be-left) (the pause menu). Two choices:
+  - Return to checkpoint shows only in New Game+, as the key always worked. Should it also be there in
+    the first run, so a stuck player has a way back?
+  - R still returns to the checkpoint on the keyboard: keep it, or only the pause menu?
 - [N6](ROADMAP.md#n6) (floor buttons, asked again more clearly). Today, stepping on a floor button
   turns its lamp off. If you then drop a box on the same button while you're still standing there,
   the lamp comes back on: each thing that arrives flips it again. When two things are on a button,

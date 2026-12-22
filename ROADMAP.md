@@ -45,8 +45,7 @@ change raises the last. Docs-only and test-only changes don't bump.
 The queue at a glance, in its order.
 
 **Tier A**
-- N4 (S) - a pause menu, so a run can be left (being built: Claude)
-- N5 (S) - the final time is right
+- N5 (S) - the final time is right (being built: Claude)
 - N6 (S) - a second thing on a button doesn't undo it
 - N7 (M) - light detection costs less per frame
 
@@ -92,13 +91,8 @@ Steam's (N16).
 - N3. The same cooldowns and light damage on every monitor. ✅ Built 21 December 2026
   ([notes](docs/roadmap-built.md#n3-the-same-cooldowns-and-light-damage-on-every-monitor)).
 
-- <a id="n4"></a>N4. **A pause menu, so a run can be left (S).** Added 21 December 2026, from the
-  survey.
-  - Nothing answers Esc or Start during a run: the only way out is closing the window. Returning
-    to a checkpoint exists only in New Game+, so a player stuck in the first run has no way back.
-  - Pause with Continue, Return to checkpoint and Main Menu, on keyboard and pad.
-  - **Your answer to N1 (21 December 2026):** Y returning to the checkpoint: "move it to the pause menu".
-  - **Done when:** a run can be paused, resumed and left from either.
+- N4. A pause menu, so a run can be left. ✅ Built 21 December 2026
+  ([notes](docs/roadmap-built.md#n4-a-pause-menu-so-a-run-can-be-left)).
 
 - <a id="n5"></a>N5. **The final time is right (S).** Added 21 December 2026, from the survey.
   - Hours are computed as `time / 60 / 60 / 60`, so an hour shows as 00.
