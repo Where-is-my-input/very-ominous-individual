@@ -77,6 +77,10 @@ dashboard became N9 (the hurt effects) and N13 (the UI).
 **Added 21 December 2026, from your answer on the goal:** N16 (translations) and N17 (the release
 build). N15 (saving New Game+) is settled by it: yes.
 
+**Your answers, 21 December 2026:** itch.io and paid (N17, N11); Return to checkpoint moves to the
+pause menu (N4); the stick's full speed stays (N1); the jam logos go (N13); the languages follow
+Steam's (N16).
+
 #### A. Top priority: performance, bugs and broken controls
 
 - N1. The whole game is playable on a controller. ✅ Built 21 December 2026
@@ -92,7 +96,8 @@ build). N15 (saving New Game+) is settled by it: yes.
   survey.
   - Nothing answers Esc or Start during a run: the only way out is closing the window. Returning
     to a checkpoint exists only in New Game+, so a player stuck in the first run has no way back.
-  - Pause with Continue and Main Menu, on keyboard and pad.
+  - Pause with Continue, Return to checkpoint and Main Menu, on keyboard and pad.
+  - **Your answer to N1 (21 December 2026):** Y returning to the checkpoint: "move it to the pause menu".
   - **Done when:** a run can be paused, resumed and left from either.
 
 - <a id="n5"></a>N5. **The final time is right (S).** Added 21 December 2026, from the survey.
@@ -144,6 +149,8 @@ build). N15 (saving New Game+) is settled by it: yes.
   - The Credits screen names the authors (OpenGameArt sounds, Kenney's and Redshrike's art,
     Tsorthan Grove's song), with no licence or link. There is no `CREDITS.md`.
   - It credits a jump sound, but jumping plays none.
+  - The release is paid (your answer to N17, 21 December 2026): check that each licence allows selling
+    the game, and name any asset that has to be replaced.
   - **Done when:** every asset has its source and licence in `CREDITS.md`, and the screen matches.
 
 - <a id="n12"></a>N12. **Leftover files out of the repo and the build (S).** Added 21 December 2026,
@@ -157,6 +164,7 @@ build). N15 (saving New Game+) is settled by it: yes.
 - <a id="n13"></a>N13. **A UI that is easier to use and looks better (M).** Added 21 December 2026,
   from the dashboard: "Make the game's UI easier to use and more visually appealing, also add
   clearer VFX for the player when they are getting hurt" (the effects are N9).
+  - **Your answer (21 December 2026):** the Godot Wild Jam logo and theme cards on the main menu: "they go".
   - What the screenshots show: the title is barely readable on black; the menu buttons are placed
     by a fixed offset; the health and cooldown bars are thin white lines with no label; Credits and
     the ending screen are crowded or off balance; default Godot buttons throughout.
@@ -180,16 +188,19 @@ build). N15 (saving New Game+) is settled by it: yes.
 
 - <a id="n16"></a>N16. **The game in more than one language (M).** Added 21 December 2026, from your answer on
   the goal ("Small full release").
-  - Which languages is still open (QUESTIONS.md). N13 already puts the text through `tr()`.
+  - **Your answer (21 December 2026):** which languages: "the most important ones based on steam". Take
+    them from Steam's own language figures when the item starts, and check the font has their letters.
+  - N13 already puts the text through `tr()`.
   - **Done when:** every text shows in each language you pick, chosen in the settings (N14).
 
 #### E. Lower priority for now
 
 - <a id="n17"></a>N17. **A release build, checked and ready to upload (M).** Added 21 December 2026, from your
   answer on the goal ("Small full release"). Last in the queue because it needs the rest.
+  - **Your answers (21 December 2026):** where: "itch". Free or paid: "paid".
   - The only export preset is Web, never tried since the move to 4.8, and it writes outside the
-    repo. Add the platforms for the store you pick; check the pack with `wimi_release`.
-  - Every asset's licence must allow the release (N11 comes first).
+    repo. Add a downloadable Windows build; check the pack with `wimi_release`.
+  - Every asset's licence must allow a paid release (N11 comes first).
   - Store pages, prices and uploads are yours: this item leaves a checklist and drafts.
   - **Done when:** each build runs from the menu to the ending.
 
