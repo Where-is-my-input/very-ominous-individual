@@ -57,7 +57,7 @@ The queue at a glance, in its order.
 - N9 (S) - clearer effects when the player is getting hurt
 - N10 (S) - the project moves to Godot 4.8
 - N11 (S) - credits and licences in a file (built; the licences need you to open their pages)
-- N12 (S) - leftover files out of the repo and the build
+- N12 (S) - leftover files out of the repo and the build (being built: Claude)
 
 **Tier C**
 - N13 (M) - a UI that is easier to use and looks better (after N1, N4)
