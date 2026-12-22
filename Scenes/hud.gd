@@ -1,81 +1,78 @@
 extends CanvasLayer
-@onready var hours = $Control/hours
-@onready var minutes = $Control/minutes
-@onready var seconds = $Control/seconds
-@onready var miliseconds = $Control/miliseconds
-@onready var notices = $notices
-@onready var tmr_notice = $notices/tmrNotice
-@onready var lbl_notice = $notices/ColorRect/lblNotice
+## Over a run: the timer, and what the player just learned.
 
-var noticeBox = 0
-# What the notice says, now and after it: asked again when the device changes.
-var noticeText: Callable
-var noticeExplanation: Callable
+const InkSymbol := preload("res://Scenes/ink_symbol.gd")
+const KeyLine := preload("res://Scenes/key_line.gd")
+const FADE := 0.4 # seconds
 
-func _ready():
-	notices.visible = false
-	Stats.connect("jumpCollected", jumpCollected)
-	Stats.connect("dashCollected", dashCollected)
-	Stats.connect("grabTutorial", grabTutorial)
+@onready var timer: Label = $timer
+@onready var notice: Control = $notice
+@onready var symbol: InkSymbol = %Symbol
+@onready var line: KeyLine = %Line
+@onready var tmr_notice: Timer = $tmrNotice
+
+## What a notice says: a sentence, and the action whose buttons stand in it, if any.
+class Notice:
+	var sentence: String
+	var action: StringName
+
+	func _init(words: String, on: StringName = &"") -> void:
+		sentence = words
+		action = on
+
+# What is said now, and after it.
+var notices: Array[Notice] = []
+
+func _ready() -> void:
+	notice.visible = false
+	timer.visible = Stats.showTimer
+	Stats.jumpCollected.connect(jumpCollected)
+	Stats.dashCollected.connect(dashCollected)
+	Stats.grabTutorial.connect(grabTutorial)
+	# Its buttons are named again when the device changes.
 	Prompts.changed.connect(showNotice)
-	hours.visible = Stats.showTimer
-	minutes.visible = Stats.showTimer
-	seconds.visible = Stats.showTimer
-	miliseconds.visible = Stats.showTimer
+	var cover: ColorRect = $cover
+	cover.visible = true
+	var fade := create_tween()
+	fade.tween_property(cover, "color:a", 0.0, FADE)
+	fade.tween_callback(cover.hide)
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta):
+func _process(_delta: float) -> void:
 	updateTimer()
 
-func updateTimer():
-	hours.text = "%02d:" % Stats.hours
-	minutes.text = "%02d:" % Stats.minutes
-	seconds.text = "%02d." % Stats.seconds
-	miliseconds.text = "%03d" % Stats.msec
+func updateTimer() -> void:
+	timer.text = "%02d:%02d:%02d.%03d" % [Stats.hours, Stats.minutes, Stats.seconds, Stats.msec]
+
+func say(what: InkSymbol.Symbol, all: Array[Notice]) -> void:
+	symbol.symbol = what
+	symbol.queue_redraw()
+	notices = all
+	notice.visible = true
+	showNotice()
+	tmr_notice.start(5)
 
 func showNotice() -> void:
-	if noticeText.is_valid():
-		lbl_notice.text = noticeText.call()
+	if notices.is_empty():
+		return
+	var now := notices[0]
+	line.say(tr(now.sentence), Prompts.list(now.action) if now.action != &"" else PackedStringArray())
+	# As small as what it says now.
+	notice.reset_size()
 
-func jumpHelp() -> String:
-	return tr("Press %s to jump or double jump") % Prompts.spoken("jump")
+func jumpCollected() -> void:
+	say(InkSymbol.Symbol.JUMP, [Notice.new("You got double jump"), Notice.new("Press %s to jump or double jump", &"jump")])
 
-func dashHelp() -> String:
-	return tr("Press %s to dash") % Prompts.spoken("dash")
+func dashCollected() -> void:
+	say(InkSymbol.Symbol.DASH, [Notice.new("You got dash"), Notice.new("Press %s to dash", &"dash")])
 
-func grabHelp() -> String:
-	return tr("Press %s to grab boxes or interact with levers") % Prompts.spoken("grab")
+func grabTutorial() -> void:
+	say(InkSymbol.Symbol.GRAB, [Notice.new("Press %s to grab boxes or interact with levers", &"grab")])
 
-func jumpCollected():
-	noticeText = func() -> String: return tr("You got double jump")
-	noticeExplanation = jumpHelp
-	showNotice()
-	notices.visible = true
-	noticeBox = 0
-	tmr_notice.start(5)
-#you got double jump
-
-func dashCollected():
-	noticeText = func() -> String: return tr("You got dash")
-	noticeExplanation = dashHelp
-	showNotice()
-	notices.visible = true
-	noticeBox = 0
-	tmr_notice.start(5)
-	
-func grabTutorial():
-	noticeText = grabHelp
-	showNotice()
-	notices.visible = true
-	noticeBox = 1
-	tmr_notice.start(5)
-
-func _on_tmr_notice_timeout():
-	if noticeBox == 0:
-		noticeText = noticeExplanation
-		showNotice()
-		noticeBox += 1
-		tmr_notice.start(5)
+func _on_tmr_notice_timeout() -> void:
+	notices.pop_front()
+	if notices.is_empty():
+		notice.visible = false
+		tmr_notice.stop()
 	else:
-		notices.visible = false
-		noticeBox = 0
+		showNotice()
+		tmr_notice.start(5)

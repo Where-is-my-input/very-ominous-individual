@@ -62,6 +62,11 @@ The Credits screen says "Code and some art: Ikkisoad", without saying which art.
   stands far off), `watcher.png` (one who stands in the level), `mist.png` and `clouds.exr` (the fog) and
   `lamp.png` (all used, in every area).
 
+`tools/ui_art.gd` draws these, the same every time (N13): the menus and what shows in play. No outside art or font.
+
+- `Art/ui/swash.png` (under the row in use), `panel.png`, `key.png`, `line.png`, `bar.png` (the scroll bar),
+  `gauge.png` (the health), `switch.png` and `symbols.png` (all used).
+
 The modules in `addons/wimi_*` are Where Is My Input's own.
 
 The flames, smoke and strokes on a hurt player are drawn as the game runs, by `Scenes/hurt_fx.gd`: no files.
@@ -69,8 +74,8 @@ The flames, smoke and strokes on a hurt player are drawn as the game runs, by `S
 ## Godot Wild Jam
 
 `Art/GWJ/69-All-Cards.png` (a red cross was drawn over one card), `69-Void.png` and
-`GWJ-Full-Logo-tag-4k.png` belong to [Godot Wild Jam](https://godotwildjam.com/). The main menu uses
-them until N13 takes them out. Licence: **not verified**. The jam's
+`GWJ-Full-Logo-tag-4k.png` belong to [Godot Wild Jam](https://godotwildjam.com/). **Not used** since N13, and out of
+the build; the Credits screen names the jam. Licence: **not verified**. The jam's
 [branding page](https://godotwildjam.com/branding/) says how its logo should look, but states no
 licence, and neither it nor the [jam's page](https://itch.io/jam/godot-wild-jam-69) gives terms for
 the cards.
@@ -100,7 +105,7 @@ the cards.
   choices for the spiders, and the game doesn't use it.
 - **Credit lines the authors ask for:** the Blender Foundation, "(c) copyright Blender Foundation |
   apricot.blender.org"; the spiders' page, a link back to opengameart.org. Both are on the screen.
-- **Still missing for the release (N13 or N17):** the notices of the third-party parts inside Godot
+- **Still missing for the release (N17):** the notices of the third-party parts inside Godot
   (`Engine.get_copyright_info()`, `Engine.get_license_info()`), Open Sans among them, and the full
   text of Godot's own licence (`Engine.get_license_text()`). The screen has Godot's copyright lines
   and the link. This file should ship next to the game: it holds the links and the changes made.

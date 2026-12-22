@@ -2,7 +2,7 @@ extends "res://tests/pad_case.gd"
 ## Prompts and the Controls screen name the buttons of the device used last,
 ## and change while they are on screen.
 
-const LIST := "MarginContainer/CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer2/"
+const KeyLine := preload("res://Scenes/key_line.gd")
 
 func usePad() -> void:
 	button(JOY_BUTTON_RIGHT_STICK, true)
@@ -14,47 +14,40 @@ func useKeys() -> void:
 
 func test_the_controls_screen_follows_the_device() -> void:
 	await open("res://Scenes/controls.tscn")
-	checkList(["WASD / Arrow Keys", "Space / Enter / Z", "X / KeyPad 4 / Shift", "C / KeyPad 1 / Ctrl"])
+	checkList(["WASD / Arrow Keys", "Space / Enter / Z", "X / KeyPad 4 / Shift", "C / KeyPad 1 / Ctrl", "Escape"])
 	usePad()
-	checkList(["Left stick / D-pad", "A", "X / RB", "B / RT"])
+	checkList(["Left stick / D-pad", "A", "X / RB", "B / RT", "Start"])
 	useKeys()
-	checkList(["WASD / Arrow Keys", "Space / Enter / Z", "X / KeyPad 4 / Shift", "C / KeyPad 1 / Ctrl"])
+	checkList(["WASD / Arrow Keys", "Space / Enter / Z", "X / KeyPad 4 / Shift", "C / KeyPad 1 / Ctrl", "Escape"])
 
 func checkList(expected: Array[String]) -> void:
-	for i in expected.size():
-		var label := get_tree().current_scene.get_node(LIST + ("Label" if i == 0 else "Label%d" % (i + 1))) as Label
-		check_eq(label.text, expected[i], "row %d" % (i + 1))
-
-func test_the_pause_button_is_named() -> void:
-	await open("res://Scenes/controls.tscn")
-	var pauseLabel := get_tree().current_scene.get_node(LIST + "Label6") as Label
-	useKeys()
-	check_eq(pauseLabel.text, "Escape", "on keys")
-	usePad()
-	check_eq(pauseLabel.text, "Start", "on a pad")
+	var rows: Array[String] = ["%Move", "%Jump", "%Dash", "%Grab", "%Pause"]
+	for i in rows.size():
+		var line := get_tree().current_scene.get_node(rows[i]) as KeyLine
+		check_eq(line.spoken(), expected[i], rows[i])
 
 func test_a_notice_follows_the_device_while_it_shows() -> void:
 	var hud := load("res://Scenes/hud.tscn").instantiate() as CanvasLayer
 	add_child(hud)
-	var notice := hud.get_node("notices/ColorRect/lblNotice") as Label
+	var notice := hud.get_node("%Line") as KeyLine
 	Stats.grabTutorial.emit()
-	check(hud.get_node("notices").visible, "the notice shows")
-	check_eq(notice.text, "Press C or KeyPad 1 or Ctrl to grab boxes or interact with levers", "keys")
+	check(hud.get_node("notice").visible, "the notice shows")
+	check_eq(notice.spoken(), "Press / C / KeyPad 1 / Ctrl / to grab boxes or interact with levers", "keys")
 	usePad()
-	check_eq(notice.text, "Press B or RT to grab boxes or interact with levers", "pad")
+	check_eq(notice.spoken(), "Press / B / RT / to grab boxes or interact with levers", "pad")
 	Stats.jumpCollected.emit()
-	check_eq(notice.text, "You got double jump", "what was found")
+	check_eq(notice.spoken(), "You got double jump", "what was found")
 	useKeys()
-	check_eq(notice.text, "You got double jump", "a new device keeps it")
+	check_eq(notice.spoken(), "You got double jump", "a new device keeps it")
 	hud._on_tmr_notice_timeout()
-	check_eq(notice.text, "Press Space or Enter or Z to jump or double jump", "then how, on keys")
+	check_eq(notice.spoken(), "Press / Space / Enter / Z / to jump or double jump", "then how, on keys")
 	usePad()
-	check_eq(notice.text, "Press A to jump or double jump", "and on a pad")
+	check_eq(notice.spoken(), "Press / A / to jump or double jump", "and on a pad")
 	Stats.dashCollected.emit()
 	hud._on_tmr_notice_timeout()
-	check_eq(notice.text, "Press X or RB to dash", "the dash")
+	check_eq(notice.spoken(), "Press / X / RB / to dash", "the dash")
 	hud._on_tmr_notice_timeout()
-	check(!hud.get_node("notices").visible, "and it goes away")
+	check(!hud.get_node("notice").visible, "and it goes away")
 
 func test_noise_and_releases_change_nothing() -> void:
 	watch_signals(Prompts)

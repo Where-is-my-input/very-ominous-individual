@@ -28,6 +28,7 @@ window/stretch/mode="canvas_items"
 
 [gui]
 
+common/always_show_focus_state=true
 theme/custom="res://Default.tres"
 
 [input]

@@ -2,7 +2,7 @@ extends "res://tests/run_case.gd"
 ## The game from its menu to its ending and into New Game+, with the keys: every
 ## step a player takes but the platforming between two places.
 
-const TIMER := "MainMenu/CenterContainer/VBoxContainer/CheckButton"
+const TIMER := "%Timer"
 
 func before_each() -> void:
 	savedIn = Stats.savePath
@@ -83,7 +83,7 @@ func test_an_ending_with_little_found() -> void:
 		check(await arrived(ENDING), "the void ends the run")
 		check_eq(shown("lbl_percent"), "33%", "two of six")
 		check_eq(shown("lbl_deaths"), "0", "no deaths")
-		var again := get_tree().current_scene.get("h_box_container") as Control
+		var again := get_tree().current_scene.get("new_game") as Label
 		check_eq(again.visible, times > 0, "New Game+ is counted from its own ending on")
 		if times > 0:
-			check_eq(shown("new_game_count"), "1", "the first New Game+")
+			check_eq(again.text, "New Game+ 1", "the first New Game+")

@@ -29,20 +29,17 @@ func _input(event: InputEvent) -> void:
 func onPad() -> bool:
 	return device.pad
 
-## The buttons of `action` on the device in use, for a list: "X / RB".
-func label(action: StringName) -> String:
-	return " / ".join(_namesInUse(action))
-
-## The same inside a sentence: "X or RB".
-func spoken(action: StringName) -> String:
-	var text := ""
-	for buttonName in _namesInUse(action):
-		text = buttonName if text.is_empty() else tr("%s or %s") % [text, buttonName]
-	return text
+## The names of the buttons of `action` on the device in use: X, RB.
+func list(action: StringName) -> PackedStringArray:
+	var style := WimiInputEvents.pad_style(padId)
+	# "A / Cross" for an unknown pad would read as two buttons in a list.
+	if style == WimiInputEvents.PadStyle.BOTH:
+		style = WimiInputEvents.PadStyle.XBOX
+	return names(action, onPad(), style)
 
 ## What moves the player, as one name instead of four actions' worth.
-func movement() -> String:
-	return tr("Left stick / D-pad") if onPad() else tr("WASD / Arrow Keys")
+func movement() -> PackedStringArray:
+	return [tr("Left stick"), tr("D-pad")] if onPad() else [tr("WASD"), tr("Arrow Keys")]
 
 ## The names of `action`'s buttons: a pad's in `style`, or the keyboard's.
 func names(action: StringName, pad: bool, style: WimiInputEvents.PadStyle) -> PackedStringArray:
@@ -56,13 +53,6 @@ func names(action: StringName, pad: bool, style: WimiInputEvents.PadStyle) -> Pa
 			buttonName = tr("KeyPad %s") % buttonName.trim_prefix("Kp ")
 		found.append(buttonName)
 	return found
-
-func _namesInUse(action: StringName) -> PackedStringArray:
-	var style := WimiInputEvents.pad_style(padId)
-	# "A / Cross" for an unknown pad would read as two buttons in a list.
-	if style == WimiInputEvents.PadStyle.BOTH:
-		style = WimiInputEvents.PadStyle.XBOX
-	return names(action, onPad(), style)
 
 func _onJoyConnectionChanged(id: int, connected: bool) -> void:
 	if id != padId:

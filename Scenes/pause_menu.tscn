@@ -1,9 +1,11 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://Scenes/pause_menu.gd" id="1_pause"]
 [ext_resource type="Script" path="res://addons/wimi_ui/wimi_menu_stack.gd" id="2_stack"]
 [ext_resource type="Script" path="res://addons/wimi_ui/wimi_menu_screen.gd" id="3_screen"]
 [ext_resource type="PackedScene" path="res://Scenes/settings_rows.tscn" id="4_settings"]
+[ext_resource type="Script" path="res://Scenes/ink_focus.gd" id="5_focus"]
+[ext_resource type="PackedScene" path="res://Scenes/heading.tscn" id="6_heading"]
 
 [node name="pauseMenu" type="CanvasLayer"]
 process_mode = 3
@@ -16,7 +18,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.7)
+color = Color(0, 0, 0, 0.55)
 
 [node name="CenterContainer" type="CenterContainer" parent="."]
 anchors_preset = 15
@@ -26,49 +28,62 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+[node name="Panel" type="PanelContainer" parent="CenterContainer"]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="CenterContainer/VBoxContainer"]
+[node name="Focus" type="Control" parent="CenterContainer/Panel"]
+layout_mode = 2
+script = ExtResource("5_focus")
+
+[node name="Column" type="VBoxContainer" parent="CenterContainer/Panel"]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+theme_override_constants/separation = 26
+
+[node name="Label" parent="CenterContainer/Panel/Column" instance=ExtResource("6_heading")]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Paused"
-horizontal_alignment = 1
 
-[node name="Screens" type="Container" parent="CenterContainer/VBoxContainer"]
+[node name="Screens" type="Container" parent="CenterContainer/Panel/Column"]
 unique_name_in_owner = true
 layout_mode = 2
 script = ExtResource("2_stack")
 
-[node name="Rows" type="VBoxContainer" parent="CenterContainer/VBoxContainer/Screens"]
+[node name="Rows" type="VBoxContainer" parent="CenterContainer/Panel/Column/Screens"]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_constants/separation = 5
 script = ExtResource("3_screen")
 screen_id = "pause"
 title = "Paused"
 
-[node name="Continue" type="Button" parent="CenterContainer/VBoxContainer/Screens/Rows"]
+[node name="Continue" type="Button" parent="CenterContainer/Panel/Column/Screens/Rows"]
 layout_mode = 2
 text = "Continue"
+alignment = 0
 
-[node name="Checkpoint" type="Button" parent="CenterContainer/VBoxContainer/Screens/Rows"]
+[node name="Checkpoint" type="Button" parent="CenterContainer/Panel/Column/Screens/Rows"]
 layout_mode = 2
 text = "Return to checkpoint"
+alignment = 0
 
-[node name="Settings" type="Button" parent="CenterContainer/VBoxContainer/Screens/Rows"]
+[node name="Settings" type="Button" parent="CenterContainer/Panel/Column/Screens/Rows"]
 layout_mode = 2
 text = "Settings"
+alignment = 0
 
-[node name="MainMenu" type="Button" parent="CenterContainer/VBoxContainer/Screens/Rows"]
+[node name="MainMenu" type="Button" parent="CenterContainer/Panel/Column/Screens/Rows"]
 layout_mode = 2
 text = "Main Menu"
+alignment = 0
 
-[node name="SettingsRows" parent="CenterContainer/VBoxContainer/Screens" instance=ExtResource("4_settings")]
+[node name="SettingsRows" parent="CenterContainer/Panel/Column/Screens" instance=ExtResource("4_settings")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 
-[connection signal="pressed" from="CenterContainer/VBoxContainer/Screens/Rows/Continue" to="." method="close"]
-[connection signal="pressed" from="CenterContainer/VBoxContainer/Screens/Rows/Checkpoint" to="." method="_on_checkpoint_pressed"]
-[connection signal="pressed" from="CenterContainer/VBoxContainer/Screens/Rows/Settings" to="." method="_on_settings_pressed"]
-[connection signal="pressed" from="CenterContainer/VBoxContainer/Screens/Rows/MainMenu" to="." method="_on_main_menu_pressed"]
+[connection signal="pressed" from="CenterContainer/Panel/Column/Screens/Rows/Continue" to="." method="close"]
+[connection signal="pressed" from="CenterContainer/Panel/Column/Screens/Rows/Checkpoint" to="." method="_on_checkpoint_pressed"]
+[connection signal="pressed" from="CenterContainer/Panel/Column/Screens/Rows/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="CenterContainer/Panel/Column/Screens/Rows/MainMenu" to="." method="_on_main_menu_pressed"]

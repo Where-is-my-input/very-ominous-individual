@@ -1,105 +1,73 @@
-[gd_scene load_steps=2 format=3 uid="uid://dowq06fu427m3"]
+[gd_scene format=3 uid="uid://dowq06fu427m3"]
 
 [ext_resource type="Script" uid="uid://oqujdkxjdtxd" path="res://Scenes/hud.gd" id="1_hmcbd"]
+[ext_resource type="Script" path="res://Scenes/ink_symbol.gd" id="2_symbol"]
+[ext_resource type="Script" path="res://Scenes/key_line.gd" id="3_keys"]
 
 [node name="hud" type="CanvasLayer"]
 script = ExtResource("1_hmcbd")
 
-[node name="Control" type="Control" parent="."]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 648.0
-offset_top = 360.0
-offset_right = 688.0
-offset_bottom = 400.0
-scale = Vector2(0.430147, 0.432528)
+[node name="timer" type="Label" parent="."]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -48.0
+offset_right = -20.0
+offset_bottom = -12.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 24
+text = "00:00:00.000"
+auto_translate_mode = 2
+horizontal_alignment = 2
 
-[node name="hours" type="Label" parent="Control"]
-layout_mode = 0
-offset_left = 844.103
-offset_top = 580.0
-offset_right = 902.103
-offset_bottom = 649.0
-text = "00"
+[node name="notice" type="PanelContainer" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_top = 100.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_type_variation = &"Notice"
 
-[node name="minutes" type="Label" parent="Control"]
-layout_mode = 0
-offset_left = 917.402
-offset_top = 580.0
-offset_right = 975.402
-offset_bottom = 649.0
-text = "00"
+[node name="Parts" type="HBoxContainer" parent="notice"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 18
 
-[node name="seconds" type="Label" parent="Control"]
-layout_mode = 0
-offset_left = 990.701
-offset_top = 580.0
-offset_right = 1048.7
-offset_bottom = 649.0
-text = "00"
+[node name="Symbol" type="Range" parent="notice/Parts"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+size_flags_vertical = 4
+value = 100.0
+script = ExtResource("2_symbol")
 
-[node name="miliseconds" type="Label" parent="Control"]
-layout_mode = 0
-offset_left = 1064.0
-offset_top = 580.0
-offset_right = 1151.0
-offset_bottom = 649.0
-text = "000"
+[node name="Line" type="HFlowContainer" parent="notice/Parts"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/h_separation = 9
+theme_override_constants/v_separation = 6
+alignment = 1
+script = ExtResource("3_keys")
 
-[node name="pontos" type="Label" parent="Control"]
+[node name="tmrNotice" type="Timer" parent="."]
+
+[node name="cover" type="ColorRect" parent="."]
 visible = false
-layout_mode = 0
-offset_left = 926.0
-offset_top = 577.0
-offset_right = 966.0
-offset_bottom = 646.0
-text = ":"
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
 
-[node name="pontos2" type="Label" parent="Control"]
-visible = false
-layout_mode = 0
-offset_left = 990.0
-offset_top = 576.0
-offset_right = 1030.0
-offset_bottom = 645.0
-text = ":"
-
-[node name="pontos3" type="Label" parent="Control"]
-visible = false
-layout_mode = 0
-offset_left = 1054.0
-offset_top = 578.0
-offset_right = 1094.0
-offset_bottom = 647.0
-text = "."
-
-[node name="notices" type="Control" parent="."]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="ColorRect" type="ColorRect" parent="notices"]
-layout_mode = 0
-offset_left = 32.0
-offset_top = 24.0
-offset_right = 72.0
-offset_bottom = 64.0
-scale = Vector2(26.9242, 3.25074)
-color = Color(0, 0, 0, 0.372549)
-
-[node name="lblNotice" type="Label" parent="notices/ColorRect"]
-layout_mode = 0
-offset_left = 10.6967
-offset_right = 324.697
-offset_bottom = 69.0
-scale = Vector2(0.0549841, 0.538098)
-theme_override_font_sizes/font_size = 25
-text = "You got dash"
-horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 2
-
-[node name="tmrNotice" type="Timer" parent="notices"]
-
-[connection signal="timeout" from="notices/tmrNotice" to="." method="_on_tmr_notice_timeout"]
+[connection signal="timeout" from="tmrNotice" to="." method="_on_tmr_notice_timeout"]

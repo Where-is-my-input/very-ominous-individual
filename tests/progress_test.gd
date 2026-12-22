@@ -3,7 +3,7 @@ extends "res://tests/pad_case.gd"
 
 const STATS := "res://stats.gd"
 const WORLD := "res://Scenes/world.tscn"
-const TIMER := "CenterContainer/VBoxContainer/CheckButton"
+const TIMER := "%Timer"
 
 var kept := ""
 
@@ -49,7 +49,7 @@ func test_the_timer_switch_is_kept_and_shown() -> void:
 	Stats.newGame = 1
 	get_tree().change_scene_to_file(MENU)
 	await frames(3)
-	var switch: CheckButton = get_tree().current_scene.get_node("MainMenu/" + TIMER)
+	var switch: CheckButton = get_tree().current_scene.get_node(TIMER)
 	check(!switch.button_pressed, "off at first")
 	switch.button_pressed = true
 	var stats := session()
@@ -57,7 +57,7 @@ func test_the_timer_switch_is_kept_and_shown() -> void:
 	check_eq(stats.get("newGame"), 1, "along with New Game+")
 	get_tree().change_scene_to_file(MENU)
 	await frames(3)
-	switch = get_tree().current_scene.get_node("MainMenu/" + TIMER)
+	switch = get_tree().current_scene.get_node(TIMER)
 	check(switch.button_pressed, "and the switch shows it")
 
 func test_a_damaged_file_starts_afresh() -> void:

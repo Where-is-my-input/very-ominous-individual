@@ -1,33 +1,36 @@
 extends Control
+## What shows in play: health, and the jump and the dash that get ready again. The
+## dash shows from when the player has it.
 
-@onready var lbl_player_health = $lblPlayerHealth
-@onready var pb_health = $pbHealth
-@onready var pb_dash_cd = $pbDashCD
-@onready var pb_jump_cd = $pbJumpCD
+const InkSymbol := preload("res://Scenes/ink_symbol.gd")
 
-func _ready():
-	if Stats.newGame > 0:
-		pb_dash_cd.visible = true
-	else:
-		pb_dash_cd.visible = false
-	Stats.connect("healthChanged", update)
-	Stats.connect("setMaxHealth", setMaxValue)
-	Stats.connect("dashCd", updateDash)
-	Stats.connect("jumpCd", updateJump)
-	Stats.connect("dashCollected", dashCollected)
+@onready var pb_health: Range = $pbHealth
+@onready var pb_dash_cd: InkSymbol = $pbDashCD
+@onready var pb_jump_cd: InkSymbol = $pbJumpCD
+@onready var player := owner as CharacterBody2D
 
-func update(v):
-	#lbl_player_health.text = str(v)
+func _ready() -> void:
+	Stats.healthChanged.connect(update)
+	Stats.setMaxHealth.connect(setMaxValue)
+	Stats.dashCd.connect(updateDash)
+	Stats.jumpCd.connect(updateJump)
+	_process(0.0)
+
+func _process(_delta: float) -> void:
+	if player == null:
+		return
+	pb_jump_cd.count(player.jumps, player.maxJumps)
+	pb_dash_cd.count(player.dashes, player.maxDashes)
+	pb_dash_cd.visible = player.maxDashes > 0
+
+func update(v: float) -> void:
 	pb_health.value = v
 
-func setMaxValue(v):
+func setMaxValue(v: float) -> void:
 	pb_health.max_value = v
 
-func updateDash(v):
+func updateDash(v: float) -> void:
 	pb_dash_cd.value = v
 
-func updateJump(v):
+func updateJump(v: float) -> void:
 	pb_jump_cd.value = v
-
-func dashCollected():
-		pb_dash_cd.visible = true
