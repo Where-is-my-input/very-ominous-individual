@@ -199,6 +199,28 @@ open in these notes are gathered in [QUESTIONS.md](../QUESTIONS.md).
       126 pass. Built by Opus 5.6 in the main session.
     - **Try by hand:** finish the game, start again and go left: the corridor is lit.
 
+### N6. A second thing on a button doesn't undo it
+
+- N6. **A second thing on a button doesn't undo it (S).** Added 21 December 2026, from
+  the survey.
+  - A floor button flips its lamps once for each body that arrives or leaves. The player, boxes
+    and spiders all count, so two of them on one button switch the lamps back.
+  - Count the bodies: pressed while at least one is on it. Check the puzzles still solve (see the
+    question about this in QUESTIONS.md).
+  - **Your answer (22 December 2026):** should the lamp stay off until both have left? "Stay off".
+  - **Done when:** a button stays pressed until the last body leaves.
+  - ✅ **Built (22 December 2026).** A button switches when the first thing arrives and when the last one leaves.
+    - A second thing arriving makes no click and draws no threads.
+    - **The puzzles:** all nine buttons were checked, by script and from the levels. None starts with something on
+      it, and none was found to need two things to cancel out. Area 6 is slightly easier: the spider crossing the
+      button you stand on no longer flips its eight lamps.
+    - Leaving an area with something on a button no longer logs an error.
+    - **Tests:** five new ones; all 196 pass, and the light that burns is still the light on screen. Built by an
+      Opus agent at medium effort.
+    - **Try by hand:** area 4: put a box on a button, step on and off beside it, then lift the box while
+      standing there.
+    - **Not verified:** the puzzles played through by hand.
+
 ## B. Small improvements
 
 ### N12. Leftover files out of the repo and the build

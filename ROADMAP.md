@@ -46,7 +46,6 @@ change raises the last. Docs-only and test-only changes don't bump.
 The queue at a glance, in its order.
 
 **Tier A**
-- N6 (S) - a second thing on a button doesn't undo it (being built: Claude)
 - N26 (S) - starting a run in the browser doesn't freeze (after N23)
 
 **Tier B**
@@ -114,14 +113,8 @@ goes on itch.io; N27 (1.0.0 and its page) last.
 - N5. The final time is right. ✅ Built 21 December 2026
   ([notes](docs/roadmap-built.md#n5-the-final-time-is-right)).
 
-- <a id="n6"></a>N6. **A second thing on a button doesn't undo it (S).** Added 21 December 2026, from
-  the survey.
-  - A floor button flips its lamps once for each body that arrives or leaves. The player, boxes
-    and spiders all count, so two of them on one button switch the lamps back.
-  - Count the bodies: pressed while at least one is on it. Check the puzzles still solve (see the
-    question about this in QUESTIONS.md).
-  - **Your answer (22 December 2026):** should the lamp stay off until both have left? "Stay off".
-  - **Done when:** a button stays pressed until the last body leaves.
+- N6. A second thing on a button doesn't undo it. ✅ Built 22 December 2026
+  ([notes](docs/roadmap-built.md#n6-a-second-thing-on-a-button-doesnt-undo-it)).
 
 - N7. Light detection costs less per frame. ✅ Built 21 December 2026
   ([notes](docs/roadmap-built.md#n7-light-detection-costs-less-per-frame)).
