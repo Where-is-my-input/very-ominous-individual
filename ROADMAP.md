@@ -52,9 +52,9 @@ The queue at a glance, in its order.
 - N11 (S) - credits and licences in a file (built; the licences need you to open their pages)
 
 **Tier C**
-- N13 (M) - a UI that is easier to use and looks better (after N1, N4)
-- N18 (L) - the whole visuals reworked (all eight areas done; the objects next, after N22)
-- N22 (M) - the main character redrawn and animated (being built: Claude)
+- N13 (M) - a UI that is easier to use and looks better (being built: Claude)
+- N18 (L) - the whole visuals reworked (all eight areas done; the objects being built: Claude)
+- N22 (M) - the main character redrawn and animated (built on branch `n22`, waiting on your answer in QUESTIONS.md)
 
 **Tier D**
 - N16 (M) - the game in more than one language (after N13)
@@ -219,6 +219,16 @@ run, and R no longer does it); N18 has its look, its style and who makes it.
   - What burns must not change: the brightness of the picture is `SKIN` in `light_meter.gd`. Its size and
     collision stay. The ending's picture and the icon follow the new drawing.
   - **Done when:** you've seen it move in the game and accepted it.
+  - 🔶 **Built (22 December 2026), on the branch `n22`, not in the game yet.** She is redrawn from your picture and
+    drawn in pen strokes as the game runs, her hair trailing behind her.
+    - She breathes, blinks, runs, turns, jumps, falls, lands, dashes, holds a box, pulls a lever, is
+      bitten, burns, dies and gets up at the checkpoint. Left alone for 7 seconds, she tilts her head and
+      stares.
+    - She now faces the way she runs, and is brighter in the dark. How she moves and what burns her are
+      unchanged.
+    - The ending, the menus and the icon have a new picture, after yours.
+    - **Tests:** all 156 pass. Built by an Opus agent at high effort.
+    - **Not verified:** a run by hand, a browser, a weaker PC.
 
 #### D. New features (last)
 

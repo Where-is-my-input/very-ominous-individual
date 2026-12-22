@@ -34,6 +34,12 @@ taken in. So save, then say so.
   - 100% is as loud as the game was before, which is quiet: keep it, or make it louder?
   - The wind follows the effects volume: right, or should it follow the music?
 
+- [N22](ROADMAP.md#n22) (the main character: pictures in `build/character/`, a copy to play in
+  `build/character-trial/`). She is not in the game yet.
+  - Is this her, and does she move right?
+  - Left alone for 7 seconds, she tilts her head and stares at the player: keep it?
+  - Her skin is slightly warm and her eye pale blue, as in your picture: keep them, or pure grey?
+
 - [N18](ROADMAP.md#n18) (the new look, now in every area):
   - Some tiles can be walked through: 15 in area 2, one in area 3 and four by area 7's lever. The old
     art drew them almost like wall; now they look like open, dark passages. Were they meant to be
