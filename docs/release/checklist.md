@@ -1,108 +1,90 @@
 # Publishing on itch.io: your steps
 
-What itch.io says here was read on its own pages on 22 December 2026 (links at the end). Nothing was uploaded,
-and no account was touched.
+A free game, played in the browser, that can take donations. Nothing is sold. What itch.io says here was read on its own
+pages on 22 December 2026 (links at the end). Nothing was uploaded, and no account was touched.
 
-## The licences
+## 1. Before the page
 
-What the game is made with is listed in [CREDITS.md](../../CREDITS.md). Since N23 nothing in it is by others but Godot and the
-letters. What is left for you to say:
+- [ ] **The pictures that look like yours:** `Art/title.png`, `light.png`, `Art/Player.png` and `playerGameOver.png` (the character is drawn
+      after the last two). Did you draw all of them? And which font is the title lettered in: may it be used in a logo? The
+      title is on the cover too.
+- [ ] **The music, only if you put in a track from Suno:** a game that takes donations needs that allowed by Suno's terms and by the plan you
+      had when you made it. Not checked here: read them, and note the plan and the day. Without a track, a drone made by a
+      script plays, and there is nothing to do.
+- [ ] **The build:** version 1.0.0, `build/release/1.0.0/very-ominous-individual-web-1.0.0.zip`. After any later change, make it again with
+      `bash tools/release.sh`. Never upload anything from `build/release/check/`: those have the tests inside.
 
-- [ ] **The pictures said to be yours:** `Art/title.png` and `light.png`, and `Art/Player.png` and `playerGameOver.png`, which the character is
-      drawn after. Did you draw all of them?
-- [ ] **The title:** which font is it lettered in, and may that font be used in a logo?
-- [ ] **The music, once your track from Suno is in** (`SoundTracks/ominous.mp3`, `.ogg` or `.wav`): whether you may use it in a game that is
-      sold or takes donations depends on Suno's terms and on the plan you had when you made it. Not checked here: read
-      them before publishing, and keep a note of the plan and the day. Until then a drone made by a script plays.
+Everything else is settled: only Godot and the letters are by others, and their notices are in the game, under Credits, Licences.
+The whole list is in [CREDITS.md](../../CREDITS.md).
 
-Settled: Godot (MIT) and the letters (Open Sans and Noto Sans CJK, OFL 1.1). Their notices are in the game, under Credits, Licences.
-
-## Before uploading
-
-- [ ] The builds of 0.7.0 are ready, the main character included. After any later change, make them again: `bash tools/release.sh`.
-      `bash tools/release.sh --check` plays the Windows one from the menu to the ending.
-- [ ] Decide the version: `config/version` in `project.godot`. 0.7.0 today; 1.0.0 for the release? Both builds take it
-      from there.
-- [ ] Look at the screenshots, taken again from 0.7.0 with the new main character.
-- [ ] Play the Windows build once yourself, with sound and with your pad.
-
-## The account
+## 2. The account
 
 - [ ] An itch.io account with your e-mail confirmed (yours to make: Claude never signs up or in).
-- [ ] In the account's settings, choose how you are paid:
-  - **Collected by itch.io, paid later:** itch.io is the seller and handles VAT. US dollars only, paid by PayPal or
-    Payoneer, from 5 dollars on. It asks for a tax interview, with your tax number and a one-time fee of 3 dollars. For
-    someone outside the US it holds back up to 30%, less if there is a treaty.
-  - **Direct to you:** your own PayPal or Stripe account. You are the seller, with VAT and chargebacks on you.
-- [ ] itch.io's share: you choose it, 10% if you change nothing. The payment service takes about 0.30 dollars + 2.9% of
-      each sale.
+- [ ] **Only to take donations,** choose in the account's settings how you are paid. One of the two:
+  - **Collected by itch.io, paid later:** itch.io is the seller and handles VAT. US dollars, paid by PayPal or Payoneer, from 5
+    dollars on. It asks for a tax interview, with your tax number and a one-time fee of 3 dollars. For someone outside the US it
+    holds back up to 30%, less if there is a treaty.
+  - **Direct to you:** your own PayPal or Stripe account. VAT and chargebacks are yours to handle.
+- itch.io's share of a donation is yours to choose, 10% if you change nothing. The payment service takes about 0.30 dollars + 2.9%.
 
-## The page
+To publish first and think about money later, choose **No payments** below: it can be changed afterwards.
 
-- [ ] **Title, pitch, description, tags:** ready to paste from [page-draft.md](page-draft.md).
-- [ ] **Kind of project: Downloadable.** A paid game can't be of the kind HTML: itch.io says "all HTML5 games on
-      itch.io are set up to only take payments as donations". See "The browser build" below.
-- [ ] **Pricing: Paid,** with your minimum price. itch.io advises at least 2 dollars, because of the fees. A buyer can pay
-      more.
-- [ ] **Uploads:** `very-ominous-individual-windows-<version>.zip`, from `build/release/<version>/`, marked **Windows**.
-      Never anything from `build/release/check/`: those have the tests inside.
-- [ ] **No DRM:** itch.io adds none, and nothing in the game needs any.
-- [ ] **Cover:** 630 x 500 (315 x 250 at least). There is none yet: it is still to be made.
-- [ ] **Screenshots:** 3 to 5 are advised. Seven are in `build/release/screenshots/`.
-- [ ] **Genre and tags:** Platformer, and up to 10 tags.
-- [ ] **Languages:** the 12 in the draft. itch.io asks for only those the game really has.
-- [ ] **Classification:** there is no age questionnaire in what itch.io documents, only a box for adult content. Not this
-      game: cartoon spiders that bite and die, a figure that burns, no blood, words or gambling.
-- [ ] **AI disclosure:** below.
-- [ ] Say on the page that Windows may warn. The `.exe` is **not signed**, so SmartScreen shows "Windows protected your
-      PC" to the first players: More info, then Run anyway. A certificate costs money every year; without one it is only
-      this warning. The draft says it.
-- [ ] Look at the page as a draft first, with **Visibility: Draft**, download the game from it once and run it. Then Public.
+## 3. The page
 
-## The browser build
+Texts to paste are in [page-draft.md](page-draft.md), in this order.
 
-`very-ominous-individual-web-<version>.zip` is ready (`index.html` at its root), but a paid page can't have it as its game. The
-choices:
+- [ ] **Title and short description.**
+- [ ] **Kind of project: HTML.**
+- [ ] **Pricing: $0 or donate** (or No payments). itch.io's browser games can only take donations.
+- [ ] **Uploads:** `very-ominous-individual-web-1.0.0.zip`. Tick **This file will be played in the browser**.
+- [ ] **Embed options:**
+  - Embed in page, viewport **1152 x 648**.
+  - **Fullscreen button:** on.
+  - **Click to play:** leave it on. Without a click, a browser may keep the music silent.
+  - **Mobile friendly:** off. There are no touch controls.
+  - **SharedArrayBuffer support:** off, if the page offers it. The game doesn't need it.
+- [ ] **Description, genre, tags, languages and inputs.**
+- [ ] **AI disclosure: Yes,** for code, text, graphics and sound (section 4).
+- [ ] **Cover:** `docs/release/cover.png`, 630 x 500.
+- [ ] **Screenshots:** the seven in `build/release/screenshots/`. itch.io advises 3 to 5: 02, 04, 05, 06 and 07 if you want fewer.
+- [ ] **Adult content:** no. Cartoon spiders that bite and a figure that burns; no blood, words or gambling.
+- [ ] **Visibility: Draft.** Save.
 
-1. **Sell the Windows build only,** and keep this one aside. Suggested: it is what "paid" means on itch.io today.
-2. **A free page with the browser game** (kind HTML, donations), and no paid one.
-3. **Write to itch.io's support:** their page invites those who want to sell an HTML5 game to do so.
+## 4. The AI disclosure
 
-Whether a paid Downloadable page can also show a browser version is not in their documentation: the page's editor will tell.
-If you ever use it:
+itch.io asks whether the project contains what generative AI made, and which kinds. Your answer is **yes, to all four**:
 
-- [ ] Kind of project: HTML. Upload the Web zip and tick **This file will be played in the browser**.
-- [ ] Embed in page, viewport **1152 x 648**.
-- [ ] **Fullscreen button:** on. The game's own switch in Settings works too.
-- [ ] **Click to Play**: leave it on, or browsers may mute the music.
-- [ ] **SharedArrayBuffer support:** off, if the page offers it. The build uses one thread and doesn't need it.
-- [ ] **Mobile friendly:** off. There are no touch controls.
-- itch.io's limits are far: at most 1,000 files, 200 MB each and 500 MB in all. This one has 9 files and 53 MB.
+- **Code:** much of it, since the jam, was written by an AI (Claude).
+- **Text:** the translations, not yet read by native speakers.
+- **Graphics:** no image generator was used, but the main character (after your drawing), the world, the objects, the menus and the cover are
+  drawn by scripts that the AI wrote.
+- **Sound:** every sound, and the drone, is made by scripts that the AI wrote. A track from Suno is made by a generator: still yes.
 
-## The AI disclosure
+The description ends with the same, in one line. If your track goes in, use the line that names it (page-draft.md has both).
 
-itch.io asks, on the edit page, whether the project contains what generative AI made, and which kinds: graphics, sound, text and
-dialogue, code. Code written by a language model counts. For assets it is enforced (undisclosed pages may leave the
-listings); for games it asks for it, and a false answer costs the place in the listings.
+## 5. The last look
 
-**A draft of an honest answer: Yes.**
+- [ ] Open the draft and play it there, with sound and with your pad: start a run, try the fullscreen button, change a volume in Settings, reload
+      the page and see that it is kept.
+- [ ] Look at the cover small, as it is in a list.
+- [ ] **Visibility: Public.**
 
-- **Code: yes.** Much of the code since the jam was written by an AI (Claude).
-- **Text: yes.** The translations were written by it, and not yet read by native speakers.
-- **Graphics: yes.** No image generator was used, but the main character (after your own drawing), walls, trees, fog, objects, spiders and menus are drawn by
-  scripts that the AI wrote.
-- **Sound: yes.** Every sound, and the drone that plays until your track is in, is made by a script that the AI wrote. No recordings
-  and no sound generator were used. A track from Suno is made by a generator: the answer stays yes.
+## Optional: a Windows download
 
-You decide. The draft of the page says the same in its last lines.
+Not decided: should the same page also offer the Windows build, free? Its documentation doesn't say how a browser game's page
+shows one; the page's editor will tell. If you want it:
+
+- [ ] Upload `very-ominous-individual-windows-1.0.0.zip`, marked **Windows**, and play it once yourself.
+- [ ] Paste the Windows lines of page-draft.md. The `.exe` is not signed, so Windows shows "Windows protected your PC" to the first players.
 
 ## Where this comes from
 
-- [HTML5 games](https://itch.io/docs/creators/html5): limits, viewport, payments.
+- [HTML5 games](https://itch.io/docs/creators/html5): the kind, the viewport, donations. Its limits are far: 1,000 files, 200 MB each,
+  500 MB in all.
 - [Pricing](https://itch.io/docs/creators/pricing) and [payments](https://itch.io/docs/creators/payments).
 - [Getting started](https://itch.io/docs/creators/getting-started): cover, screenshots, tags.
 - [Quality guidelines](https://itch.io/docs/creators/quality-guidelines#accurately-tag-your-use-of-generative-ai) and
   [the announcement](https://itch.io/t/4309690/generative-ai-disclosure-tagging): the AI disclosure.
 
-Not in their documentation, as far as was read: SharedArrayBuffer, the largest upload (new accounts have a limit that
-support can raise), and the exact words of the boxes, which may differ from those here.
+Not in their documentation, as far as was read: SharedArrayBuffer, whether a free page needs any payment set-up at all, and the exact
+words of the boxes, which may differ from those here.

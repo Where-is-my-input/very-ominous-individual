@@ -50,6 +50,8 @@ No outside art, font or AI image went into these. Each tool draws the same every
   `line.png`, `bar.png` (the scroll bar), `gauge.png` (the health), `switch.png` and `symbols.png` (all used).
 - `tools/player_art.gd` (N22): `Art/figureGameOver.png`, the main character on the ending, in the menus and as the icon
   (used), after the first `Art/playerGameOver.png`.
+- `tools/cover_art.gd` (N27): `docs/release/cover.png`, the cover of the itch.io page, with the game's own drawings and the title below (not in
+  the game).
 
 The main character in play is drawn as the game runs, by `Scenes/figure_drawing.gd`, traced over the first `Art/Player.png`. The
 flames, smoke and strokes on a hurt player are too, by `Scenes/hurt_fx.gd`. Neither has files.
