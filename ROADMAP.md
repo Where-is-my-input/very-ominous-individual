@@ -45,8 +45,7 @@ change raises the last. Docs-only and test-only changes don't bump.
 The queue at a glance, in its order.
 
 **Tier A**
-- N2 (S) - walking between areas stops filling the log with physics errors (being built: Claude)
-- N3 (M) - the same cooldowns and light damage on every monitor
+- N3 (M) - the same cooldowns and light damage on every monitor (being built: Claude)
 - N4 (S) - a pause menu, so a run can be left
 - N5 (S) - the final time is right
 - N6 (S) - a second thing on a button doesn't undo it
@@ -84,13 +83,8 @@ build). N15 (saving New Game+) is settled by it: yes.
 - N1. The whole game is playable on a controller. ✅ Built 21 December 2026
   ([notes](docs/roadmap-built.md#n1-the-whole-game-is-playable-on-a-controller)).
 
-- <a id="n2"></a>N2. **Walking between areas stops filling the log with physics errors (S).** Added 21
-  December 2026, from the survey.
-  - The chunk triggers add areas during a physics callback: "Can't change this state while
-    flushing queries", 90 errors in three loads. The ending changes scene the same way ("Removing
-    a CollisionObject node during a physics callback").
-  - Defer both.
-  - **Done when:** crossing every trigger and reaching the ending logs no error.
+- N2. Walking between areas stops filling the log with physics errors. ✅ Built 21 December 2026
+  ([notes](docs/roadmap-built.md#n2-walking-between-areas-stops-filling-the-log-with-physics-errors)).
 
 - <a id="n3"></a>N3. **The same cooldowns and light damage on every monitor (M).** Added 21 December
   2026, from the survey.
@@ -209,6 +203,12 @@ Bugs and gaps found while building something else, not fixed on the way.
 - The movement row on the Controls screen says WASD on every keyboard layout (from N1).
 - `tests/` and the modules' own tests would ship in the Web build, which exports everything (from N1;
   for N12 or N17).
+
+- Jumping while pushing against a wall can leave the player hanging in the air, even after letting
+  go: seen in area 1 near (3846, 146) (from N2).
+- Dying after the last checkpoint's area was freed may drop the player into nothing: returning to a
+  checkpoint loads no area and moves no camera limits. Read in the code, not reproduced (from N2).
+- With the player outside the camera's limits, a dark spot reads as lit and burns (from N2; for N7).
 
 ## Later
 Ideas outside the queue, not to be started until you say so.

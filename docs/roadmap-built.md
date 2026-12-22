@@ -32,6 +32,25 @@ open in these notes are gathered in [QUESTIONS.md](../QUESTIONS.md).
       stick has no slow walk; the ending's button waits 1 second before a press can leave the
       screen.
 
+### N2. Walking between areas stops filling the log with physics errors
+
+- N2. **Walking between areas stops filling the log with physics errors (S).** Added 21
+  December 2026, from the survey.
+  - The chunk triggers add areas during a physics callback: "Can't change this state while
+    flushing queries", 90 errors in three loads. The ending changes scene the same way ("Removing
+    a CollisionObject node during a physics callback").
+  - Defer both.
+  - **Done when:** crossing every trigger and reaching the ending logs no error.
+  - ✅ **Built (21 December 2026).** Crossing between areas and reaching the ending logs no error.
+    Areas load, free and set the camera once the physics step is over, in the order asked, and the
+    ending counts New Game+ once.
+    - **The numbers:** walking from area 1 to 2 and back, then into the void: 100 errors before, 0
+      now. The new suite: 933 errors on the old code, 0 now.
+    - **Tests:** `chunks_test.gd`, 9 tests over all 40 loading triggers, 20 camera triggers and the
+      void. All 33 of the game's tests pass. Built by an Opus agent at medium effort; no new module.
+    - **Not verified:** a full run on foot, the Web build.
+    - **Try by hand:** cross between areas back and forth; nothing should look different.
+
 ## B. Small improvements
 
 ## C. Bigger improvements
