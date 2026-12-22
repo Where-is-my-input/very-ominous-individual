@@ -63,7 +63,6 @@ The queue at a glance, in its order.
 - N18 (L) - the whole visuals reworked (after N19)
 
 **Tier D**
-- N15 (S) - New Game+ is still there after closing the game
 - N16 (M) - the game in more than one language (after N13)
 
 **Tier E**
@@ -210,11 +209,8 @@ run, and R no longer does it); N18 has its look, its style and who makes it.
 
 #### D. New features (last)
 
-- <a id="n15"></a>N15. **New Game+ is still there after closing the game (S).** Added 21 December 2026,
-  from the survey.
-  - Nothing is saved, so New Game+ and the timer toggle are lost on quit. `wimi_storage`.
-  - **Your answer (21 December 2026):** "Small full release", which was offered as one with saves.
-  - **Done when:** New Game+ and the timer toggle survive a restart.
+- N15. New Game+ is still there after closing the game. ✅ Built 22 December 2026
+  ([notes](docs/roadmap-built.md#n15-new-game-is-still-there-after-closing-the-game)).
 
 - <a id="n16"></a>N16. **The game in more than one language (M).** Added 21 December 2026, from your answer on
   the goal ("Small full release").

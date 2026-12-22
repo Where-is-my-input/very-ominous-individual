@@ -29,3 +29,8 @@ taken in. So save, then say so.
 - [N14](docs/roadmap-built.md#n14-volume-and-fullscreen-settings-that-are-kept) (settings). Two choices:
   - 100% is as loud as the game was before, which is quiet: keep it, or make it louder?
   - The wind follows the effects volume: right, or should it follow the music?
+
+**Tier D**
+- [N15](docs/roadmap-built.md#n15-new-game-is-still-there-after-closing-the-game) (New Game+ kept). Closing
+  the game used to bring the first run back; now New Game+ stays for good. Should Settings have an
+  "Erase progress" row, or is it fine without one?

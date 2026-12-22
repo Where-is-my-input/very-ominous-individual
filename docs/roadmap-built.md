@@ -194,6 +194,23 @@ open in these notes are gathered in [QUESTIONS.md](../QUESTIONS.md).
 
 ## D. New features (last)
 
+### N15. New Game+ is still there after closing the game
+
+- N15. **New Game+ is still there after closing the game (S).** Added 21 December 2026,
+  from the survey.
+  - Nothing is saved, so New Game+ and the timer toggle are lost on quit. `wimi_storage`.
+  - **Your answer (21 December 2026):** "Small full release", which was offered as one with saves.
+  - **Done when:** New Game+ and the timer toggle survive a restart.
+  - ✅ **Built (22 December 2026).** New Game+ and the In Game Timer switch are still there after closing
+    the game. They are saved on finishing the game and on flipping the switch, which now also shows its
+    real state after a run.
+    - A run in progress is not saved, and a damaged file starts afresh.
+    - Uses `wimi_storage`, already installed.
+    - **Tests:** `progress_test.gd`; all 96 pass. Built by Opus 5.6 in the main session.
+    - **Not verified:** in a browser (the settings of N14, kept the same way, do survive a reload).
+    - **Try by hand:** finish the game, close it, and open it again.
+    - **For you to decide:** a way to start over from a first run. Closing the game used to do that.
+
 ## E. Lower priority for now
 
 ## Loose ends
