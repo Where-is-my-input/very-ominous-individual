@@ -166,7 +166,7 @@ func asThePlayer(walls: TileMapLayer, all: Rect2) -> bool:
 	viewport.world_2d = get_tree().root.world_2d
 	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	add_child(viewport)
-	world.move_child(player, -1)
+	player.z_index = 1000 # over the boxes put in the way, which are in front of it in play
 	var litSpots := 0
 	var differ := 0
 	var far := 0

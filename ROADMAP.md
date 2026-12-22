@@ -53,7 +53,7 @@ The queue at a glance, in its order.
 
 **Tier C**
 - N13 (M) - a UI that is easier to use and looks better (being built: Claude)
-- N18 (L) - the whole visuals reworked (all eight areas done; the objects being built: Claude)
+- N18 (L) - the whole visuals reworked (all built; waiting for you to see every area and accept it)
 - N22 (M) - the main character redrawn and animated (built on branch `n22`, waiting on your answer in QUESTIONS.md)
 
 **Tier D**
@@ -206,8 +206,20 @@ run, and R no longer does it); N18 has its look, its style and who makes it.
     - **Tests:** all 144 pass, and the light that burns is still the light on screen, in every area.
       Built by an Opus agent at high effort.
     - **Not verified:** a run on foot, a weaker PC, how it looks in a browser (only timed there).
-    - Next: the boxes, spiders, buttons, levers, platforms and power-ups. Boxes and buttons are faint in
-      the dark, and the lever is drawn over the player.
+  - 🔶 **Third phase built (22 December 2026).** Every object is redrawn in pen strokes: white, where the walls
+    are black, so what can be used shows in the dark.
+    - **Spiders:** the same striped creature, now walking, bristling as it runs at you, biting and dying.
+    - **Levers and platforms** have an eye: open while the lever waits or the platform moves, shut after.
+      Levers no longer hide the player.
+    - **Buttons** draw a thread to each lamp and platform they switch, for half a second.
+    - **Power-ups:** a winged eye (double jump) and a comet (dash).
+    - **The void:** a ring of hair whose eyes open and follow you. You can walk into it now, without jumping.
+    - The hidden second light in each lamp (`LightWithShadow`) is gone: it lit nothing.
+    - **The numbers:** no change in frame time on this PC; area 6 takes about 1 ms more of the graphics
+      card, for a reason not found.
+    - **Tests:** all 153 pass, 165 with the main character (N22), and the light that burns is still the
+      light on screen. Built by an Opus agent at high effort.
+    - **Not verified:** a run by hand, a browser, a weaker PC, the void with the corridor lit.
 
 - <a id="n22"></a>N22. **The main character redrawn and animated (M).** Added 22 December 2026, from the
   dashboard: "Don't forget to fully redraw and animate the main character".
@@ -261,10 +273,6 @@ Bugs and gaps found while building something else, not fixed on the way.
 
 - "In Game Timer" on the main menu probably turns black on black when it is on and not selected (from N14,
   not checked; for N13).
-- The void can be walked under: its trigger ends 36 px above a walking player's head, so you have to jump
-  into it (from N8; for N18).
-- `LightWithShadow` in `light_bulb.tscn` is hidden, so it lights nothing, though it looks meant to
-  cast the player's shadow (from N7; for N18).
 
 ## Later
 Ideas outside the queue, not to be started until you say so.
