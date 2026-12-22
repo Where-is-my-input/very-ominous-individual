@@ -26,7 +26,7 @@ Settled: Godot (MIT) and the letters (Open Sans and Noto Sans CJK, OFL 1.1). The
 
 - [ ] Wait for what should be in the release (the main character, N22), then make the builds again: `bash tools/release.sh`.
       `bash tools/release.sh --check` plays the Windows one from the menu to the ending.
-- [ ] Decide the version: `config/version` in `project.godot`. 0.5.0 today; 1.0.0 for the release? Both builds take it
+- [ ] Decide the version: `config/version` in `project.godot`. 0.6.0 today; 1.0.0 for the release? Both builds take it
       from there.
 - [ ] Take the screenshots again after N22: those of today show the old main character.
 - [ ] Play the Windows build once yourself, with sound and with your pad.

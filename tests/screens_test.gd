@@ -8,6 +8,7 @@ const CREDITS := "res://Scenes/credits.tscn"
 const LICENCES := "res://Scenes/licences.tscn"
 const WORLD := "res://Scenes/world.tscn"
 const ENDING := "res://Scenes/game_over.tscn"
+const MenuScene := preload("res://Scenes/menu_scene.gd")
 const InkGauge := preload("res://Scenes/ink_gauge.gd")
 const InkSymbol := preload("res://Scenes/ink_symbol.gd")
 const InkSlider := preload("res://Scenes/ink_slider.gd")
@@ -222,8 +223,23 @@ func test_nothing_is_cut_off_or_on_top_of_something() -> void:
 	check_gt(tr("Controls").length(), "Controls".length() + 2, "longer texts")
 	await everyScreen("with longer text")
 
-func test_nothing_is_cut_off_in_any_language() -> void:
-	for code in Languages.NAMES:
+# In three tests, as each may take a minute at most, also on a busy PC.
+const THIRDS := 3
+
+func test_nothing_is_cut_off_in_any_language_1() -> void:
+	await inLanguages(0)
+
+func test_nothing_is_cut_off_in_any_language_2() -> void:
+	await inLanguages(1)
+
+func test_nothing_is_cut_off_in_any_language_3() -> void:
+	await inLanguages(2)
+
+## Every third language, from this one on: all of them in the three.
+func inLanguages(from: int) -> void:
+	var codes := Languages.NAMES.keys()
+	for i in range(from, codes.size(), THIRDS):
+		var code: String = codes[i]
 		Settings.set_language(code)
 		await everyScreen("in " + code)
 		await open(MENU)
@@ -371,3 +387,23 @@ func test_the_bars_tell_the_truth() -> void:
 	player.set("dashes", 0)
 	await settle()
 	check(!dash.isReady(), "none left before landing")
+
+## Opened first, the menu has nothing to fade from: the character isn't there for a moment
+## before the game was ever finished, and is there at once after.
+func test_the_first_menu_shows_the_character_only_after_an_ending() -> void:
+	for runs: int in [0, 1]:
+		Stats.newGame = runs
+		MenuScene.before = Vector3(-1, -1, -1)
+		var shown: Array[float] = []
+		var look := func() -> void:
+			var behind := scene().get_node_or_null("MenuScene") as MenuScene if scene() != null else null
+			if behind != null:
+				shown.append(behind.how.get_shader_parameter("shown") as float)
+		# At its start each frame still has what the last one drew.
+		get_tree().process_frame.connect(look)
+		get_tree().change_scene_to_file(MENU)
+		await frames(10)
+		get_tree().process_frame.disconnect(look)
+		check_gt(shown.size(), 5, "frames looked at")
+		check_eq(shown.min(), float(runs), "%d endings, the least" % runs)
+		check_eq(shown.max(), float(runs), "%d endings, the most" % runs)
