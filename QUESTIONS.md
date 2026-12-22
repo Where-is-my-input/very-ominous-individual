@@ -13,3 +13,14 @@ taken in. So save, then say so.
   turns its lamp off. If you then drop a box on the same button while you're still standing there,
   the lamp comes back on: each thing that arrives flips it again. When two things are on a button,
   should the lamp stay off until both have left?
+
+**Tier B**
+- [N11](ROADMAP.md#n11) (licences, before the game can be sold). Those sites refuse Claude, so these need
+  you:
+  - The music, [Endless Void](https://opengameart.org/content/endless-void) (probably this page): which
+    licence does it show?
+  - The other pages are linked in [CREDITS.md](CREDITS.md). Do they show the licences listed there?
+  - Is `SFX/sfx_dash.wav` the "Jump Sound Effect (Yo Frankie!)" you credited?
+  - Did you make all of these yourself: the player, the ending drawing, the title, the void, the
+    buttons, the light and the power-up symbols? Which font is the title lettered in?
+  - Where is `SFX/fall.wav` from? Nothing uses it, so N12 deletes it unless you want it.

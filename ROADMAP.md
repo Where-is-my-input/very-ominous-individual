@@ -56,7 +56,7 @@ The queue at a glance, in its order.
 - N8 (M) - automated tests
 - N9 (S) - clearer effects when the player is getting hurt
 - N10 (S) - the project moves to Godot 4.8
-- N11 (S) - credits and licences in a file (being built: Claude)
+- N11 (S) - credits and licences in a file (built; the licences need you to open their pages)
 - N12 (S) - leftover files out of the repo and the build
 
 **Tier C**
@@ -165,6 +165,14 @@ run, and R no longer does it); N18 has its look, its style and who makes it.
   - The release is paid (your answer to N17, 21 December 2026): check that each licence allows selling
     the game, and name any asset that has to be replaced.
   - **Done when:** every asset has its source and licence in `CREDITS.md`, and the screen matches.
+  - 🔶 **Partly built (22 December 2026).** `CREDITS.md` lists every asset with its source, licence and
+    what the licence asks for. The Credits screen shows each licence, and Godot's, which was missing.
+    - The jump sound stays credited: it is probably the dash sound.
+    - **Not verified:** OpenGameArt, Kenney and the Blender Foundation refuse automated reading, so the
+      licences come from search results describing the pages: CC0 or CC BY 3.0, both of which allow a
+      paid game. **The music (Endless Void) has no known licence yet.** The questions are in
+      QUESTIONS.md.
+    - **Tests:** the screens suite passes. Built by an Opus agent at medium effort.
 
 - <a id="n12"></a>N12. **Leftover files out of the repo and the build (S).** Added 21 December 2026,
   from the survey.
