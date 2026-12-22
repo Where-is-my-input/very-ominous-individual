@@ -368,6 +368,32 @@ open in these notes are gathered in [QUESTIONS.md](../QUESTIONS.md).
       that chases and bites, a dash.
     - **Not verified:** how any of it sounds: nobody has listened. An .mp3 may leave a short gap where it loops.
 
+### N24. Settings: a louder game, its own volume for the ambience, and Erase progress
+
+- N24. **Settings: a louder game, its own volume for the ambience, and Erase progress (M).** Added
+  22 December 2026, from your answers to N14 and N15.
+  - "make it louder": 100% is louder than today, without distorting when everything sounds at once.
+  - "add ambient sound settings": an Ambience row beside Music and Effects; the winds follow it.
+  - "yes, add the erase progress option": a row that forgets New Game+ and what came with it, after asking once
+    more. Settings and language stay.
+  - All 12 languages, and playable on a controller.
+  - **Done when:** the three work and are kept after closing the game.
+  - ✅ **Built (22 December 2026).** Settings has an Ambience volume and Erase progress, and the game is louder.
+    - **Louder:** 100% is 15 dB louder than before for everything, so the balance is the same. By the numbers, the worst
+      moment (three spiders, burning, a bite, a lever and the rest at once) peaks at -2.2 dB, so nothing distorts. A
+      saved volume keeps its percentage.
+    - **Ambience:** the winds follow it. Whoever played before starts with it at their Effects volume. The winds could
+      only be heard near the start; now they are heard in every area.
+    - **Erase progress:** in the main menu's Settings, only when there is something to erase. It asks first, with
+      Cancel in focus.
+    - A browser no longer cuts the pitch of a chasing spider.
+    - **Tests:** ten new ones; all 216 pass, and the light that burns is still the light on screen. Built by an Opus
+      agent at high effort. Pictures in `build/settings/`.
+    - **Try by hand:** 100% with headphones (start low): a lever, a bite, a chase, the winds far from the start. Erase
+      New Game+, close the game and open it again.
+    - **Not verified:** nobody has listened; nothing was tried in a browser.
+    - **For you to decide:** whether it is loud enough, and whether Erase progress belongs in the pause menu too.
+
 ## C. Bigger improvements
 
 ### N14. Volume and fullscreen settings that are kept

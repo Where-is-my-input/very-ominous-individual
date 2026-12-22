@@ -22,6 +22,10 @@ taken in. So save, then say so.
 - [N23](docs/roadmap-built.md#n23-our-own-sounds-and-nothing-by-third-parties) (what looks like yours and stays): the first player, the ending drawing, the title, the void, the
   button and the light. Did you draw them all yourself, and which font is the title lettered in?
 
+- [N24](docs/roadmap-built.md#n24-settings-a-louder-game-its-own-volume-for-the-ambience-and-erase-progress) (the settings):
+  - Is 100% loud enough now? It is near the most there is room for.
+  - Erase progress is only in the main menu, not in the pause menu, as the run going on would still be a New Game+: fine?
+
 **Tier C**
 - [N13](ROADMAP.md#n13) (the menus and bars: pictures in `build/ui/`):
   - Look at each screen: is the new UI accepted?

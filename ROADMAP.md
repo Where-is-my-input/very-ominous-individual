@@ -49,7 +49,6 @@ The queue at a glance, in its order.
 - N26 (S) - starting a run in the browser doesn't freeze (being built: Claude)
 
 **Tier B**
-- N24 (M) - settings: louder, a volume for the ambience, Erase progress (being built: Claude)
 
 **Tier C**
 - N13 (M) - a UI that is easier to use and looks better (built; waiting for you to look at each screen)
@@ -150,14 +149,8 @@ goes on itch.io; N27 (1.0.0 and its page) last.
 - N12. Leftover files out of the repo and the build. ✅ Built 22 December 2026
   ([notes](docs/roadmap-built.md#n12-leftover-files-out-of-the-repo-and-the-build)).
 
-- <a id="n24"></a>N24. **Settings: a louder game, its own volume for the ambience, and Erase progress (M).** Added
-  22 December 2026, from your answers to N14 and N15.
-  - "make it louder": 100% is louder than today, without distorting when everything sounds at once.
-  - "add ambient sound settings": an Ambience row beside Music and Effects; the winds follow it.
-  - "yes, add the erase progress option": a row that forgets New Game+ and what came with it, after asking once
-    more. Settings and language stay.
-  - All 12 languages, and playable on a controller.
-  - **Done when:** the three work and are kept after closing the game.
+- N24. Settings: a louder game, its own volume for the ambience, and Erase progress. ✅ Built 22 December 2026
+  ([notes](docs/roadmap-built.md#n24-settings-a-louder-game-its-own-volume-for-the-ambience-and-erase-progress)).
 
 - N25. The main character in pure grey. ✅ Built 22 December 2026
   ([notes](docs/roadmap-built.md#n25-the-main-character-in-pure-grey)).
