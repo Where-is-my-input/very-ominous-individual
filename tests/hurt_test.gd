@@ -9,8 +9,8 @@ func playing() -> void:
 	await super()
 	fx = player.get_node("HurtFx")
 
-func sprite() -> Sprite2D:
-	return player.get_node("Sprite2D")
+func sprite() -> Node2D:
+	return player.get_node("Figure")
 
 func camera() -> Camera2D:
 	return world.get_node("Camera2D")
@@ -55,7 +55,7 @@ func test_it_burns_exactly_while_the_light_does() -> void:
 		var burns := (other.get("health") as float) < 80.0
 		lit += int(burns)
 		check_eq(burning() > 0.0, burns, "in a light of %.2f" % brightness)
-		check_eq((fx.get_parent().get_node("Sprite2D") as Node2D).position != Vector2.ZERO, burns, "shivering at %.2f" % brightness)
+		check_eq((fx.get_parent().get_node("Figure") as Node2D).position != Vector2.ZERO, burns, "shivering at %.2f" % brightness)
 	check_eq(lit, 5, "it burnt in half of them")
 
 func test_it_burns_harder_in_more_light_and_near_death() -> void:

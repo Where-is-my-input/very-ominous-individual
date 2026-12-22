@@ -12,7 +12,9 @@ const WALLS := &"walls" # the tile maps
 
 # What the DirectionalLight2D of world.tscn leaves of the light.
 const AMBIENT := 0.25
-# How bright the middle of Art/Player.png is, the 2 x 2 px the light falls on.
+# How bright the player's middle is, by the game's rule: four tones, those of the 2 x 2 px in
+# the middle of their first picture, Art/Player.png. How they are drawn now (figure.gd)
+# doesn't count, and these stay: they say which spots burn, and how hard.
 # Each goes up to 1 by itself, and the spot is as bright as their average.
 const SKIN: Array[float] = [0.243, 0.158, 0.243, 0.179]
 # The renderer sees no occluder nearer to a lamp than this part of the diagonal

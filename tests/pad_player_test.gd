@@ -27,7 +27,7 @@ func ground(at: Vector2, oneWay: bool) -> StaticBody2D:
 	return body
 
 func test_a_stick_walks_at_full_speed_and_never_flickers() -> void:
-	var sprite := player.get_node("Sprite2D") as Node2D
+	var sprite := player.get_node("Figure") as Node2D
 	for x: float in [0.55, 0.9, 0.62, 1.0, 0.71]:
 		stick(x, 0.1)
 		await physics_frames(2)

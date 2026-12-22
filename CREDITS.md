@@ -49,8 +49,9 @@ not used.
 
 The Credits screen says "Code and some art: Ikkisoad", without saying which art. These look like it:
 
-- `Art/Player.png`, `playerGameOver.png` (also the game's icon), `title.png`, `void.png`,
+- `title.png`, `void.png`,
   `button.png`, `buttonPressed.png`, `light.png` (all used).
+- `Art/Player.png` and `playerGameOver.png`, the first main character (N22 redrew her, from these): not used.
 - `Art/Player.psd`, `playerGameOver.psd`, `title.psd`, `void.psd` and `button.psd` (their sources)
   and `player.png` (an earlier player drawing). Not used.
 
@@ -60,6 +61,14 @@ The Credits screen says "Code and some art: Ikkisoad", without saying which art.
 
 - `Art/ink/edges.png` (the outlines of the walls), `hatch.png` (what fills them), `shapes.png` (what
   stands in the fog), `mist.png` (the fog) and `lamp.png` (all used, in area 1).
+
+`tools/player_art.gd` draws this one, with the strokes the game draws her with (N22), after the first
+`Art/playerGameOver.png`. No outside art, font or AI image went into it.
+
+- `Art/figureGameOver.png`: the main character on the ending, in the menus and as the icon (used).
+
+The main character herself is drawn as the game runs, by `Scenes/figure_drawing.gd`, traced over the first
+`Art/Player.png`: no files.
 
 The modules in `addons/wimi_*` are Where Is My Input's own.
 

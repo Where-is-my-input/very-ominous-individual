@@ -158,8 +158,9 @@ func shoot(size: Vector2i, centre: Vector2) -> Image:
 	viewport.free()
 	return image
 
-## The player put at random spots, read as the game used to: its two by two
-## middle pixels, drawn with all the lights, against the player's own reading.
+## The player put at random spots, read as the game used to: two by two pixels at its
+## middle, drawn with all the lights, against the player's own reading. She draws
+## herself unlit, so four pixels as bright as the rule says (SKIN) stand in for her.
 func asThePlayer(walls: TileMapLayer, all: Rect2) -> bool:
 	var viewport := SubViewport.new()
 	viewport.size = Vector2i(2, 2)
@@ -167,6 +168,7 @@ func asThePlayer(walls: TileMapLayer, all: Rect2) -> bool:
 	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	add_child(viewport)
 	world.move_child(player, -1)
+	standIn()
 	var litSpots := 0
 	var differ := 0
 	var far := 0
@@ -189,6 +191,20 @@ func asThePlayer(walls: TileMapLayer, all: Rect2) -> bool:
 	viewport.free()
 	print("       the player at %d spots, %d lit: %d differ, %d of them away from an edge; luminance off by %.4f at most" % [SPOTS, litSpots, differ, far, most])
 	return far == 0 && most <= LUMINANCE
+
+func standIn() -> void:
+	if player.has_node("StandIn"):
+		return
+	(player.get_node("Figure") as Node2D).hide()
+	var four := Image.create_empty(2, 2, false, Image.FORMAT_RGBF)
+	for i in 4:
+		var tone_ := LightMeter.SKIN[i]
+		four.set_pixel(i % 2, i / 2, Color(tone_, tone_, tone_))
+	var middle := Sprite2D.new()
+	middle.name = "StandIn"
+	middle.texture = ImageTexture.create_from_image(four)
+	middle.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	player.add_child(middle)
 
 func save(image: Image, named: String) -> void:
 	var folder := WimiShot.out_dir("")

@@ -14,7 +14,7 @@ config/name="Very Ominous InDividual"
 config/version="0.1.0"
 run/main_scene="res://Scenes/main_menu.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
-config/icon="res://Art/playerGameOver.png"
+config/icon="res://Art/figureGameOver.png"
 
 [autoload]
 

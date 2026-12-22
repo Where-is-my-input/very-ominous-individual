@@ -42,11 +42,11 @@ const FLASH_GAP := 21
 const DEATH_STROKES := 8
 const DEATH_TICKS := 26
 
-# The player's drawing: any Node2D. Only its position and modulate are touched. Around
-# the player's middle, where its head is and how big, half across: new art changes these.
-const BODY := ^"Sprite2D"
-const HEAD := Vector2(0, -7)
-const HEAD_SIZE := Vector2(19, 15)
+# The player's drawing (figure.gd): only its position and modulate are touched, and it
+# says how far its head is from HEAD, where it is at rest and how big, half across.
+const BODY := ^"Figure"
+const HEAD := Vector2(0, -9)
+const HEAD_SIZE := Vector2(18, 13)
 const MOST_MARKS := 60
 
 ## A stroke on its own, in the world.
@@ -238,7 +238,7 @@ func add(mark: Mark) -> void:
 ## A curl of black, rising from the head.
 func makeSmoke() -> void:
 	var mark := Mark.new()
-	mark.place = player.global_position + HEAD + Vector2(random.randf_range(-1.0, 1.0) * HEAD_SIZE.x, -HEAD_SIZE.y - 14.0 * burning)
+	mark.place = player.global_position + headNow() + Vector2(random.randf_range(-1.0, 1.0) * HEAD_SIZE.x, -HEAD_SIZE.y - 14.0 * burning)
 	var size := random.randf_range(4.0, 8.0)
 	var turn := random.randf() * TAU
 	for i in 14:
@@ -257,7 +257,7 @@ func makeFlames() -> void:
 	var tall := lerpf(FLAME_SHORT, FLAME_TALL, burning)
 	for i in FLAMES:
 		var across := (i + random.randf_range(-0.25, 0.25)) / (FLAMES - 1.0) * 2.0 - 1.0
-		var root := HEAD + Vector2.from_angle(-PI / 2 + across * 1.45) * HEAD_SIZE * 0.95
+		var root := headNow() + Vector2.from_angle(-PI / 2 + across * 1.45) * HEAD_SIZE * 0.95
 		var high := tall * random.randf_range(0.55, 1.2) * (1.0 - 0.6 * absf(across))
 		var wide := random.randf_range(7.0, 10.0)
 		var turn := random.randf() * TAU
@@ -313,7 +313,7 @@ func drawBehind() -> void:
 		draw_polyline(shape, Color.BLACK, 3.0, true)
 
 func drawInFront() -> void:
-	front.draw_set_transform_matrix(upright())
+	front.draw_set_transform_matrix(upright().translated_local(headNow() - HEAD))
 	# Black on the lit player, pale on the dark one.
 	var pen := Color.BLACK if player.get("isLit") else PALE
 	var pieces := PackedVector2Array()
@@ -338,3 +338,6 @@ func drawInFront() -> void:
 ## Around the player, whichever way it faces.
 func upright() -> Transform2D:
 	return player.global_transform.affine_inverse() * Transform2D(0.0, player.global_position)
+
+func headNow() -> Vector2:
+	return HEAD + (body.call("headMoved") as Vector2)

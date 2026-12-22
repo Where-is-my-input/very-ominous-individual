@@ -1,7 +1,7 @@
 [gd_scene load_steps=11 format=3 uid="uid://ba5aa2t0kfl2p"]
 
 [ext_resource type="Script" uid="uid://ckldf8n02mjo4" path="res://Scenes/player.gd" id="1_mhc21"]
-[ext_resource type="Texture2D" uid="uid://dax8ods3tlfpx" path="res://Art/Player.png" id="2_sbtbl"]
+[ext_resource type="PackedScene" path="res://Scenes/figure.tscn" id="2_figure"]
 [ext_resource type="AudioStream" uid="uid://dgndurqupc34p" path="res://SFX/TailWhip.wav" id="4_2l08b"]
 [ext_resource type="AudioStream" uid="uid://ddcbtkgo5erc2" path="res://SFX/qubodupFireLoop.ogg" id="4_twatu"]
 [ext_resource type="AudioStream" uid="uid://cpu4e85axr6pk" path="res://SFX/sfx_dash.wav" id="5_8clxs"]
@@ -24,9 +24,7 @@ script = ExtResource("1_mhc21")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_6wsci")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-scale = Vector2(0.375, 0.375)
-texture = ExtResource("2_sbtbl")
+[node name="Figure" parent="." instance=ExtResource("2_figure")]
 
 [node name="HurtFx" parent="." instance=ExtResource("6_hurt")]
 

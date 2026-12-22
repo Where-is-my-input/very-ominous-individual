@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://34skb887xd71" path="res://Art/GWJ/GWJ-Full-Logo-tag-4k.png" id="2_qilxn"]
 [ext_resource type="Texture2D" uid="uid://d4g1gikk0oixv" path="res://Art/GWJ/69-Void.png" id="3_lklog"]
 [ext_resource type="Texture2D" uid="uid://dohu0lqfgieqk" path="res://Art/GWJ/69-All-Cards.png" id="4_tboj6"]
-[ext_resource type="Texture2D" uid="uid://ccegoscbxx6fx" path="res://Art/playerGameOver.png" id="5_wymxu"]
+[ext_resource type="Texture2D" path="res://Art/figureGameOver.png" id="5_wymxu"]
 [ext_resource type="Texture2D" uid="uid://bsj0d8qnks6fu" path="res://Art/title.png" id="6_frn6b"]
 [ext_resource type="Script" path="res://addons/wimi_ui/wimi_menu_stack.gd" id="7_stack"]
 [ext_resource type="PackedScene" path="res://Scenes/settings_rows.tscn" id="8_settings"]

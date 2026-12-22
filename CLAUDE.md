@@ -45,8 +45,15 @@ full release (saves, settings, translations), not new areas; the queue is in
 - `Scenes/light_meter.gd`: how bright a spot is, worked out from the lamps and what gives shade; nothing
   is drawn or read back. It finds them by group: `lamps` (the light in `light_bulb.tscn`), `shades`
   (`LightOccluder2D`s) and `walls` (the `TileMapLayer`s). Something new that shines or gives shade joins its group.
-  The darkness (`AMBIENT`) and the player's sprite (`SKIN`) are constants there: change them with the
-  world's DirectionalLight2D and `Art/Player.png`.
+  The darkness (`AMBIENT`) and the player's brightness (`SKIN`) are constants there. `AMBIENT` goes with the
+  world's DirectionalLight2D. `SKIN` is the game's rule for what burns, not how the player looks: leave it.
+- `Scenes/figure.tscn` + `figure.gd` (in the player): the main character, a girl of long pale hair, animated
+  (N22). It follows the player's state and says her pose (`POSES`); `figure_drawing.gd` draws her (her shapes,
+  traced over `Art/Player.png`, and her springing hair); `pen_strokes.gd` puts every stroke in one draw call.
+  Drawn unlit: as bright as the player's own `luminance`, white exactly while she burns. Physics ticks only.
+  Added to what the player does? Give it a `Doing` and a pose there; `player.gd` knows nothing of her.
+- `Art/figureGameOver.png` (ending, menus, icon) comes from `tools/player_art.gd` (its header has the command):
+  run it after changing how she looks, then `--import`.
 - `Scenes/look.tscn` + `look.gd` (in `world_1.tscn` only, N18, on trial): the hand-drawn look. It draws the
   walls over the tile map, whose own tiles are invisible there (its `modulate`) but still collide and
   give shade, and lamps over the lamps. `backdrop.gdshader` is all that is behind the level, the liquid fog
@@ -73,7 +80,7 @@ full release (saves, settings, translations), not new areas; the queue is in
 
 `tests/*_test.gd`, run by `wimi_test`. They cover playing on a controller (N1), crossing between
 areas (N2), timing (N3), the pause menu (N4), the light (N7), the settings (N14), New Game+ kept (N15),
-the liquid fog (N18), hanging on walls and returning to a checkpoint (N19), what the build ships (N12: a file nothing loads
+the liquid fog (N18), the main character's animations (N22) and that a jump, a dash and a run stay as long, hanging on walls and returning to a checkpoint (N19), what the build ships (N12: a file nothing loads
 goes in `exclude_filter`, in `export_presets.cfg`), and the game itself (N8): the levers and the way to the
 void, floor buttons with one thing on them (two wait for N6), moving platforms, power-ups, spiders and
 boxes, and a run from the menu to the ending and New Game+, without the platforming in between. While the
@@ -90,7 +97,7 @@ bash addons/wimi_test/run_tests.sh --test=res://tests  # only the game's own (ab
 helpers to load areas, put the player somewhere, pull a lever, pick up a power-up and walk to the void. Wait
 with its `soon()` (ticks), not `wait_until()` (this PC's clock).
 
-After changing a lamp, what gives shade, the player's sprite or `light_meter.gd`, check that the light that
+After changing a lamp, what gives shade or `light_meter.gd`, check that the light that
 burns is the light on screen, everywhere. It draws, so it needs a window (1 min; imported first).
 `--area=4` does one area, `--out=<dir>` saves the pictures; `--profile` keeps it off the player's settings:
 
