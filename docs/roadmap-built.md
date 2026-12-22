@@ -242,6 +242,46 @@ open in these notes are gathered in [QUESTIONS.md](../QUESTIONS.md).
     - **Not verified:** a run on foot, riding the platforms of areas 4 and 7.
     - **For you to decide:** whether one lever may be enough to reach the void.
 
+### N9. Clearer effects when the player is getting hurt
+
+- N9. **Clearer effects when the player is getting hurt (S).** Added 21 December 2026,
+  from the dashboard: "Make the game's UI easier to use and more visually appealing, also add
+  clearer VFX for the player when they are getting hurt" (the UI half is N13).
+  - Today light damage shows only as the health bar shrinking and a fire sound; a spider hit is a
+    sound and a knockback. The sprite doesn't react.
+  - Burning (a tint or flash, smoke or embers) and a hit (a flash, a short shake) read at a glance
+    on the near-black art.
+  - **Done when:** with the sound off, you can tell you're being hurt without looking at the bar.
+  - ✅ **Built (22 December 2026).** Being hurt shows on the player, in the same pen strokes as the new
+    look.
+    - **Burning:** white flames and black smoke rise off the head, stronger in brighter light and as
+      health runs low. They start and stop with the burning.
+    - **A bite:** the player turns black in a jagged white star, strokes fly off and the camera jolts.
+    - **Nearly dead** (below half health): the head gets scribbled over, and clears as you heal.
+    - **Death:** the scribble comes apart where the player died, without delaying play.
+    - The health bar now follows a bite or a dash at once (a Loose end from N3).
+    - **The numbers:** 0.3 to 0.4 ms a frame at worst on this PC. At most 3 flashes a second.
+    - **Tests:** `hurt_test.gd`; all 141 pass, and the light that burns is still the light on screen.
+      Built by an Opus agent at high effort.
+    - **Not verified:** how it feels in motion (only stills were looked at), a weaker PC, a browser.
+    - **Try by hand:** stand in a light until nearly dead, then let a spider bite you.
+
+### N10. The project moves to Godot 4.8
+
+- N10. **The project moves to Godot 4.8 (S).** Added 21 December 2026, from the survey.
+  - It imports and runs on 4.8 with no errors at startup. 4.8 rewrites the `.import` files:
+    commit that alone, and set the engine feature and `config/version`.
+  - Move the deprecated `TileMap` in `tile_map.tscn` to `TileMapLayer`.
+    (`light_meter.gd` names the type too, since N7).
+  - **Done when:** opening the project changes no file, and every area looks as before.
+  - ✅ **Built (22 December 2026).** The project is a Godot 4.8 one, at version 0.1.0, and opening it
+    changes no file.
+    - 4.8 added nine lines to 25 `.import` files; no setting changed.
+    - Every area's tiles are a `TileMapLayer` now: all 3,185 cells are the same, and 152 screenshots of
+      all the areas show not one pixel changed.
+    - **Tests:** all 141 pass, with N9. Built by an Opus agent at medium effort.
+    - **Not verified:** the editor in a window, a browser.
+
 ## C. Bigger improvements
 
 ### N14. Volume and fullscreen settings that are kept

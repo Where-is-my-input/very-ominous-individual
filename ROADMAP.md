@@ -49,14 +49,12 @@ The queue at a glance, in its order.
 - N6 (S) - a second thing on a button doesn't undo it (waiting on your answer in QUESTIONS.md)
 
 **Tier B**
-- N9 (S) - clearer effects when the player is getting hurt (being built: Claude)
-- N10 (S) - the project moves to Godot 4.8 (being built: Claude)
 - N11 (S) - credits and licences in a file (built; the licences need you to open their pages)
 
 **Tier C**
 - N13 (M) - a UI that is easier to use and looks better (after N1, N4)
-- N18 (L) - the whole visuals reworked (area 1 done; the other areas next, after N10)
-- N22 (M) - the main character redrawn and animated (after N9)
+- N18 (L) - the whole visuals reworked (area 1 done; the other seven areas being built: Claude)
+- N22 (M) - the main character redrawn and animated (being built: Claude)
 
 **Tier D**
 - N16 (M) - the game in more than one language (after N13)
@@ -131,21 +129,11 @@ run, and R no longer does it); N18 has its look, its style and who makes it.
 - N8. Automated tests. ✅ Built 22 December 2026
   ([notes](docs/roadmap-built.md#n8-automated-tests)).
 
-- <a id="n9"></a>N9. **Clearer effects when the player is getting hurt (S).** Added 21 December 2026,
-  from the dashboard: "Make the game's UI easier to use and more visually appealing, also add
-  clearer VFX for the player when they are getting hurt" (the UI half is N13).
-  - Today light damage shows only as the health bar shrinking and a fire sound; a spider hit is a
-    sound and a knockback. The sprite doesn't react.
-  - Burning (a tint or flash, smoke or embers) and a hit (a flash, a short shake) read at a glance
-    on the near-black art.
-  - **Done when:** with the sound off, you can tell you're being hurt without looking at the bar.
+- N9. Clearer effects when the player is getting hurt. ✅ Built 22 December 2026
+  ([notes](docs/roadmap-built.md#n9-clearer-effects-when-the-player-is-getting-hurt)).
 
-- <a id="n10"></a>N10. **The project moves to Godot 4.8 (S).** Added 21 December 2026, from the survey.
-  - It imports and runs on 4.8 with no errors at startup. 4.8 rewrites the `.import` files:
-    commit that alone, and set the engine feature and `config/version`.
-  - Move the deprecated `TileMap` in `tile_map.tscn` to `TileMapLayer`.
-    (`light_meter.gd` names the type too, since N7).
-  - **Done when:** opening the project changes no file, and every area looks as before.
+- N10. The project moves to Godot 4.8. ✅ Built 22 December 2026
+  ([notes](docs/roadmap-built.md#n10-the-project-moves-to-godot-48)).
 
 - <a id="n11"></a>N11. **Credits and licences in a file (S).** Added 21 December 2026, from the survey.
   - The Credits screen names the authors (OpenGameArt sounds, Kenney's and Redshrike's art,
@@ -249,9 +237,6 @@ Bugs and gaps found while building something else, not fixed on the way.
 - The movement row on the Controls screen says WASD on every keyboard layout (from N1).
 - The music is an uncompressed WAV: 59 MB of the 63 MB build, which a browser has to download before
   playing (from N12; for N17).
-
-- A spider hit or a dash takes health without telling the bar, which catches up a moment later (from
-  N3).
 
 - "In Game Timer" on the main menu probably turns black on black when it is on and not selected (from N14,
   not checked; for N13).
