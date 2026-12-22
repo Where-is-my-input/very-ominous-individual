@@ -25,6 +25,10 @@ taken in. So save, then say so.
     buttons, the light and the power-up symbols? Which font is the title lettered in?
   - Where is `SFX/fall.wav` from? Nothing uses it: it stays in the repo and out of the build.
 
+- [N8](docs/roadmap-built.md#n8-automated-tests) (found while testing the way to the void). With the double
+  jump, pulling only area 7's lever is enough: you reach the void hurt but alive, past three lit lamps. Is
+  that a nice shortcut, or should every lamp left on kill?
+
 **Tier C**
 - [N14](docs/roadmap-built.md#n14-volume-and-fullscreen-settings-that-are-kept) (settings). Two choices:
   - 100% is as loud as the game was before, which is quiet: keep it, or make it louder?

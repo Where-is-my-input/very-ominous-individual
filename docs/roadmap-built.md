@@ -186,6 +186,19 @@ open in these notes are gathered in [QUESTIONS.md](../QUESTIONS.md).
       by Opus 5.6 in the main session.
     - **Try by hand:** in a first run, open the pause menu and go back to the checkpoint.
 
+### N21. A new run starts with the corridor lit
+
+- N21. **A new run starts with the corridor lit (S).** Added 22 December 2026, found while
+  building N8.
+  - The four lamps on the way to the void started as the last run left them. After a finished run, New
+    Game+ could be won at once: go left and double jump, with 0% found.
+  - **Done when:** a new run always starts with the four on.
+  - ✅ **Built (22 December 2026).** The run's state is reset before the areas read it, so the lamps are on
+    from the first moment.
+    - **Tests:** `levers_test.gd` checks the very start of the next run, and fails on the old code. All
+      126 pass. Built by Opus 5.6 in the main session.
+    - **Try by hand:** finish the game, start again and go left: the corridor is lit.
+
 ## B. Small improvements
 
 ### N12. Leftover files out of the repo and the build
@@ -208,6 +221,26 @@ open in these notes are gathered in [QUESTIONS.md](../QUESTIONS.md).
       the game needs (it fails with the old settings). All 82 pass, and a real exported pack was read
       back. It uses `wimi_release`, installed from the library. Built by Opus 5.6 in the main session.
     - **Not verified:** the exported game was not played in a browser.
+
+### N8. Automated tests
+
+- N8. **Automated tests (M).** Added 21 December 2026, from the survey.
+  - There are none. Install `wimi_test`; cover loading every area, dying in light, the levers,
+    buttons and the ending. The first item built installs the module, whichever it is.
+  - **Done when:** one command runs the suites and fails on any script error.
+  - ✅ **Built (22 December 2026).** The game itself is covered now: the levers and the way to the void,
+    all nine floor buttons, moving platforms, both power-ups, the spiders and boxes, dying, and a run
+    from the menu to the ending and into New Game+.
+    - One command runs everything: `bash addons/wimi_test/run_tests.sh --test=res://tests`, about a
+      minute.
+    - **The numbers:** 126 tests, 3,235 checks. Sixteen things were broken on purpose, one at a time, and
+      the tests caught each.
+    - Left out: two things on one floor button (waits for N6), and the platforming between two places, in
+      which the tests put the player where the next step starts.
+    - Found on the way: N21, and the void you can walk under (Loose ends).
+    - Built by an Opus agent at medium effort.
+    - **Not verified:** a run on foot, riding the platforms of areas 4 and 7.
+    - **For you to decide:** whether one lever may be enough to reach the void.
 
 ## C. Bigger improvements
 

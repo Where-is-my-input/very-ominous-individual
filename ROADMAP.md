@@ -48,11 +48,8 @@ The queue at a glance, in its order.
 **Tier A**
 - N6 (S) - a second thing on a button doesn't undo it (waiting on your answer in QUESTIONS.md)
 
-
-
 **Tier B**
-- N8 (M) - automated tests (being built: Claude)
-- N9 (S) - clearer effects when the player is getting hurt
+- N9 (S) - clearer effects when the player is getting hurt (being built: Claude)
 - N10 (S) - the project moves to Godot 4.8
 - N11 (S) - credits and licences in a file (built; the licences need you to open their pages)
 
@@ -86,6 +83,8 @@ with. It needs your direction before it starts.
 
 **Your answers, 21 December 2026:** N3's timing stays; N20 comes from N4 (Return to checkpoint in every
 run, and R no longer does it); N18 has its look, its style and who makes it.
+
+**Added 22 December 2026, found by N8's tests:** N21, in tier A.
 
 #### A. Top priority: performance, bugs and broken controls
 
@@ -121,12 +120,13 @@ run, and R no longer does it); N18 has its look, its style and who makes it.
 - N20. Return to checkpoint in every run, and only in the pause menu. ✅ Built 22 December 2026
   ([notes](docs/roadmap-built.md#n20-return-to-checkpoint-in-every-run-and-only-in-the-pause-menu)).
 
+- N21. A new run starts with the corridor lit. ✅ Built 22 December 2026
+  ([notes](docs/roadmap-built.md#n21-a-new-run-starts-with-the-corridor-lit)).
+
 #### B. Small improvements
 
-- <a id="n8"></a>N8. **Automated tests (M).** Added 21 December 2026, from the survey.
-  - There are none. Install `wimi_test`; cover loading every area, dying in light, the levers,
-    buttons and the ending. The first item built installs the module, whichever it is.
-  - **Done when:** one command runs the suites and fails on any script error.
+- N8. Automated tests. ✅ Built 22 December 2026
+  ([notes](docs/roadmap-built.md#n8-automated-tests)).
 
 - <a id="n9"></a>N9. **Clearer effects when the player is getting hurt (S).** Added 21 December 2026,
   from the dashboard: "Make the game's UI easier to use and more visually appealing, also add
@@ -230,6 +230,8 @@ Bugs and gaps found while building something else, not fixed on the way.
 
 - "In Game Timer" on the main menu probably turns black on black when it is on and not selected (from N14,
   not checked; for N13).
+- The void can be walked under: its trigger ends 36 px above a walking player's head, so you have to jump
+  into it (from N8; for N18).
 - `LightWithShadow` in `light_bulb.tscn` is hidden, so it lights nothing, though it looks meant to
   cast the player's shadow (from N7; for N18).
 
