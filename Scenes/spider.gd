@@ -3,6 +3,9 @@ extends CharacterBody2D
 
 var speed = 100.0
 const JUMP_VELOCITY = -400.0
+# How fast its sound goes: five times as fast after the player. A browser takes no more than 4.
+const CALM := 0.8
+const SEEN := 4.0
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 @onready var audio_stream_player_2d = $AudioStreamPlayer2D
 
@@ -13,8 +16,8 @@ var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 @export var facing = -1
 
 func _ready():
+	audio_stream_player_2d.set_pitch_scale(CALM)
 	audio_stream_player_2d.play()
-	#print(audio_stream_player_2d.get_pitch_scale())
 
 func _physics_process(delta):
 	# Add the gravity.
@@ -35,13 +38,13 @@ func _physics_process(delta):
 func _on_detect_body_entered(body):
 	if body.is_in_group("player"):
 		speed += chaseSpeed
-		audio_stream_player_2d.set_pitch_scale(5)
+		audio_stream_player_2d.set_pitch_scale(SEEN)
 
 
 func _on_detect_body_exited(body):
 	if body.is_in_group("player"):
 		speed -= chaseSpeed
-		audio_stream_player_2d.set_pitch_scale(1)
+		audio_stream_player_2d.set_pitch_scale(CALM)
 
 func getHit(d):
 	hp -= d

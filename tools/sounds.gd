@@ -20,7 +20,7 @@ const SOUNDS: Dictionary[String, Dictionary] = {
 	"wind_short": {"file": "res://SFX/wind_short.wav", "seconds": 1.71, "loud": -30.0, "peak": -18.0, "rate": 22050},
 	"lever": {"file": "res://SFX/lever.wav", "seconds": 0.205, "loud": -19.0, "peak": -4.0},
 	"burning": {"file": "res://SFX/burning.wav", "seconds": 5.02, "loud": -9.5, "peak": -1.0, "loops": true},
-	"spider": {"file": "res://SFX/spider.wav", "seconds": 4.59, "loud": -36.0, "peak": -12.0},
+	"spider": {"file": "res://SFX/spider.wav", "seconds": 3.672, "loud": -36.0, "peak": -12.0, "rate": 55125},
 	"hit": {"file": "res://SFX/hit.wav", "seconds": 0.653, "loud": -25.0, "peak": -6.0},
 	"dash": {"file": "res://SFX/dash.wav", "seconds": 0.422, "loud": -33.0, "peak": -15.0},
 	"drone": {"file": "res://SoundTracks/drone.wav", "seconds": 72.0, "loud": -22.0, "peak": -9.0, "loops": true, "rate": 22050, "stereo": true},
@@ -254,7 +254,8 @@ static func burning() -> PackedFloat32Array:
 	return Synth.mix([Synth.scale(roar, 4.2), Synth.scale(lick, 0.7), Synth.scale(hiss, 0.05), Synth.scale(Synth.wrap_tail(sparks, roar.size()), 1.1)])
 
 ## It talks to itself: runs of dry clicks, needles tapping, and a breath through its teeth.
-## The game plays it five times as fast when it has seen someone.
+## The game plays it five times as fast when it has seen someone: from 0.8 to 4, the fastest a
+## browser can (spider.gd). So its file is as much too fast, by its rate: 4.59 s in 3.672.
 static func spider() -> PackedFloat32Array:
 	const SECONDS := 4.59
 	var random := RandomNumberGenerator.new()

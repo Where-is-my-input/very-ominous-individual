@@ -48,6 +48,18 @@ func test_it_runs_at_a_player_in_front_of_it() -> void:
 	await physics_frames(20)
 	check_near(from - spider.global_position.x, walked, 3.0, "as before with nobody there")
 
+func test_its_sound_races_when_it_sees_someone() -> void:
+	await onOpenFloor()
+	var spider := spiderAt(400.0)
+	var sound := spider.get_node("AudioStreamPlayer2D") as AudioStreamPlayer2D
+	var calm := sound.pitch_scale
+	check_near(calm * (sound.stream as AudioStreamWAV).mix_rate, 44100.0, 1.0, "as it was made")
+	check(await soon(func() -> bool: return sound.pitch_scale > calm, 300), "it sees the player")
+	check_near(sound.pitch_scale / calm, 5.0, 0.01, "five times as fast")
+	check_le(sound.pitch_scale, 4.0, "and no faster than a browser can")
+	await away()
+	check_near(sound.pitch_scale, calm, 0.001, "calm again")
+
 func test_a_bite_and_the_one_that_kills() -> void:
 	for side: float in [1.0, -1.0]:
 		await start()
