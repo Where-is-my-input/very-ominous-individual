@@ -112,17 +112,17 @@ func test_boxes_and_platforms_give_shade() -> void:
 
 func test_walls_give_shade() -> void:
 	lamp()
-	var walls := add("tile_map", Vector2(0, 0)) as TileMap
+	var walls := add("tile_map", Vector2(0, 0)) as TileMapLayer
 	# A whole tile, and one that is solid only in its upper part.
 	for atlas: Vector2i in [Vector2i(2, 9), Vector2i(2, 0)]:
-		walls.set_cell(0, Vector2i(0, 4), 0, atlas)
-		var solid := walls.get_cell_tile_data(0, Vector2i(0, 4)).get_occluder_polygon(0, 0).polygon
+		walls.set_cell(Vector2i(0, 4), 0, atlas)
+		var solid := walls.get_cell_tile_data(Vector2i(0, 4)).get_occluder_polygon(0, 0).polygon
 		check_eq(solid[2].y, 34.5 if atlas.y == 9 else 5.0, "the tile's shape")
 		checkLit(Vector2(30, 260), "above the wall")
 		checkDark(Vector2(30, 360), "under the wall")
 		checkDark(Vector2(60, 700), "far under the wall")
 		checkLit(Vector2(-30, 360), "beside the wall")
-	walls.erase_cell(0, Vector2i(0, 4))
+	walls.erase_cell(Vector2i(0, 4))
 	checkLit(Vector2(30, 360), "no wall")
 
 ## The light is that of the very tick, wherever the camera is.
@@ -168,6 +168,6 @@ func test_every_lamp_and_occluder_is_counted() -> void:
 		for occluder: LightOccluder2D in scene.find_children("*", "LightOccluder2D", true, false):
 			if occluder.occluder_light_mask & mask:
 				check(occluder.is_in_group(LightMeter.SHADES), "%s: %s gives shade" % [path, occluder.get_parent().name])
-		for walls: Node in scene.find_children("*", "TileMap") + scene.find_children("*", "TileMapLayer"):
+		for walls: Node in scene.find_children("*", "TileMapLayer"):
 			check(walls.is_in_group(LightMeter.WALLS), "%s: %s is a wall" % [path, walls.name])
 		scene.free()

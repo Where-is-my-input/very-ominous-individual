@@ -611,7 +611,6 @@ sources/0 = SubResource("TileSetAtlasSource_b51ik")
 sources/1 = SubResource("TileSetAtlasSource_sv12h")
 sources/2 = SubResource("TileSetAtlasSource_61y2d")
 
-[node name="TileMap" type="TileMap" groups=["walls"]]
+[node name="TileMap" type="TileMapLayer" groups=["walls"]]
 z_index = -5
 tile_set = SubResource("TileSet_d40da")
-format = 2

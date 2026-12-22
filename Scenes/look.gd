@@ -1,6 +1,6 @@
 extends Node2D
 ## The hand-drawn look of an area (N18, tried in area 1): put look.tscn into it,
-## name its tile map, and make the tiles themselves invisible (layer_0/modulate).
+## name its tile map, and make the tiles themselves invisible (its modulate).
 ## It draws the walls over the same cells, a lamp at every lamp, what is behind
 ## the level, and the liquid fog, which opens around whatever walks through it.
 ## It only looks: collisions, shadows and the light that burns stay the tile
@@ -8,7 +8,7 @@ extends Node2D
 
 const FogField := preload("res://Scenes/fog_field.gd")
 
-@export var walls: TileMap
+@export var walls: TileMapLayer
 
 ## How far (px) from its right edge it gives way to the plain dark of an area that
 ## has no look yet; 0 where none follows.
@@ -159,9 +159,9 @@ func stillFog() -> ImageTexture:
 func readWalls() -> void:
 	kinds.resize(cells.size.x * cells.size.y)
 	corners.resize((cells.size.x + 1) * (cells.size.y + 1))
-	for cell in walls.get_used_cells(0):
+	for cell in walls.get_used_cells():
 		var at := cell - cells.position
-		kinds[at.y * cells.size.x + at.x] = PLATFORM if walls.get_cell_atlas_coords(0, cell) in SLABS else WALL
+		kinds[at.y * cells.size.x + at.x] = PLATFORM if walls.get_cell_atlas_coords(cell) in SLABS else WALL
 
 ## Beyond the area it goes on as at its border.
 func kind(x: int, y: int) -> int:

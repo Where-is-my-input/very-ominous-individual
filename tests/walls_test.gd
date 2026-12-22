@@ -149,9 +149,9 @@ func besideWalls(push: int) -> Array[Vector2]:
 	shape.size = (HALF + Vector2(0.05, 0.05)) * 2.0
 	query.shape = shape
 	for number in range(1, AREAS + 1):
-		var map := area(number).get_node("TileMap") as TileMap
-		for cell: Vector2i in map.get_used_cells(0):
-			if map.get_cell_tile_data(0, cell).get_collision_polygons_count(0) == 0:
+		var map := area(number).get_node("TileMap") as TileMapLayer
+		for cell: Vector2i in map.get_used_cells():
+			if map.get_cell_tile_data(cell).get_collision_polygons_count(0) == 0:
 				continue
 			var middle := map.to_global(map.map_to_local(cell))
 			for height: float in [-20.0, 20.0]:

@@ -241,7 +241,7 @@ func checkBack(place: Vector2, number: int, areas: Array[int], label: String, dr
 	noErrors(label)
 
 func checkLimits(number: int, label: String) -> void:
-	var map := area(number).get_node("TileMap") as TileMap
+	var map := area(number).get_node("TileMap") as TileMapLayer
 	var used := map.get_used_rect()
 	var from := Vector2i(map.global_position) + used.position * map.tile_set.tile_size
 	var to := Vector2i(map.global_position) + used.end * map.tile_set.tile_size

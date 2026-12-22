@@ -92,8 +92,8 @@ func test_only_in_the_first_area() -> void:
 func test_every_wall_is_drawn() -> void:
 	await open(WORLD)
 	var look: Node2D = get_tree().current_scene.get_node("World1/Look")
-	var walls: TileMap = look.get("walls")
+	var walls: TileMapLayer = look.get("walls")
 	check(await wait_until(func() -> bool: return (look.get("undrawn") as Array).is_empty(), 5.0), "all of it, in the end")
 	check_eq(look.get_node("Ink").get_child_count(), ceili(walls.get_used_rect().size.x / 6.0), "every column")
 	check(walls.visible, "a hidden tile map would stop no light")
-	check_eq(walls.get_layer_modulate(0).a, 0.0, "its own tiles are not seen under the drawn ones")
+	check_eq(walls.modulate.a, 0.0, "its own tiles are not seen under the drawn ones")

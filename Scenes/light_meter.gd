@@ -52,7 +52,7 @@ static func isShaded(lamp: PointLight2D, from: Vector2, to: Vector2) -> bool:
 			var inShade := shade.global_transform.affine_inverse()
 			if crosses(shade.occluder.polygon, inShade * from, inShade * to):
 				return true
-	for walls: TileMap in lamp.get_tree().get_nodes_in_group(WALLS):
+	for walls: TileMapLayer in lamp.get_tree().get_nodes_in_group(WALLS):
 		if walls.tile_set.get_occlusion_layer_light_mask(0) & lamp.shadow_item_cull_mask:
 			var inWalls := walls.global_transform.affine_inverse()
 			if isWalled(walls, inWalls * from, inWalls * to):
@@ -61,7 +61,7 @@ static func isShaded(lamp: PointLight2D, from: Vector2, to: Vector2) -> bool:
 
 ## Whether a tile stands between two points of a tile map: a walk over the
 ## cells on the way.
-static func isWalled(walls: TileMap, from: Vector2, to: Vector2) -> bool:
+static func isWalled(walls: TileMapLayer, from: Vector2, to: Vector2) -> bool:
 	var size := Vector2(walls.tile_set.tile_size)
 	var way := to - from
 	var step := Vector2i(way.sign())
@@ -71,7 +71,7 @@ static func isWalled(walls: TileMap, from: Vector2, to: Vector2) -> bool:
 	var next := (Vector2(cell + step.maxi(0)) * size - from) / way
 	var every := size / way.abs()
 	for i in cells.x + cells.y + 1:
-		var tile := walls.get_cell_tile_data(0, cell)
+		var tile := walls.get_cell_tile_data(cell)
 		if tile != null && tile.get_occluder_polygons_count(0) > 0:
 			var middle := walls.map_to_local(cell)
 			if crosses(tile.get_occluder_polygon(0, 0).polygon, from - middle, to - middle):

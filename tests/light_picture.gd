@@ -52,7 +52,7 @@ func compare(area: int) -> void:
 	var chunk: Node2D = world.get("chunks")[area]
 	for bulb: Node in chunk.find_children("LightBulb", "", true, false):
 		bulb.call("setLightState", true)
-	var walls: TileMap = chunk.get_node("TileMap")
+	var walls: TileMapLayer = chunk.get_node("TileMap")
 	var cells := walls.get_used_rect()
 	var size := Vector2(walls.tile_set.tile_size)
 	var all := Rect2(walls.to_global(Vector2(cells.position) * size), Vector2(cells.size) * size)
@@ -89,7 +89,7 @@ func compare(area: int) -> void:
 		failures += 1
 
 ## Boxes, turned any way, and platforms, all over the area.
-func putInTheWay(chunk: Node2D, walls: TileMap, all: Rect2) -> void:
+func putInTheWay(chunk: Node2D, walls: TileMapLayer, all: Rect2) -> void:
 	for i in 40:
 		var scene := "res://Scenes/moving_platform.tscn" if i % 8 == 0 else "res://Scenes/rb_box.tscn"
 		var thing: Node2D = (load(scene) as PackedScene).instantiate()
@@ -97,7 +97,7 @@ func putInTheWay(chunk: Node2D, walls: TileMap, all: Rect2) -> void:
 		thing.rotation = random.randf() * TAU
 		chunk.add_child(thing)
 
-func freeSpot(walls: TileMap, all: Rect2) -> Vector2:
+func freeSpot(walls: TileMapLayer, all: Rect2) -> Vector2:
 	while true:
 		var spot := all.position + Vector2(random.randf(), random.randf()) * all.size
 		if !walled(walls, spot):
@@ -105,8 +105,8 @@ func freeSpot(walls: TileMap, all: Rect2) -> Vector2:
 	return Vector2.ZERO
 
 ## Inside a wall, where the player can't be.
-func walled(walls: TileMap, spot: Vector2) -> bool:
-	var tile := walls.get_cell_tile_data(0, walls.local_to_map(walls.to_local(spot)))
+func walled(walls: TileMapLayer, spot: Vector2) -> bool:
+	var tile := walls.get_cell_tile_data(walls.local_to_map(walls.to_local(spot)))
 	return tile != null && tile.get_occluder_polygons_count(0) > 0
 
 ## The light on a plain surface as bright as the player's middle, on average.
@@ -160,7 +160,7 @@ func shoot(size: Vector2i, centre: Vector2) -> Image:
 
 ## The player put at random spots, read as the game used to: its two by two
 ## middle pixels, drawn with all the lights, against the player's own reading.
-func asThePlayer(walls: TileMap, all: Rect2) -> bool:
+func asThePlayer(walls: TileMapLayer, all: Rect2) -> bool:
 	var viewport := SubViewport.new()
 	viewport.size = Vector2i(2, 2)
 	viewport.world_2d = get_tree().root.world_2d
