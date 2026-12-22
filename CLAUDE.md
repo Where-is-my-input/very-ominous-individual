@@ -16,8 +16,8 @@ full release (saves, settings, translations), not new areas; the queue is in
 - Double jump and dash are picked up on the way. Jump and dash have cooldowns; dash costs health.
 - Four levers turn off the four lamps of the starting corridor, which opens the way left to the
   void: the ending.
-- Finishing once starts New Game+ (one more jump and dash, a return to the checkpoint: R or a row of the
-  pause menu, an in-game timer toggle). Both are kept in `user://progress.json`
+- Finishing once starts New Game+ (one more jump and dash, an in-game timer toggle).
+  New Game+ and the toggle are kept in `user://progress.json`
   (`stats.gd`); a run in progress is not.
 
 ## Where things are
@@ -34,10 +34,14 @@ full release (saves, settings, translations), not new areas; the queue is in
 - `Scenes/world.tscn` + `world.gd`: the game. The map is eight chunks (`world_1.tscn` to
   `world_8.tscn`), loaded and freed by `loadder.tscn` triggers at positions fixed in `world.gd`.
   `world_1` is the start hub and the ending.
+  A checkpoint keeps its area and the areas loaded there: dying or returning loads those, frees the others
+  and sets the camera to it (`backToCheckpoint()`), after whatever the triggers asked for in that tick.
 - `Scenes/pause_menu.tscn` (in the world): pauses the tree, so everything in a run stops but the music.
   Also opened by losing the window or the pad in use. On `wimi_ui`'s menu stack: a new row is a button in
   `Rows`. What is pressed in it must not reach the game: `backFromPause()` in `player.gd`.
 - `Scenes/player.gd`: movement, and `isLit` and `luminance`, told anew in every physics tick.
+  `floor_block_on_wall` is off and `slipOffLedge()` drops the player past the pixel where areas are out of
+  line: either one, undone, lets a wall hold the player up in the air (`tests/walls_test.gd`).
 - `Scenes/light_meter.gd`: how bright a spot is, worked out from the lamps and what gives shade; nothing
   is drawn or read back. It finds them by group: `lamps` (the light in `light_bulb.tscn`), `shades`
   (`LightOccluder2D`s) and `walls` (tile maps). Something new that shines or gives shade joins its group.
@@ -66,19 +70,24 @@ full release (saves, settings, translations), not new areas; the queue is in
 
 ## Tests
 
-`tests/*_test.gd`, run by `wimi_test`. So far they cover playing on a controller (N1), crossing between
-areas (N2), timing (N3), the pause menu (N4), the light (N7), the settings (N14), New Game+ kept (N15), the
-liquid fog (N18) and what the build ships (N12: a file nothing loads goes in `exclude_filter`, in
-`export_presets.cfg`); N8 adds the rest. Run them on a copy
+`tests/*_test.gd`, run by `wimi_test`. They cover playing on a controller (N1), crossing between
+areas (N2), timing (N3), the pause menu (N4), the light (N7), the settings (N14), New Game+ kept (N15),
+the liquid fog (N18), hanging on walls and returning to a checkpoint (N19), what the build ships (N12: a file nothing loads
+goes in `exclude_filter`, in `export_presets.cfg`), and the game itself (N8): the levers and the way to the
+void, floor buttons with one thing on them (two wait for N6), moving platforms, power-ups, spiders and
+boxes, and a run from the menu to the ending and New Game+, without the platforming in between. Run them on a copy
 (`WIMI_TEST_COPY=1`, made in `build/`) until N10: the import step rewrites the `.import` files.
 
 ```
 WIMI_TEST_COPY=1 bash addons/wimi_test/run_tests.sh  # import + compile check + every suite
 WIMI_TEST_COPY=1 bash addons/wimi_test/run_tests.sh --test=<name>  # one suite
-WIMI_TEST_COPY=1 bash addons/wimi_test/run_tests.sh --test=res://tests  # only the game's own (20 s; all: 2-4 min)
+WIMI_TEST_COPY=1 bash addons/wimi_test/run_tests.sh --test=res://tests  # only the game's own (about 1 min; all: 2-4 min)
 ```
 
 `tests/pad_case.gd` is the base with the simulated pad and keys.
+`tests/run_case.gd`, on top of it, is the base for a run in the real world: every frame is one tick, and it has
+helpers to load areas, put the player somewhere, pull a lever, pick up a power-up and walk to the void. Wait
+with its `soon()` (ticks), not `wait_until()` (this PC's clock).
 
 After changing a lamp, what gives shade, the player's sprite or `light_meter.gd`, check that the light that
 burns is the light on screen, everywhere. It draws, so it needs a window (1 min; on a copy, imported).

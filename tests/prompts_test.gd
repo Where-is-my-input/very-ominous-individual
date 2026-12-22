@@ -25,19 +25,13 @@ func checkList(expected: Array[String]) -> void:
 		var label := get_tree().current_scene.get_node(LIST + ("Label" if i == 0 else "Label%d" % (i + 1))) as Label
 		check_eq(label.text, expected[i], "row %d" % (i + 1))
 
-func test_the_checkpoint_key_is_named_in_new_game_plus() -> void:
-	for newGame: int in [0, 1]:
-		Stats.newGame = newGame
-		await open("res://Scenes/controls.tscn")
-		var label := get_tree().current_scene.get_node(LIST + "Label5") as Label
-		var pauseLabel := get_tree().current_scene.get_node(LIST + "Label6") as Label
-		useKeys()
-		check_eq(label.visible, newGame > 0, "shown only when it works")
-		check_eq(label.text, "R", "its key")
-		check_eq(pauseLabel.text, "Escape", "the pause key")
-		usePad()
-		check(!label.visible, "a pad has no button for it")
-		check_eq(pauseLabel.text, "Start", "but one to pause")
+func test_the_pause_button_is_named() -> void:
+	await open("res://Scenes/controls.tscn")
+	var pauseLabel := get_tree().current_scene.get_node(LIST + "Label6") as Label
+	useKeys()
+	check_eq(pauseLabel.text, "Escape", "on keys")
+	usePad()
+	check_eq(pauseLabel.text, "Start", "on a pad")
 
 func test_a_notice_follows_the_device_while_it_shows() -> void:
 	var hud := load("res://Scenes/hud.tscn").instantiate() as CanvasLayer

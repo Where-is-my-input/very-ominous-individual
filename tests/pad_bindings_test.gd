@@ -6,10 +6,8 @@ const KEYS := {
 	"left": [KEY_LEFT, KEY_A], "right": [KEY_RIGHT, KEY_D],
 	"up": [KEY_W, KEY_UP], "down": [KEY_S, KEY_DOWN],
 	"jump": [KEY_SPACE, KEY_ENTER, KEY_Z], "dash": [KEY_X, KEY_KP_4, KEY_SHIFT],
-	"grab": [KEY_C, KEY_KP_1, KEY_CTRL], "respawn": [KEY_R], "pause": [KEY_ESCAPE],
+	"grab": [KEY_C, KEY_KP_1, KEY_CTRL], "pause": [KEY_ESCAPE],
 }
-## A pad returns to the checkpoint from the pause menu.
-const NOT_ON_A_PAD: Array[String] = ["respawn"]
 const MENU_KEYS := {
 	"ui_accept": [KEY_ENTER, KEY_KP_ENTER, KEY_SPACE], "ui_cancel": [KEY_ESCAPE],
 	"ui_up": [KEY_UP, KEY_W], "ui_down": [KEY_DOWN, KEY_S],
@@ -24,7 +22,7 @@ func test_every_action_on_a_pad_listens_to_any_pad() -> void:
 			if WimiInputEvents.slot_of(event) == WimiInputEvents.Slot.PAD:
 				pads += 1
 				check_eq(event.device, -1, "%s listens to every pad" % action)
-		check_eq(pads > 0, !(action in NOT_ON_A_PAD), "%s: whether it has a pad event" % action)
+		check_gt(pads, 0, "%s has a pad event" % action)
 
 func test_no_new_action_is_left_off_the_pad() -> void:
 	for action in InputMap.get_actions():

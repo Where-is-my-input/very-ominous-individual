@@ -144,6 +144,61 @@ open in these notes are gathered in [QUESTIONS.md](../QUESTIONS.md).
     - **Not verified:** a full run on foot, weaker graphics cards, browsers other than Chrome.
     - **Try by hand:** stand at the edge of a light, behind a box and under a moving platform.
 
+### N19. No hanging on walls, and no returning to a checkpoint that isn't there
+
+- N19. **No hanging on walls, and no returning to a checkpoint that isn't there (S).** Added 21
+  December 2026, from two Loose ends of N2.
+  - Jumping while pushing against a wall can leave the player hanging in the air, even after letting go:
+    seen in area 1 near (3846, 146).
+  - Dying, or returning to a checkpoint, moves the player but loads no area and sets no camera limits. If
+    the checkpoint's area was freed, the player may drop into nothing. Read in the code, not reproduced.
+  - **Done when:** both are reproduced in a test, and fixed.
+  - ✅ **Built (22 December 2026).** A wall no longer holds the player up, and the checkpoint's area is
+    always there on coming back.
+    - **The hang had two causes.** Pushing against a wall as the floor under you went (a platform, or a
+      dash into a gap) counted the wall as a floor: you sank slowly with every jump back. And in the
+      shaft between areas 1 and 6, one stands a pixel out of line, enough to stand on.
+    - The sighting at (3846, 146) was a false alarm: the tool that saw it looked at the same moment of
+      each jump.
+    - **Coming back to a freed area** dropped the player for ever, never dying. A checkpoint now remembers
+      its area and the areas loaded around it, and coming back restores them and the camera.
+    - What you'll notice: areas entered since the checkpoint start over (boxes, buttons, spiders; levers
+      and power-ups are kept), and a fall, knockback or dash no longer goes on after coming back.
+      Clinging to a wall gives no jumps back.
+    - **The numbers:** 1,817 wall faces in all 8 areas tried in 51,554 runs: nobody stays in the air.
+    - **Tests:** `walls_test.gd` and `checkpoint_test.gd` (all 23 checkpoints and the start; most fail on
+      the old code). All 108 pass. Built by an Opus agent at high effort.
+    - **Not verified:** a run on foot, a browser, how the camera looks gliding back from far away.
+    - **Try by hand:** in area 7, dash down and left into the gap in the floor; die far from a checkpoint.
+
+### N20. Return to checkpoint in every run, and only in the pause menu
+
+- N20. **Return to checkpoint in every run, and only in the pause menu (S).** Added 21
+  December 2026, from your answers to N4: also in the first run, "Yes"; the R key, "only on the pause
+  menu".
+  - The row shows in every run. R does nothing, and its line leaves the Controls screen.
+  - A second return within 15 s still puts the boxes back.
+  - **Done when:** a player stuck in the first run gets back to the checkpoint with the menu.
+  - ✅ **Built (22 December 2026).** Return to checkpoint is a row of the pause menu in every run. R does
+    nothing now, and its line is gone from the Controls screen.
+    - A second return within 15 s of play still puts the boxes back.
+    - **Tests:** the pause, checkpoint, controls and key suites follow the new rule; all 108 pass. Built
+      by Opus 5.6 in the main session.
+    - **Try by hand:** in a first run, open the pause menu and go back to the checkpoint.
+
+### N21. A new run starts with the corridor lit
+
+- N21. **A new run starts with the corridor lit (S).** Added 22 December 2026, found while
+  building N8.
+  - The four lamps on the way to the void started as the last run left them. After a finished run, New
+    Game+ could be won at once: go left and double jump, with 0% found.
+  - **Done when:** a new run always starts with the four on.
+  - ✅ **Built (22 December 2026).** The run's state is reset before the areas read it, so the lamps are on
+    from the first moment.
+    - **Tests:** `levers_test.gd` checks the very start of the next run, and fails on the old code. All
+      126 pass. Built by Opus 5.6 in the main session.
+    - **Try by hand:** finish the game, start again and go left: the corridor is lit.
+
 ## B. Small improvements
 
 ### N12. Leftover files out of the repo and the build
@@ -166,6 +221,26 @@ open in these notes are gathered in [QUESTIONS.md](../QUESTIONS.md).
       the game needs (it fails with the old settings). All 82 pass, and a real exported pack was read
       back. It uses `wimi_release`, installed from the library. Built by Opus 5.6 in the main session.
     - **Not verified:** the exported game was not played in a browser.
+
+### N8. Automated tests
+
+- N8. **Automated tests (M).** Added 21 December 2026, from the survey.
+  - There are none. Install `wimi_test`; cover loading every area, dying in light, the levers,
+    buttons and the ending. The first item built installs the module, whichever it is.
+  - **Done when:** one command runs the suites and fails on any script error.
+  - ✅ **Built (22 December 2026).** The game itself is covered now: the levers and the way to the void,
+    all nine floor buttons, moving platforms, both power-ups, the spiders and boxes, dying, and a run
+    from the menu to the ending and into New Game+.
+    - One command runs everything: `bash addons/wimi_test/run_tests.sh --test=res://tests`, about a
+      minute.
+    - **The numbers:** 126 tests, 3,235 checks. Sixteen things were broken on purpose, one at a time, and
+      the tests caught each.
+    - Left out: two things on one floor button (waits for N6), and the platforming between two places, in
+      which the tests put the player where the next step starts.
+    - Found on the way: N21, and the void you can walk under (Loose ends).
+    - Built by an Opus agent at medium effort.
+    - **Not verified:** a run on foot, riding the platforms of areas 4 and 7.
+    - **For you to decide:** whether one lever may be enough to reach the void.
 
 ## C. Bigger improvements
 

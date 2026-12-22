@@ -19,6 +19,9 @@ const CHUNKS: Dictionary[int, Dictionary] = {
 }
 const ENDLESS_VOID_LOOP = preload("res://SoundTracks/endless_void_loop.wav")
 var checkPoint: Vector2 = Vector2(0,0)
+# The area the checkpoint is in, and every area that was loaded there.
+var checkPointArea := 1
+var checkPointLoaded: Array[int] = [1]
 var checkpointCount = 0
 # The areas made so far, by number. A freed one stays here: ask isLoaded().
 @onready var chunks: Dictionary[int, Variant] = {
@@ -32,8 +35,9 @@ var checkpointCount = 0
 	8: $world8,
 }
 
-# Called when the node enters the scene tree for the first time.
-func _ready():
+# Before the areas in it are ready: they read these (the corridor's lamps, the
+# levers, the power-ups).
+func _enter_tree() -> void:
 	Stats.time = 0
 	Stats.deaths = 0
 	Stats.collected = 0
@@ -43,6 +47,8 @@ func _ready():
 	Stats.light2 = true
 	Stats.light3 = true
 	Stats.light4 = true
+
+func _ready():
 	checkPoint = player.global_position
 	Stats.connect("checkpoint", setCheckPoint)
 	# These come from inside a physics callback, where nothing may be added to the
@@ -73,27 +79,54 @@ func unloadWorlds():
 func _on_btn_reset_pressed():
 	get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")
 
-func setCheckPoint(v, w):
+func setCheckPoint(v: Vector2, w: int) -> void:
 	checkPoint = v
+	checkPointArea = w
+	afterRequests(noteLoaded)
 
-func _input(event):
-	if event.is_action_pressed("respawn"):
-		returnToCheckpoint()
+# What the triggers here ask for in this same tick counts too.
+func noteLoaded() -> void:
+	checkPointLoaded.assign(chunks.keys().filter(isLoaded))
 
-# By the key or the pause menu, in New Game+ only. Asked for again within 15 s
-# of play, it also puts the boxes back.
-func returnToCheckpoint() -> void:
-	if Stats.newGame <= 0:
+# Puts the player back as things were at the checkpoint: the same areas loaded,
+# its own among them, and the camera kept to it.
+func backToCheckpoint() -> void:
+	# At once, out of the light left behind.
+	player.respawn(checkPoint)
+	afterRequests(restoreAreas)
+
+func restoreAreas() -> void:
+	if !is_inside_tree():
 		return
+	for i: int in CHUNKS:
+		if i == checkPointArea || i in checkPointLoaded:
+			loadWorld(i)
+		else:
+			unloadWorld(i)
+	setCameraBoundaries(checkPointArea)
+	# Again: a tick may have passed with no floor there.
+	player.respawn(checkPoint)
+
+# Once every load, unload and camera limit asked for so far is done, and out of
+# any physics callback (see _ready).
+func afterRequests(what: Callable) -> void:
+	callLater.call_deferred(what)
+
+func callLater(what: Callable) -> void:
+	what.call_deferred()
+
+# By the pause menu. Asked for again within 15 s of play, it also puts the boxes
+# back.
+func returnToCheckpoint() -> void:
 	tmr_checkpoint.start(15)
 	checkpointCount += 1
 	if checkpointCount > 1:
 		Stats.respawn.emit()
-	player.respawn(checkPoint)
+	backToCheckpoint()
 
 func death():
 	Stats.deaths += 1
-	player.respawn(checkPoint)
+	backToCheckpoint()
 
 func playST(st):
 	audio_stream_player.stream = st

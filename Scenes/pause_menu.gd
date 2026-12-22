@@ -10,7 +10,6 @@ signal checkpointAsked
 
 @onready var screens: WimiMenuStack = %Screens
 @onready var rows: WimiMenuScreen = %Rows
-@onready var checkpointRow: Button = %Checkpoint
 @onready var settingsRows: WimiMenuScreen = %SettingsRows
 @onready var title: Label = %Label
 
@@ -28,8 +27,6 @@ func open() -> void:
 	if visible || !is_inside_tree():
 		return
 	get_tree().paused = true
-	# It only works in New Game+ (world.gd).
-	checkpointRow.visible = Stats.newGame > 0
 	visible = true
 	screens.reset(rows)
 

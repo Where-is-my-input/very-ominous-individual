@@ -48,13 +48,8 @@ The queue at a glance, in its order.
 **Tier A**
 - N6 (S) - a second thing on a button doesn't undo it (waiting on your answer in QUESTIONS.md)
 
-- N19 (S) - no hanging on walls, and no returning to a checkpoint that isn't there (being built: Claude)
-
-- N20 (S) - Return to checkpoint in every run, and only in the pause menu (after N19)
-
 **Tier B**
-- N8 (M) - automated tests
-- N9 (S) - clearer effects when the player is getting hurt
+- N9 (S) - clearer effects when the player is getting hurt (being built: Claude)
 - N10 (S) - the project moves to Godot 4.8
 - N11 (S) - credits and licences in a file (built; the licences need you to open their pages)
 
@@ -89,6 +84,8 @@ with. It needs your direction before it starts.
 **Your answers, 21 December 2026:** N3's timing stays; N20 comes from N4 (Return to checkpoint in every
 run, and R no longer does it); N18 has its look, its style and who makes it.
 
+**Added 22 December 2026, found by N8's tests:** N21, in tier A.
+
 #### A. Top priority: performance, bugs and broken controls
 
 - N1. The whole game is playable on a controller. ✅ Built 21 December 2026
@@ -117,27 +114,19 @@ run, and R no longer does it); N18 has its look, its style and who makes it.
 - N7. Light detection costs less per frame. ✅ Built 21 December 2026
   ([notes](docs/roadmap-built.md#n7-light-detection-costs-less-per-frame)).
 
-- <a id="n19"></a>N19. **No hanging on walls, and no returning to a checkpoint that isn't there (S).** Added 21
-  December 2026, from two Loose ends of N2.
-  - Jumping while pushing against a wall can leave the player hanging in the air, even after letting go:
-    seen in area 1 near (3846, 146).
-  - Dying, or returning to a checkpoint, moves the player but loads no area and sets no camera limits. If
-    the checkpoint's area was freed, the player may drop into nothing. Read in the code, not reproduced.
-  - **Done when:** both are reproduced in a test, and fixed.
+- N19. No hanging on walls, and no returning to a checkpoint that isn't there. ✅ Built 22 December 2026
+  ([notes](docs/roadmap-built.md#n19-no-hanging-on-walls-and-no-returning-to-a-checkpoint-that-isnt-there)).
 
-- <a id="n20"></a>N20. **Return to checkpoint in every run, and only in the pause menu (S).** Added 21
-  December 2026, from your answers to N4: also in the first run, "Yes"; the R key, "only on the pause
-  menu".
-  - The row shows in every run. R does nothing, and its line leaves the Controls screen.
-  - A second return within 15 s still puts the boxes back.
-  - **Done when:** a player stuck in the first run gets back to the checkpoint with the menu.
+- N20. Return to checkpoint in every run, and only in the pause menu. ✅ Built 22 December 2026
+  ([notes](docs/roadmap-built.md#n20-return-to-checkpoint-in-every-run-and-only-in-the-pause-menu)).
+
+- N21. A new run starts with the corridor lit. ✅ Built 22 December 2026
+  ([notes](docs/roadmap-built.md#n21-a-new-run-starts-with-the-corridor-lit)).
 
 #### B. Small improvements
 
-- <a id="n8"></a>N8. **Automated tests (M).** Added 21 December 2026, from the survey.
-  - There are none. Install `wimi_test`; cover loading every area, dying in light, the levers,
-    buttons and the ending. The first item built installs the module, whichever it is.
-  - **Done when:** one command runs the suites and fails on any script error.
+- N8. Automated tests. ✅ Built 22 December 2026
+  ([notes](docs/roadmap-built.md#n8-automated-tests)).
 
 - <a id="n9"></a>N9. **Clearer effects when the player is getting hurt (S).** Added 21 December 2026,
   from the dashboard: "Make the game's UI easier to use and more visually appealing, also add
@@ -241,6 +230,8 @@ Bugs and gaps found while building something else, not fixed on the way.
 
 - "In Game Timer" on the main menu probably turns black on black when it is on and not selected (from N14,
   not checked; for N13).
+- The void can be walked under: its trigger ends 36 px above a walking player's head, so you have to jump
+  into it (from N8; for N18).
 - `LightWithShadow` in `light_bulb.tscn` is hidden, so it lights nothing, though it looks meant to
   cast the player's shadow (from N7; for N18).
 

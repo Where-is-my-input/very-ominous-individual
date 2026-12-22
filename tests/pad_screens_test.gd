@@ -63,7 +63,7 @@ func test_from_the_menu_to_the_ending_and_back() -> void:
 	await tap(JOY_BUTTON_A)
 	check(Stats.showTimer, "the New Game+ timer switch is reached and flipped")
 
-func test_y_and_back_leave_the_player_alone() -> void:
+func test_y_back_and_r_leave_the_player_alone() -> void:
 	Stats.newGame = 1
 	await open(WORLD)
 	var world := get_tree().current_scene
@@ -77,4 +77,4 @@ func test_y_and_back_leave_the_player_alone() -> void:
 		await tap(index)
 		check_eq(player.global_position, away, "button %d" % index)
 	await tapKey(KEY_R)
-	check_eq(player.global_position, world.checkPoint, "R still returns to the checkpoint")
+	check_eq(player.global_position, away, "R: only the pause menu goes back")
