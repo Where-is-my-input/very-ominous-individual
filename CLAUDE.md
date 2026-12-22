@@ -16,8 +16,8 @@ full release (saves, settings, translations), not new areas; the queue is in
 - Double jump and dash are picked up on the way. Jump and dash have cooldowns; dash costs health.
 - Four levers turn off the four lamps of the starting corridor, which opens the way left to the
   void: the ending.
-- Finishing once starts New Game+ (one more jump and dash, a return to the checkpoint: R or a row of the
-  pause menu, an in-game timer toggle). Both are kept in `user://progress.json`
+- Finishing once starts New Game+ (one more jump and dash, an in-game timer toggle).
+  New Game+ and the toggle are kept in `user://progress.json`
   (`stats.gd`); a run in progress is not.
 
 ## Where things are

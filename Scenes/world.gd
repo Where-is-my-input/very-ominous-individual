@@ -112,15 +112,9 @@ func afterRequests(what: Callable) -> void:
 func callLater(what: Callable) -> void:
 	what.call_deferred()
 
-func _input(event):
-	if event.is_action_pressed("respawn"):
-		returnToCheckpoint()
-
-# By the key or the pause menu, in New Game+ only. Asked for again within 15 s
-# of play, it also puts the boxes back.
+# By the pause menu. Asked for again within 15 s of play, it also puts the boxes
+# back.
 func returnToCheckpoint() -> void:
-	if Stats.newGame <= 0:
-		return
 	tmr_checkpoint.start(15)
 	checkpointCount += 1
 	if checkpointCount > 1:

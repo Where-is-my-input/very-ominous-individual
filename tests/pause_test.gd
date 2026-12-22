@@ -121,7 +121,6 @@ func test_everything_stops_while_paused() -> void:
 	await frames(4)
 	button(JOY_BUTTON_A, false)
 	player.set("dashCD", 10.0)
-	world.call("returnToCheckpoint")
 	(world.get_node("tmrCheckpoint") as Timer).start(15)
 	await frames(1)
 	check_lt(player.velocity.y, 0.0, "in the air")
@@ -314,20 +313,17 @@ func checkFree(box: RigidBody2D, label: String) -> void:
 	check(!box.freeze, "%s: falls again" % label)
 	check((player.get("cs_grab") as CollisionShape2D).disabled, "%s: the hand is closed" % label)
 
-func test_the_checkpoint_row_is_for_new_game_plus() -> void:
-	await pause()
-	check_eq(rowNames(), ["Continue", "Settings", "Main Menu"], "a first run")
-	world.call("returnToCheckpoint")
-	check_eq(world.get("checkpointCount"), 0, "and nothing else returns there")
-	await tap(JOY_BUTTON_START)
-	await start(1)
-	await pause()
-	check_eq(rowNames(), ["Continue", "Return to checkpoint", "Settings", "Main Menu"], "New Game+")
+func test_the_checkpoint_row_is_there_in_every_run() -> void:
+	for newGame: int in [0, 1]:
+		await start(newGame)
+		await pause()
+		check_eq(rowNames(), ["Continue", "Return to checkpoint", "Settings", "Main Menu"], "New Game+ %d" % newGame)
+		await tap(JOY_BUTTON_START)
 
 func test_returning_to_the_checkpoint_and_putting_the_boxes_back() -> void:
-	await start(1)
+	await start(0)
 	var spawn := player.position + Vector2(200, -20)
-	for second: String in ["menu", "key", "late"]:
+	for second: String in ["soon", "late"]:
 		var box := boxAt(spawn)
 		await physics_frames(5)
 		box.global_position = spawn + Vector2(60, 0)
@@ -347,11 +343,7 @@ func test_returning_to_the_checkpoint_and_putting_the_boxes_back() -> void:
 			check_between(stopped, left - 0.2, left, "the 15 s are running")
 			await frames(60)
 			check_eq((world.get_node("tmrCheckpoint") as Timer).time_left, stopped, "but not while paused")
-		if second == "key":
-			await tap(JOY_BUTTON_START)
-			await tapKey(KEY_R)
-		else:
-			await choose("Return to checkpoint")
+		await choose("Return to checkpoint")
 		var moved := 60.0 if second == "late" else 0.0
 		check_near(box.global_position.x, spawn.x + moved, 5.0, "%s: where the box is after the second" % second)
 		world.set("checkpointCount", 0)

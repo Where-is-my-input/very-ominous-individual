@@ -75,9 +75,9 @@ func test_every_checkpoint() -> void:
 			taken += 1
 	check_eq(taken, 23, "every checkpoint was taken")
 
-## Asked for in New Game+: the same, and nothing left behind burns.
+## Asked for: the same, and nothing left behind burns.
 func test_asking_to_go_back() -> void:
-	await start(1)
+	await start(0)
 	var spot := await take(1, "checkpoint2", [1])
 	for time in 2:
 		await leaveFor(6)
@@ -85,7 +85,8 @@ func test_asking_to_go_back() -> void:
 		player.set("isLit", true)
 		player.set("luminance", 1.0)
 		player.set_physics_process(true)
-		await tapKey(KEY_R)
+		world.call("returnToCheckpoint")
+		await settle()
 		check_ge(player.get("health"), 50.0, "no burn on the way")
 		await checkBack(spot, 1, [1], "asked for, time %d" % (time + 1))
 	check_eq(world.get("checkpointCount"), 2, "the second within 15 s is the one that puts the boxes back")
