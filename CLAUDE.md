@@ -2,8 +2,9 @@
 
 A monochrome 2D platformer where light burns you and darkness heals. Made for Godot Wild Jam #69
 (May 2024; theme "Void", wildcards "Give Me a Minute": cooldown timers, and "Memory Lane": an
-earlier part of the game near the end). The project has a Web export preset. Current milestone:
-none chosen yet; the queue is in [ROADMAP.md](ROADMAP.md), the owner's open questions in
+earlier part of the game near the end). The project has a Web export preset. Current goal: a small
+full release (saves, settings, translations), not new areas; the queue is in
+[ROADMAP.md](ROADMAP.md), the owner's open questions in
 [QUESTIONS.md](QUESTIONS.md).
 
 ## How it plays

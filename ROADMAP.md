@@ -8,6 +8,9 @@ What is planned for Very Ominous InDividual, roughly in order. This file is upda
 
 ## Now
 
+**The goal (your answer, 21 December 2026):** "Small full release": this game finished and released, with
+saves, settings and translations, rather than new areas and mechanics.
+
 What's waiting on you, then the work queue, ranked in tiers A to E.
 
 Built items' notes are kept in [docs/roadmap-built.md](docs/roadmap-built.md), in this file's
@@ -64,14 +67,19 @@ The queue at a glance, in its order.
 
 **Tier D**
 - N15 (S) - New Game+ is still there after closing the game
+- N16 (M) - the game in more than one language (after N13)
 
 **Tier E**
+- N17 (M) - a release build, checked and ready to upload (last, after everything above)
 
 #### Added, by date
 
 **Added 21 December 2026:** the first survey of the project (read through, then run on Godot 4.8
 in a scratch copy), as N1 to N8, N10 to N12, N14 and N15. Your request of the same day from the
 dashboard became N9 (the hurt effects) and N13 (the UI).
+
+**Added 21 December 2026, from your answer on the goal:** N16 (translations) and N17 (the release
+build). N15 (saving New Game+) is settled by it: yes.
 
 #### A. Top priority: performance, bugs and broken controls
 
@@ -186,9 +194,23 @@ dashboard became N9 (the hurt effects) and N13 (the UI).
 - <a id="n15"></a>N15. **New Game+ is still there after closing the game (S).** Added 21 December 2026,
   from the survey.
   - Nothing is saved, so New Game+ and the timer toggle are lost on quit. `wimi_storage`.
-  - **Done when:** New Game+ survives a restart (if you want it to: see QUESTIONS.md).
+  - **Your answer (21 December 2026):** "Small full release", which was offered as one with saves.
+  - **Done when:** New Game+ and the timer toggle survive a restart.
+
+- <a id="n16"></a>N16. **The game in more than one language (M).** Added 21 December 2026, from your answer on
+  the goal ("Small full release").
+  - Which languages is still open (QUESTIONS.md). N13 already puts the text through `tr()`.
+  - **Done when:** every text shows in each language you pick, chosen in the settings (N14).
 
 #### E. Lower priority for now
+
+- <a id="n17"></a>N17. **A release build, checked and ready to upload (M).** Added 21 December 2026, from your
+  answer on the goal ("Small full release"). Last in the queue because it needs the rest.
+  - The only export preset is Web, never tried since the move to 4.8, and it writes outside the
+    repo. Add the platforms for the store you pick; check the pack with `wimi_release`.
+  - Every asset's licence must allow the release (N11 comes first).
+  - Store pages, prices and uploads are yours: this item leaves a checklist and drafts.
+  - **Done when:** each build runs from the menu to the ending.
 
 ### Loose ends
 Bugs and gaps found while building something else, not fixed on the way.

@@ -9,10 +9,9 @@ committed: the questions of items landed meanwhile wait, and are added once your
 taken in. So save, then say so.
 
 **The game**
-- [Roadmap](ROADMAP.md) (what is it meant to become?). It decides what gets ranked first:
-  - A jam entry to tidy up (bugs, controller, the UI and hurt effects you asked for)?
-  - A small finished release (itch.io or Steam), with saves, settings and translations?
-  - A game to grow, with new areas and mechanics? If so, what should it get?
+- [N17](ROADMAP.md#n17) (the small full release you chose). Two choices:
+  - Where: itch.io, Steam, or both?
+  - Free or paid? A paid one needs every asset licence checked for it (N11).
 - [Roadmap](ROADMAP.md) (is the ranking right?). Reorder, drop or add items.
 
 **Tier A**
@@ -22,8 +21,4 @@ taken in. So save, then say so.
 **Tier C**
 - [N13](ROADMAP.md#n13) (the UI). Two choices:
   - Do the Godot Wild Jam logo and theme cards stay on the main menu, move to Credits, or go?
-  - Which languages besides English (Portuguese, Japanese), if any?
-
-**Tier D**
-- [N15](ROADMAP.md#n15) (saving). Should New Game+ survive closing the game, or is one sitting the
-  point?
+  - Which languages besides English for the release (N16): Portuguese, Japanese, others?
