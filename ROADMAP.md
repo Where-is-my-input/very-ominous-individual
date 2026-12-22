@@ -47,6 +47,7 @@ The queue at a glance, in its order.
 
 **Tier A**
 - N26 (S) - starting a run in the browser doesn't freeze (being built: Claude)
+- N28 (S) - area 6 runs smoothly in the browser (being built: Claude)
 
 **Tier B**
 
@@ -92,6 +93,8 @@ its button (N6); every sound is made again and third-party content goes (N23, in
 pure grey) in tier B; N26 (the freeze in the browser, from the Loose ends) in tier A, as the browser game is what
 goes on itch.io; N27 (1.0.0 and its page) last.
 
+**Added 22 December 2026, found by N26:** N28 (area 6 in the browser), in tier A, before 1.0.0.
+
 #### A. Top priority: performance, bugs and broken controls
 
 - N1. The whole game is playable on a controller. ✅ Built 21 December 2026
@@ -128,6 +131,12 @@ goes on itch.io; N27 (1.0.0 and its page) last.
   the browser game is what goes on itch.io (N27).
   - The first Start Game freezes the page for 1 to 1.5 s, partly while Godot unpacks the music (from N17).
   - **Done when:** measured in a browser, no freeze a player would notice: at most a short one hidden behind a fade.
+
+- <a id="n28"></a>N28. **Area 6 runs smoothly in the browser (S).** Added 22 December 2026, found while building N26.
+  - In Chrome on this PC, area 6 takes 40 to 55 ms a frame (about 20 frames a second); the others take 20 to 33 ms
+    or less. Holding its one floor button still brought the average from 30 to 22 ms.
+  - The browser game is the release (N27), so this comes before 1.0.0.
+  - **Done when:** area 6 is as smooth in a browser as the others, looks the same, and burns the same.
 
 #### B. Small improvements
 
