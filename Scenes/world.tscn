@@ -83,7 +83,6 @@ bus = &"Music"
 
 [node name="tmrCheckpoint" type="Timer" parent="."]
 
-[connection signal="finished" from="background/AudioStreamPlayer" to="." method="_on_audio_stream_player_finished"]
 [connection signal="timeout" from="tmrCheckpoint" to="." method="_on_tmr_checkpoint_timeout"]
 
 [editable path="Player"]

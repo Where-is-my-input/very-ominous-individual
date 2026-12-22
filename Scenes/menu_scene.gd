@@ -36,14 +36,15 @@ func _ready() -> void:
 	how.set_shader_parameter("picture", picture)
 	how.set_shader_parameter("spread", SPREAD)
 	how.set_shader_parameter("glow", glow)
-	if before.x < 0.0:
-		before = wanted()
-	_process(0.0)
+	# After every _ready, as the main menu says there who is shown, and still before it is drawn.
+	_process.call_deferred(0.0)
 
 func wanted() -> Vector3:
 	return Vector3(float(isLit), float(picture != null && isPictureShown), veil)
 
 func _process(delta: float) -> void:
+	if before.x < 0.0:
+		before = wanted()
 	var next := before.move_toward(wanted(), delta / CHANGE)
 	if next != before:
 		before = next

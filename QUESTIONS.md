@@ -56,6 +56,22 @@ taken in. So save, then say so.
   - Once you have been through every area: is the new look accepted?
 
 **Tier D**
+- [N17](docs/roadmap-built.md#n17-a-release-build-checked-and-ready-to-upload) (the release: [checklist](docs/release/checklist.md),
+  [page draft](docs/release/page-draft.md)):
+  - itch.io lets browser games take only donations, not a price. Sell the Windows build alone, or put a free
+    browser game up as well or instead?
+  - itch.io asks whether AI made any of it, code included. The draft says yes for code, texts and graphics, no
+    for sound: right?
+  - Should the release be version 1.0.0?
+  - The page needs a cover of 630x500: should Claude draw one in the game's style?
+
+- [N16](docs/roadmap-built.md#n16-the-game-in-more-than-one-language) (languages: every text in `build/languages/texts.md`, pictures
+  beside it):
+  - Read the Brazilian Portuguese. "Dash" and "checkpoint" stay in English there: keep them, or "Investida"
+    and "ponto de controle"?
+  - Should a native speaker read the others before the release? At least Japanese, Simplified Chinese and
+    Russian would be good.
+
 - [N15](docs/roadmap-built.md#n15-new-game-is-still-there-after-closing-the-game) (New Game+ kept). Closing
   the game used to bring the first run back; now New Game+ stays for good. Should Settings have an
   "Erase progress" row, or is it fine without one?

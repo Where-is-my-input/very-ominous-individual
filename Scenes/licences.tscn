@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://3kjvewybv5nl" path="res://Scenes/credits.tscn" id="1_credits"]
+[ext_resource type="Script" path="res://Scenes/licences.gd" id="2_script"]
+
+[node name="Licences" instance=ExtResource("1_credits")]
+script = ExtResource("2_script")
+
+[node name="Heading" parent="Page/Column" index="0"]
+text = "Licences"
+
+[node name="Text" parent="Page/Column" index="1"]
+speed = 2400.0
+
+[node name="Back" parent="Page/Column/Rows" index="0"]
+text = "Back"
+
+[node name="Licences" parent="Page/Column/Rows" index="1"]
+visible = false

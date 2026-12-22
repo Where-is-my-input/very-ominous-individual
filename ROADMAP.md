@@ -57,10 +57,8 @@ The queue at a glance, in its order.
 - N22 (M) - the main character redrawn and animated (built on branch `n22`, waiting on your answer in QUESTIONS.md)
 
 **Tier D**
-- N16 (M) - the game in more than one language (being built: Claude)
 
 **Tier E**
-- N17 (M) - a release build, checked and ready to upload (last, after everything above)
 
 #### Added, by date
 
@@ -259,33 +257,17 @@ run, and R no longer does it); N18 has its look, its style and who makes it.
 - N15. New Game+ is still there after closing the game. ✅ Built 22 December 2026
   ([notes](docs/roadmap-built.md#n15-new-game-is-still-there-after-closing-the-game)).
 
-- <a id="n16"></a>N16. **The game in more than one language (M).** Added 21 December 2026, from your answer on
-  the goal ("Small full release").
-  - **Your answer (21 December 2026):** which languages: "the most important ones based on steam". Take
-    them from Steam's own language figures when the item starts, and check the font has their letters.
-  - Steam's figures for November 2026 ([survey](https://store.steampowered.com/hwsurvey/)), all above 1%: English
-    39.5, Simplified Chinese 21.9, Russian 10.2, Spanish 4.7, Brazilian Portuguese 4.3, German 2.9, French 2.4,
-    Japanese 2.3, Polish 1.8, Korean 1.3, Turkish 1.3, Traditional Chinese 1.3. These 12 are picked: 94% of
-    Steam's users.
-  - N13 already puts the text through `tr()`.
-  - **Done when:** every text shows in each language you pick, chosen in the settings (N14).
+- N16. The game in more than one language. ✅ Built 22 December 2026
+  ([notes](docs/roadmap-built.md#n16-the-game-in-more-than-one-language)).
 
 #### E. Lower priority for now
 
-- <a id="n17"></a>N17. **A release build, checked and ready to upload (M).** Added 21 December 2026, from your
-  answer on the goal ("Small full release"). Last in the queue because it needs the rest.
-  - **Your answers (21 December 2026):** where: "itch". Free or paid: "paid".
-  - The only export preset is Web, never tried since the move to 4.8, and it writes outside the
-    repo. Add a downloadable Windows build; check the pack with `wimi_release`.
-  - Every asset's licence must allow a paid release (N11 comes first).
-  - Store pages, prices and uploads are yours: this item leaves a checklist and drafts.
-  - **Done when:** each build runs from the menu to the ending.
+- N17. A release build, checked and ready to upload. ✅ Built 22 December 2026
+  ([notes](docs/roadmap-built.md#n17-a-release-build-checked-and-ready-to-upload)).
 
 ### Loose ends
 Bugs and gaps found while building something else, not fixed on the way.
-- The movement row on the Controls screen says WASD on every keyboard layout (from N1).
-- The music is an uncompressed WAV: 59 MB of the 63 MB build, which a browser has to download before
-  playing (from N12; for N17).
+- In a browser, starting a run freezes for 1 to 1.5 s, partly while Godot unpacks the music (from N17).
 
 ## Later
 Ideas outside the queue, not to be started until you say so.

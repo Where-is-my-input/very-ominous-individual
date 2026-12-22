@@ -17,6 +17,8 @@ const CHUNKS: Dictionary[int, Dictionary] = {
 	7: {"scene": preload("res://Scenes/world_7.tscn"), "position": Vector2(7797, 345)},
 	8: {"scene": preload("res://Scenes/world_8.tscn"), "position": Vector2(7797, 0)},
 }
+# Loops by itself: its import says so. It goes back to its third sample, as in a browser
+# Godot puts two silent ones before the first, which would be heard as a tick.
 const ENDLESS_VOID_LOOP = preload("res://SoundTracks/endless_void_loop.wav")
 var checkPoint: Vector2 = Vector2(0,0)
 # The area the checkpoint is in, and every area that was loaded there.
@@ -156,7 +158,3 @@ func setCameraBoundaries(i: int) -> void:
 
 func _on_tmr_checkpoint_timeout():
 	checkpointCount = 0
-
-
-func _on_audio_stream_player_finished():
-	playST(ENDLESS_VOID_LOOP)

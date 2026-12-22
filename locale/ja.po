@@ -39,6 +39,10 @@ msgstr "タイトルへ戻る"
 msgid "Credits"
 msgstr "クレジット"
 
+#. The Credits screen, a button, and the title of the screen it opens: the licences of what the game is made with, which stay in English.
+msgid "Licences"
+msgstr "ライセンス"
+
 #. The ending screen, over a number. How long the run took.
 msgid "Final time"
 msgstr "クリアタイム"
@@ -55,7 +59,7 @@ msgstr "達成率"
 msgid "Language"
 msgstr "言語"
 
-#. The last row of the settings and of the languages.
+#. The last row of the settings, of the languages and of the licences.
 msgid "Back"
 msgstr "戻る"
 

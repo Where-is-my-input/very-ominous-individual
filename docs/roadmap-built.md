@@ -326,6 +326,54 @@ open in these notes are gathered in [QUESTIONS.md](../QUESTIONS.md).
     - **Try by hand:** finish the game, close it, and open it again.
     - **For you to decide:** a way to start over from a first run. Closing the game used to do that.
 
+### N16. The game in more than one language
+
+- N16. **The game in more than one language (M).** Added 21 December 2026, from your answer on
+  the goal ("Small full release").
+  - **Your answer (21 December 2026):** which languages: "the most important ones based on steam". Take
+    them from Steam's own language figures when the item starts, and check the font has their letters.
+  - Steam's figures for November 2026 ([survey](https://store.steampowered.com/hwsurvey/)), all above 1%: English
+    39.5, Simplified Chinese 21.9, Russian 10.2, Spanish 4.7, Brazilian Portuguese 4.3, German 2.9, French 2.4,
+    Japanese 2.3, Polish 1.8, Korean 1.3, Turkish 1.3, Traditional Chinese 1.3. These 12 are picked: 94% of
+    Steam's users.
+  - N13 already puts the text through `tr()`.
+  - **Done when:** every text shows in each language you pick, chosen in the settings (N14).
+- **Built (22 December 2026):** all 51 texts in 12 languages, in `locale/`, each with a note on where it shows.
+  - **Language**, a new row in Settings (main menu and pause), opens a list with each language in its own name.
+    It changes everything at once and is kept. The first start takes the system's or the browser's language if
+    it is one of the 12, else English.
+  - Chinese, Japanese and Korean have four small fonts (95 KB together) with only the letters the game uses,
+    each in its region's shapes. `tools/fonts.gd` makes them from MountainBall's Noto Sans CJK: run it after
+    changing a text in those languages (a test fails if a letter is missing).
+  - The movement keys show the player's own keyboard layout (ZQSD on a French one); in a browser they stay WASD.
+  - **Tests:** all 172 of the game's pass, and the modules' 437: no text missing or cut off in any language.
+    A web build was tried in English and Japanese. Built by an Opus agent at high effort.
+  - **Not verified:** no native speaker has read the texts. Turkish, Korean, Polish and Traditional Chinese are
+    the least sure. Also a real French, Russian or Dvorak keyboard.
+
 ## E. Lower priority for now
+
+### N17. A release build, checked and ready to upload
+
+- N17. **A release build, checked and ready to upload (M).** Added 21 December 2026, from your
+  answer on the goal ("Small full release"). Last in the queue because it needs the rest.
+  - **Your answers (21 December 2026):** where: "itch". Free or paid: "paid".
+  - The only export preset is Web, never tried since the move to 4.8, and it writes outside the
+    repo. Add a downloadable Windows build; check the pack with `wimi_release`.
+  - Every asset's licence must allow a paid release (N11 comes first).
+  - Store pages, prices and uploads are yours: this item leaves a checklist and drafts.
+  - **Done when:** each build runs from the menu to the ending.
+- **Built (22 December 2026):** `bash tools/release.sh` makes a Windows and a browser build, checks what is in them
+  and packs both for itch.io in `build/release/<version>/`. It uploads nothing.
+  - **For you:** [the checklist](release/checklist.md) of what is left to publish, and [a draft of the page](release/page-draft.md)
+    in English and Brazilian Portuguese. Seven screenshots are in `build/release/screenshots/`.
+  - **itch.io doesn't sell browser games:** those take donations only. A paid page sells the Windows build.
+  - The music went from 59 to 12 MB (Quite OK Audio) with no difference that could be heard in the numbers, and
+    loops without a tick. The browser download went from about 92 to 53 MB, 28 MB zipped; Windows is 56 MB zipped.
+  - A **Licences** screen, from Credits, has the whole texts that Godot, the letters and the CC BY works ask for.
+  - **Tests:** the game's own pass. Both builds were played by a script from the menu through the ending to New
+    Game+, put at each spot, so without the platforming in between. Built by an Opus agent at medium effort.
+  - **Not verified:** the sound by ear, a real pad on the builds, another PC or browser, Windows' warning about
+    unsigned programs.
 
 ## Loose ends
