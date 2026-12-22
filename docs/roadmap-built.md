@@ -221,6 +221,26 @@ open in these notes are gathered in [QUESTIONS.md](../QUESTIONS.md).
       standing there.
     - **Not verified:** the puzzles played through by hand.
 
+### N26. Starting a run in the browser doesn't freeze
+
+- N26. **Starting a run in the browser doesn't freeze (S).** Added 22 December 2026, from the Loose ends:
+  the browser game is what goes on itch.io (N27).
+  - The first Start Game freezes the page for 1 to 1.5 s, partly while Godot unpacks the music (from N17).
+  - **Done when:** measured in a browser, no freeze a player would notice: at most a short one hidden behind a fade.
+  - ✅ **Built (22 December 2026).** Start Game fades to black for a moment and the run is there. Nothing stands still on
+    the menu any more.
+    - Most of the freeze was the browser making the levels' shaders. They, the music and the world's parts are now made
+      ready with the menu. The first sight of the void and of a lever froze too (1.65 s and 0.33 s), and no longer do.
+    - During the black no press reaches the run, and its timer stays at 0.
+    - **The numbers** (Chrome, this PC): the first Start froze for 2.0 to 2.2 s; now its longest frame is 0.23 to
+      0.31 s, behind the black. From the page to the menu, a first visit takes 5.1 to 5.6 s (7.1 to 9.5 before); a
+      later one 2.2 to 2.5 s (2.0 before). Later starts take 0.8 s with the fades (0.4 before).
+    - She starts standing on the floor, not 77 px above it.
+    - **Tests:** nine new ones; all 225 pass, and the light that burns is still the light on screen. Both check builds
+      play from the menu to the ending. Built by an Opus agent at high effort, with `wimi_scene` 1.4.0 installed.
+    - **Try by hand:** in a private window, Start Game and mash jump and Esc during the black.
+    - **Not verified:** Firefox, Safari, a weaker graphics card, a real pad in the browser, a long song.
+
 ## B. Small improvements
 
 ### N12. Leftover files out of the repo and the build

@@ -46,7 +46,6 @@ change raises the last. Docs-only and test-only changes don't bump.
 The queue at a glance, in its order.
 
 **Tier A**
-- N26 (S) - starting a run in the browser doesn't freeze (being built: Claude)
 - N28 (S) - area 6 runs smoothly in the browser (being built: Claude)
 
 **Tier B**
@@ -127,10 +126,8 @@ goes on itch.io; N27 (1.0.0 and its page) last.
 - N21. A new run starts with the corridor lit. ✅ Built 22 December 2026
   ([notes](docs/roadmap-built.md#n21-a-new-run-starts-with-the-corridor-lit)).
 
-- <a id="n26"></a>N26. **Starting a run in the browser doesn't freeze (S).** Added 22 December 2026, from the Loose ends:
-  the browser game is what goes on itch.io (N27).
-  - The first Start Game freezes the page for 1 to 1.5 s, partly while Godot unpacks the music (from N17).
-  - **Done when:** measured in a browser, no freeze a player would notice: at most a short one hidden behind a fade.
+- N26. Starting a run in the browser doesn't freeze. ✅ Built 22 December 2026
+  ([notes](docs/roadmap-built.md#n26-starting-a-run-in-the-browser-doesnt-freeze)).
 
 - <a id="n28"></a>N28. **Area 6 runs smoothly in the browser (S).** Added 22 December 2026, found while building N26.
   - In Chrome on this PC, area 6 takes 40 to 55 ms a frame (about 20 frames a second); the others take 20 to 33 ms
