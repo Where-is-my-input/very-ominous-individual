@@ -3,22 +3,17 @@
 What itch.io says here was read on its own pages on 22 December 2026 (links at the end). Nothing was uploaded,
 and no account was touched.
 
-## Blocked: the licences
+## The licences
 
-**The game can't be sold until these are settled** (N11 in [ROADMAP.md](../../ROADMAP.md); each file and link is in
-[CREDITS.md](../../CREDITS.md)). OpenGameArt and Kenney refuse automated reading, so a person has to open the pages.
+What the game is made with is listed in [CREDITS.md](../../CREDITS.md). Since N23 nothing in it is by others but Godot and the
+letters. What is left for you to say:
 
-- [ ] **The music, Endless Void (Tsorthan Grove): no licence is known.** Open
-      [its page](https://opengameart.org/content/endless-void) (probably that one). If it doesn't allow a paid game, the
-      music has to be replaced.
-- [ ] **The art said to be yours:** `Art/Player.png` and `playerGameOver.png` (the character now is drawn after them), `title.png`
-      and `light.png`. Is all of it your own? Which font is the title lettered in, and may it be used in a logo?
-- [ ] **CC BY 3.0, as search results describe them:** Fire Loop, Spider Chattering, Fire Whip Hit and Jump Sound Effect
-      (both Yo Frankie!), and the spiders the new ones are drawn after. CC BY 3.0 allows a paid game with credit, which
-      the Credits and Licences screens give. Open each page once and see that it is what it says.
-- [ ] **`sfx_dash.wav`:** is it that Jump Sound Effect? If not, where is it from?
-- [ ] **CC0, as search results describe them:** Zippo click sound, Wind, stove switch, and Kenney's tiles. Open each page
-      once.
+- [ ] **The pictures said to be yours:** `Art/title.png` and `light.png`, and `Art/Player.png` and `playerGameOver.png`, which the character is
+      drawn after. Did you draw all of them?
+- [ ] **The title:** which font is it lettered in, and may that font be used in a logo?
+- [ ] **The music, once your track from Suno is in** (`SoundTracks/ominous.mp3`, `.ogg` or `.wav`): whether you may use it in a game that is
+      sold or takes donations depends on Suno's terms and on the plan you had when you made it. Not checked here: read
+      them before publishing, and keep a note of the plan and the day. Until then a drone made by a script plays.
 
 Settled: Godot (MIT) and the letters (Open Sans and Noto Sans CJK, OFL 1.1). Their notices are in the game, under Credits, Licences.
 
@@ -51,7 +46,7 @@ Settled: Godot (MIT) and the letters (Open Sans and Noto Sans CJK, OFL 1.1). The
       more.
 - [ ] **Uploads:** `very-ominous-individual-windows-<version>.zip`, from `build/release/<version>/`, marked **Windows**.
       Never anything from `build/release/check/`: those have the tests inside.
-- [ ] **No DRM:** CC BY 3.0 forbids it. itch.io adds none.
+- [ ] **No DRM:** itch.io adds none, and nothing in the game needs any.
 - [ ] **Cover:** 630 x 500 (315 x 250 at least). There is none yet: it is still to be made.
 - [ ] **Screenshots:** 3 to 5 are advised. Seven are in `build/release/screenshots/`.
 - [ ] **Genre and tags:** Platformer, and up to 10 tags.
@@ -96,7 +91,8 @@ listings); for games it asks for it, and a false answer costs the place in the l
 - **Text: yes.** The translations were written by it, and not yet read by native speakers.
 - **Graphics: yes.** No image generator was used, but the main character (after your own drawing), walls, trees, fog, objects, spiders and menus are drawn by
   scripts that the AI wrote.
-- **Sound: no.** The sounds and the music are by the people named in the credits.
+- **Sound: yes.** Every sound, and the drone that plays until your track is in, is made by a script that the AI wrote. No recordings
+  and no sound generator were used. A track from Suno is made by a generator: the answer stays yes.
 
 You decide. The draft of the page says the same in its last lines.
 

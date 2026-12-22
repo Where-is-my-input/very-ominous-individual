@@ -5,14 +5,6 @@ extends "res://Scenes/credits.gd"
 
 const LETTERS_LICENCE := "res://Fonts/OFL.txt"
 # l10n-skip-begin: licences, names and links
-## What CC BY 3.0 asks to be named: the work, its author, where it is, what was changed.
-const CC_BY: Array[Array] = [
-	["Fire Loop", "qubodup", "opengameart.org/content/fire-loop", "none known"],
-	["Spider Chattering", "spookymodem", "opengameart.org/content/spider-chattering", "none known"],
-	["Jump Sound Effect (Yo Frankie!)", "(c) copyright Blender Foundation | apricot.blender.org", "opengameart.org/content/jump-sound-effect-yo-frankie", "converted to WAV"],
-	["Fire Whip Hit (Yo Frankie!)", "(c) copyright Blender Foundation | apricot.blender.org", "opengameart.org/content/fire-whip-hit-yo-frankie", "converted to WAV"],
-	["Platformer Bugs from Last Escape", "Stephen Challener (Redshrike) and Poss", "opengameart.org/content/platformer-bugs-from-last-escape", "the spiders are drawn anew after them, in black and white"],
-]
 
 func _ready() -> void:
 	super()
@@ -25,10 +17,6 @@ func _ready() -> void:
 		bar.add_theme_stylebox_override(part, style)
 
 func fill() -> void:
-	section("Creative Commons Attribution 3.0")
-	line("creativecommons.org/licenses/by/3.0", &"Quiet")
-	for work in CC_BY:
-		line("%s, by %s\n%s\nChanges: %s." % work, &"Quiet")
 	section("Chinese, Japanese and Korean letters")
 	paragraphs(FileAccess.get_file_as_string(LETTERS_LICENCE))
 	section("Godot Engine")

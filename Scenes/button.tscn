@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://Scenes/button_threads.gd" id="2_threads"]
 [ext_resource type="Material" path="res://Scenes/drawn.tres" id="3_drawn"]
 [ext_resource type="Texture2D" path="res://Art/objects/button.png" id="4_art"]
-[ext_resource type="AudioStream" uid="uid://bx0617sn6hn6l" path="res://SFX/zipclick.wav" id="4_8rs0d"]
+[ext_resource type="AudioStream" path="res://SFX/button.wav" id="4_8rs0d"]
 [ext_resource type="Script" path="res://Scenes/drawn.gd" id="5_drawn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6uju5"]

@@ -55,14 +55,9 @@ const WHERE: Dictionary[String, String] = {
 	"Deaths": ENDING,
 	"Completion": ENDING + " How much of what there is to find was found, in %.",
 	"%s%%": "A percentage: the volumes, and the ending. %% is the sign.",
-	"Code and some art": HEADING,
+	"Made by": "The Credits screen, a heading. Under it is the name of who made the game.",
 	"Made for Godot Wild Jam #69": "The Credits screen. Godot Wild Jam is an event where games are made in some days.",
-	"Music": HEADING,
-	"Sounds": HEADING,
-	"Art, edited for this game": HEADING,
-	"The spiders are drawn after": HEADING + " This one is the drawing that the game's own spiders come from.",
-	"Where they come from": HEADING + " This one is the site the sounds and the art are from.",
-	"Chinese, Japanese and Korean letters": HEADING + " This one is a font.",
+	"Fonts": HEADING,
 	"Made with Godot Engine (MIT License)": HEADING,
 }
 

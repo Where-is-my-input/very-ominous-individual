@@ -151,37 +151,17 @@ msgstr "방향키"
 msgid "KeyPad %s"
 msgstr "숫자패드 %s"
 
-#. The Credits screen, a heading. Under it are names of works and people, which stay as they are.
-msgid "Code and some art"
-msgstr "코드와 일부 아트"
+#. The Credits screen, a heading. Under it is the name of who made the game.
+msgid "Made by"
+msgstr "제작"
 
 #. The Credits screen. Godot Wild Jam is an event where games are made in some days.
 msgid "Made for Godot Wild Jam #69"
 msgstr "Godot Wild Jam #69 출품작"
 
 #. The Credits screen, a heading. Under it are names of works and people, which stay as they are.
-msgid "Music"
-msgstr "음악"
-
-#. The Credits screen, a heading. Under it are names of works and people, which stay as they are.
-msgid "Sounds"
-msgstr "효과음"
-
-#. The Credits screen, a heading. Under it are names of works and people, which stay as they are.
-msgid "Art, edited for this game"
-msgstr "아트 (이 게임에 맞게 수정)"
-
-#. The Credits screen, a heading. Under it are names of works and people, which stay as they are. This one is the drawing that the game's own spiders come from.
-msgid "The spiders are drawn after"
-msgstr "거미의 원안"
-
-#. The Credits screen, a heading. Under it are names of works and people, which stay as they are. This one is the site the sounds and the art are from.
-msgid "Where they come from"
-msgstr "소재 출처"
-
-#. The Credits screen, a heading. Under it are names of works and people, which stay as they are. This one is a font.
-msgid "Chinese, Japanese and Korean letters"
-msgstr "한중일 글꼴"
+msgid "Fonts"
+msgstr "글꼴"
 
 #. The Credits screen, a heading. Under it are names of works and people, which stay as they are.
 msgid "Made with Godot Engine (MIT License)"

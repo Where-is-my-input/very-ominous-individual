@@ -17,9 +17,11 @@ const CHUNKS: Dictionary[int, Dictionary] = {
 	7: {"scene": preload("res://Scenes/world_7.tscn"), "position": Vector2(7797, 345)},
 	8: {"scene": preload("res://Scenes/world_8.tscn"), "position": Vector2(7797, 0)},
 }
-# Loops by itself: its import says so. It goes back to its third sample, as in a browser
-# Godot puts two silent ones before the first, which would be heard as a tick.
-const ENDLESS_VOID_LOOP = preload("res://SoundTracks/endless_void_loop.wav")
+# What plays in a run: the first of these that is there. To change the music, put a track in
+# SoundTracks/ as ominous.mp3, .ogg or .wav: nothing else is needed. Until then it is the
+# drone that tools/sounds.gd makes, which can go once there is one.
+const MUSIC: Array[String] = ["res://SoundTracks/ominous.mp3", "res://SoundTracks/ominous.ogg",
+	"res://SoundTracks/ominous.wav", "res://SoundTracks/drone.wav"]
 var checkPoint: Vector2 = Vector2(0,0)
 # The area the checkpoint is in, and every area that was loaded there.
 var checkPointArea := 1
@@ -62,7 +64,7 @@ func _ready():
 	# Once: a second one in the same frame is not another New Game+.
 	Stats.connect("gameOver", gameOver, CONNECT_DEFERRED | CONNECT_ONE_SHOT)
 	$pauseMenu.checkpointAsked.connect(returnToCheckpoint)
-	playST(ENDLESS_VOID_LOOP)
+	playST(song())
 	setCameraBoundaries(1)
 	unloadWorlds()
 
@@ -129,6 +131,24 @@ func returnToCheckpoint() -> void:
 func death():
 	Stats.deaths += 1
 	backToCheckpoint()
+
+static func song() -> AudioStream:
+	for path in MUSIC:
+		if ResourceLoader.exists(path):
+			return goingRound(load(path) as AudioStream)
+	return null
+
+## Whatever its import says, it loops. A .wav goes back to its third sample: in a browser
+## Godot puts two silent ones before the first, which would be heard as a tick.
+static func goingRound(track: AudioStream) -> AudioStream:
+	var wav := track as AudioStreamWAV
+	if wav == null:
+		track.set("loop", true)
+	elif wav.loop_mode == AudioStreamWAV.LOOP_DISABLED:
+		wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		wav.loop_begin = 2
+		wav.loop_end = roundi(wav.get_length() * wav.mix_rate) - 1
+	return track
 
 func playST(st):
 	audio_stream_player.stream = st

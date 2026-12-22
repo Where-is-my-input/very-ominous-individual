@@ -151,37 +151,17 @@ msgstr "方向键"
 msgid "KeyPad %s"
 msgstr "小键盘 %s"
 
-#. The Credits screen, a heading. Under it are names of works and people, which stay as they are.
-msgid "Code and some art"
-msgstr "程序与部分美术"
+#. The Credits screen, a heading. Under it is the name of who made the game.
+msgid "Made by"
+msgstr "制作"
 
 #. The Credits screen. Godot Wild Jam is an event where games are made in some days.
 msgid "Made for Godot Wild Jam #69"
 msgstr "为 Godot Wild Jam #69 制作"
 
 #. The Credits screen, a heading. Under it are names of works and people, which stay as they are.
-msgid "Music"
-msgstr "音乐"
-
-#. The Credits screen, a heading. Under it are names of works and people, which stay as they are.
-msgid "Sounds"
-msgstr "音效"
-
-#. The Credits screen, a heading. Under it are names of works and people, which stay as they are.
-msgid "Art, edited for this game"
-msgstr "美术素材（为本游戏修改）"
-
-#. The Credits screen, a heading. Under it are names of works and people, which stay as they are. This one is the drawing that the game's own spiders come from.
-msgid "The spiders are drawn after"
-msgstr "蜘蛛的原型"
-
-#. The Credits screen, a heading. Under it are names of works and people, which stay as they are. This one is the site the sounds and the art are from.
-msgid "Where they come from"
-msgstr "素材来源"
-
-#. The Credits screen, a heading. Under it are names of works and people, which stay as they are. This one is a font.
-msgid "Chinese, Japanese and Korean letters"
-msgstr "中日韩字体"
+msgid "Fonts"
+msgstr "字体"
 
 #. The Credits screen, a heading. Under it are names of works and people, which stay as they are.
 msgid "Made with Godot Engine (MIT License)"

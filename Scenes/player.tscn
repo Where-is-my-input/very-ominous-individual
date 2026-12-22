@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://ckldf8n02mjo4" path="res://Scenes/player.gd" id="1_mhc21"]
 [ext_resource type="PackedScene" path="res://Scenes/figure.tscn" id="2_figure"]
-[ext_resource type="AudioStream" uid="uid://dgndurqupc34p" path="res://SFX/TailWhip.wav" id="4_2l08b"]
-[ext_resource type="AudioStream" uid="uid://ddcbtkgo5erc2" path="res://SFX/qubodupFireLoop.ogg" id="4_twatu"]
-[ext_resource type="AudioStream" uid="uid://cpu4e85axr6pk" path="res://SFX/sfx_dash.wav" id="5_8clxs"]
+[ext_resource type="AudioStream" path="res://SFX/hit.wav" id="4_2l08b"]
+[ext_resource type="AudioStream" path="res://SFX/burning.wav" id="4_twatu"]
+[ext_resource type="AudioStream" path="res://SFX/dash.wav" id="5_8clxs"]
 [ext_resource type="PackedScene" uid="uid://bo4khdlh3bcpu" path="res://Scenes/ctrl_ui.tscn" id="5_yyfxp"]
 [ext_resource type="PackedScene" uid="uid://c3mx2f2tn3lpt" path="res://Scenes/hurt_fx.tscn" id="6_hurt"]
 

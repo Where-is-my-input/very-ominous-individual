@@ -6,6 +6,7 @@ extends "res://tests/pad_case.gd"
 const CONTROLS := "res://Scenes/controls.tscn"
 const CREDITS := "res://Scenes/credits.tscn"
 const LICENCES := "res://Scenes/licences.tscn"
+const Sounds := preload("res://tests/sounds_test.gd")
 const WORLD := "res://Scenes/world.tscn"
 const ENDING := "res://Scenes/game_over.tscn"
 const MenuScene := preload("res://Scenes/menu_scene.gd")
@@ -158,10 +159,14 @@ func test_the_credits_name_everyone() -> void:
 	var all := ""
 	for label: Label in scene().find_children("*", "Label", true, false):
 		all += label.text + "\n"
-	for named: String in ["Ikkisoad", "Godot Wild Jam #69", "Tsorthan Grove", "dawith", "IgnasD", "TinyWorlds", "qubodup", "spookymodem",
-			"Yo Frankie!", "(c) copyright Blender Foundation | apricot.blender.org", "Kenney", "Redshrike", "Poss", "opengameart.org",
-			"creativecommons.org/licenses/by/3.0", "godotengine.org/license", "Juan Linietsky, Ariel Manzur"]:
+	for named: String in ["Ikkisoad", "Godot Wild Jam #69", "Open Sans", "Noto Sans CJK", "SIL OFL 1.1", "godotengine.org/license", "Juan Linietsky, Ariel Manzur"]:
 		check(all.contains(named), named)
+	checkNobodyElse(all)
+
+## Whose work went with N23.
+func checkNobodyElse(all: String) -> void:
+	for named in Sounds.AUTHORS:
+		check(!all.contains(named), "%s has nothing in the game any more" % named)
 
 func test_the_licences_are_all_there() -> void:
 	await open(CREDITS)
@@ -192,9 +197,7 @@ func test_the_licences_are_all_there() -> void:
 		for part: Dictionary in component["parts"]:
 			for who: String in part["copyright"]:
 				check(all.contains(who), who)
-	var credits := FileAccess.get_file_as_string("res://CREDITS.md")
-	for work: Array in (page.get_script() as GDScript).get_script_constant_map()["CC_BY"]:
-		check(credits.contains(work[2] as String), "%s, as in CREDITS.md" % work[2])
+	checkNobodyElse(all)
 	var text := page.get_node("%Text") as WimiTextScroll
 	await tapKey(KEY_DOWN)
 	check_gt(text.scroll_vertical, 0, "keys go through them")
