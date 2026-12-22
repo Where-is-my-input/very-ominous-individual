@@ -101,6 +101,20 @@ open in these notes are gathered in [QUESTIONS.md](../QUESTIONS.md).
       again.
     - **For you to decide:** whether the checkpoint row also shows in the first run; whether R stays.
 
+### N5. The final time is right
+
+- N5. **The final time is right (S).** Added 21 December 2026, from the survey.
+  - Hours are computed as `time / 60 / 60 / 60`, so an hour shows as 00.
+  - Hundredths are printed with three digits, so 0.84 s reads as `.084`.
+  - `wimi_debug`'s timer may replace the game's own.
+  - **Done when:** 3725.84 s reads `01:02:05.840`.
+  - ✅ **Built (21 December 2026).** The ending and the in-game timer show the right hours and
+    thousandths of a second: 3725.84 s reads `01:02:05.840`.
+    - The fix is two lines in `stats.gd`, so `wimi_debug`'s timer wasn't needed.
+    - **Tests:** `final_time_test.gd`, six times on both screens. All 72 of the game's tests pass.
+      Built by Claude (Opus).
+    - **Try by hand:** finish a run and read the time.
+
 ## B. Small improvements
 
 ## C. Bigger improvements

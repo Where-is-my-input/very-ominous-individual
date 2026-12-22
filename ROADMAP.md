@@ -45,9 +45,8 @@ change raises the last. Docs-only and test-only changes don't bump.
 The queue at a glance, in its order.
 
 **Tier A**
-- N5 (S) - the final time is right (being built: Claude)
-- N6 (S) - a second thing on a button doesn't undo it
-- N7 (M) - light detection costs less per frame
+- N6 (S) - a second thing on a button doesn't undo it (waiting on your answer in QUESTIONS.md)
+- N7 (M) - light detection costs less per frame (being built: Claude)
 
 **Tier B**
 - N8 (M) - automated tests
@@ -94,11 +93,8 @@ Steam's (N16).
 - N4. A pause menu, so a run can be left. ✅ Built 21 December 2026
   ([notes](docs/roadmap-built.md#n4-a-pause-menu-so-a-run-can-be-left)).
 
-- <a id="n5"></a>N5. **The final time is right (S).** Added 21 December 2026, from the survey.
-  - Hours are computed as `time / 60 / 60 / 60`, so an hour shows as 00.
-  - Hundredths are printed with three digits, so 0.84 s reads as `.084`.
-  - `wimi_debug`'s timer may replace the game's own.
-  - **Done when:** 3725.84 s reads `01:02:05.840`.
+- N5. The final time is right. ✅ Built 21 December 2026
+  ([notes](docs/roadmap-built.md#n5-the-final-time-is-right)).
 
 - <a id="n6"></a>N6. **A second thing on a button doesn't undo it (S).** Added 21 December 2026, from
   the survey.
