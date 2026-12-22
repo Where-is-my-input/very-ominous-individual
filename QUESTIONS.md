@@ -34,6 +34,12 @@ taken in. So save, then say so.
   - 100% is as loud as the game was before, which is quiet: keep it, or make it louder?
   - The wind follows the effects volume: right, or should it follow the music?
 
+- [N18](ROADMAP.md#n18) (the new look, now in every area):
+  - Some tiles can be walked through: 15 in area 2, one in area 3 and four by area 7's lever. The old
+    art drew them almost like wall; now they look like open, dark passages. Were they meant to be
+    secrets? Then they should look like wall again.
+  - Four watchers now stand in the level and fade away when you come near: keep them?
+
 **Tier D**
 - [N15](docs/roadmap-built.md#n15-new-game-is-still-there-after-closing-the-game) (New Game+ kept). Closing
   the game used to bring the first run back; now New Game+ stays for good. Should Settings have an

@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://dowq06fu427m3" path="res://Scenes/hud.tscn" id="11_kg7ch"]
 [ext_resource type="PackedScene" uid="uid://bbjhehcmvk8ru" path="res://Scenes/world_8.tscn" id="12_jxaaj"]
 [ext_resource type="PackedScene" path="res://Scenes/pause_menu.tscn" id="13_pause"]
+[ext_resource type="PackedScene" path="res://Scenes/stage.tscn" id="14_stage"]
 
 [node name="World" type="Node2D"]
 script = ExtResource("1_o3qst")
@@ -40,6 +41,8 @@ position = Vector2(7797, 345)
 
 [node name="world8" parent="." instance=ExtResource("12_jxaaj")]
 position = Vector2(7797, 0)
+
+[node name="Stage" parent="." instance=ExtResource("14_stage")]
 
 [node name="DirectionalLight2D" type="DirectionalLight2D" parent="."]
 energy = 0.75
