@@ -10,6 +10,7 @@ func _ready():
 	texture_rect_4.visible = false
 	if Stats.newGame > 0:
 		check_button.visible = true
+		check_button.set_pressed_no_signal(Stats.showTimer)
 		texture_rect_4.visible = true
 		#texture_rect_4.modulate = Color(1,1,1, Stats.newGame * 0.1)
 	RenderingServer.set_default_clear_color(Color.BLACK)
@@ -24,6 +25,7 @@ func _on_credits_pressed():
 
 func _on_check_button_toggled(toggled_on):
 	Stats.showTimer = toggled_on
+	Stats.saveProgress()
 
 
 func _on_controls_pressed():

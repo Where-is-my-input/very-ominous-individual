@@ -62,6 +62,7 @@ func gameOver():
 	if !is_inside_tree():
 		return
 	Stats.newGame += 1
+	Stats.saveProgress()
 	get_tree().change_scene_to_file("res://Scenes/game_over.tscn")
 
 func unloadWorlds():

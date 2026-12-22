@@ -15,6 +15,8 @@ signal jumpCollected()
 signal gameOver()
 signal grabTutorial()
 
+# What is kept when the game closes: New Game+ and its timer switch.
+var savePath := "user://progress.json"
 var newGame = 0
 
 var health = 100
@@ -39,6 +41,19 @@ var hours: int = 0
 var minutes: int = 0
 var seconds: int = 0
 var msec: int = 0
+
+func _ready() -> void:
+	loadProgress()
+
+func saveProgress() -> void:
+	WimiStorage.write_json(savePath, {"newGame": newGame, "showTimer": showTimer})
+
+func loadProgress() -> void:
+	var saved := WimiStorage.read_json_dict(savePath)
+	var finished: Variant = saved.get("newGame")
+	var timer: Variant = saved.get("showTimer")
+	newGame = maxi(int(finished as float), 0) if finished is float else 0
+	showTimer = timer if timer is bool else false
 
 func _process(delta):
 	time += delta

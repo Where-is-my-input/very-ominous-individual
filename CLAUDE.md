@@ -17,11 +17,12 @@ full release (saves, settings, translations), not new areas; the queue is in
 - Four levers turn off the four lamps of the starting corridor, which opens the way left to the
   void: the ending.
 - Finishing once starts New Game+ (one more jump and dash, a return to the checkpoint: R or a row of the
-  pause menu, an in-game timer toggle). It lasts until the game is closed: only the settings are saved.
+  pause menu, an in-game timer toggle). Both are kept in `user://progress.json`
+  (`stats.gd`); a run in progress is not.
 
 ## Where things are
 
-- `stats.gd` (autoload `Stats`): run state and every global signal.
+- `stats.gd` (autoload `Stats`): run state, what is kept of it, and every global signal.
 - `prompts.gd` (autoload `Prompts`): the device used last (keyboard or pad) and the names of its
   buttons, read from the Input Map. Text that names a button asks it and listens to `changed`.
 - The bindings, keyboard and pad, are in the Input Map (`project.godot`). A stick counts as a d-pad
@@ -59,8 +60,9 @@ full release (saves, settings, translations), not new areas; the queue is in
 ## Tests
 
 `tests/*_test.gd`, run by `wimi_test`. So far they cover playing on a controller (N1), crossing between
-areas (N2), timing (N3), the pause menu (N4), the light (N7), the settings (N14) and what the build ships
-(N12: a file nothing loads goes in `exclude_filter`, in `export_presets.cfg`); N8 adds the rest. Run them on a copy
+areas (N2), timing (N3), the pause menu (N4), the light (N7), the settings (N14), New Game+ kept (N15)
+and what the build ships (N12: a file nothing loads goes in `exclude_filter`, in `export_presets.cfg`); N8
+adds the rest. Run them on a copy
 (`WIMI_TEST_COPY=1`, made in `build/`) until N10: the import step rewrites the `.import` files.
 
 ```
