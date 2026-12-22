@@ -383,6 +383,78 @@ func test_preloader_takes_back_a_failed_load() -> void:
 			"the failed load is taken back from ResourceLoader")
 
 
+## A script compiled on the thread can stop the load for good, so none is: by the time the thread
+## has the scene, its scripts are loaded, those of the scenes in it too, and what they preload.
+func test_preloader_loads_the_scripts_before_the_thread_starts() -> void:
+	var made := _scene_with_scripts("made")
+	check_eq(WimiScenePreloader.scripts_to_load(made["nest"]), [made["script"]] as Array[String], "the script of a scene in the scene is found")
+	var preloader: WimiScenePreloader = add_node(WimiScenePreloader.new())
+	check(preloader.request(made["nest"]), "request starts the load")
+	check(not _is_on_thread(made["nest"]) and preloader.is_loading(made["nest"]), "the thread waits for the scripts")
+	check(await wait_until(func() -> bool: return _is_on_thread(made["nest"]) or preloader.is_ready(made["nest"]), 5.0), "then it has the scene")
+	for piece: String in ["script", "part", "part_script"]:
+		check(ResourceLoader.has_cached(made[piece]), "the %s was loaded before that" % piece)
+	check(await wait_until(func() -> bool: return preloader.is_ready(made["nest"]), 5.0), "it gets ready")
+	var packed := preloader.get_loaded(made["nest"]) as PackedScene
+	var nest: Node = add_node(packed.instantiate())
+	check(nest.has_node("Scripted/Part"), "whole, and its script runs")
+	check_eq(WimiScenePreloader.scripts_to_load(made["nest"]), [] as Array[String], "with nothing left to load")
+	# As an exported game has its scenes: binary.
+	var binary := temp_dir().path_join("binary.scn")
+	check_eq(ResourceSaver.save(load(made["scene"]) as PackedScene, binary), OK, "a scene saved as binary")
+	check_eq(WimiScenePreloader._path_of(ResourceLoader.get_dependencies(binary)[0]), made["script"], "names its script too")
+
+
+func test_preloader_let_go_of_or_waited_for_before_the_thread_starts() -> void:
+	var made := _scene_with_scripts("waited")
+	var preloader: WimiScenePreloader = add_node(WimiScenePreloader.new())
+	preloader.request(made["nest"])
+	preloader.release(made["nest"])
+	await frames(3)
+	check(not _is_on_thread(made["nest"]) and not ResourceLoader.has_cached(made["script"]), "let go of before its scripts are loaded: nothing starts")
+	# Another load is still on the thread when a script has to be loaded at once.
+	preloader.request(TARGET)
+	preloader.release(TARGET)
+	preloader.request(made["nest"])
+	var packed := preloader.wait(made["nest"]) as PackedScene
+	check(packed != null and preloader.is_ready(made["nest"]), "wait() loads scripts and all")
+	check(await wait_until(_target_gone, 5.0), "and leaves nothing of the load let go of")
+
+
+func test_what_to_load_first_comes_a_piece_at_a_time() -> void:
+	var made := _scene_with_scripts("pieces")
+	var loader := _loader([])
+	loader.fade_time = 0.0
+	loader.load_first = {made["nest"]: [made["part_script"], made["part"]]}
+	loader.warm(made["nest"])
+	check_eq(loader._loads._entries[made["nest"]]["scripts"], [made["part_script"], made["part"], made["script"]] as Array[String], "what the game names first, then the rest")
+	check(await wait_until(func() -> bool: return loader._loads.is_ready(made["nest"]), 5.0), "and it gets ready")
+	loader._loads.release_all()
+
+
+## Files of a scene ("nest") in which there is another ("scene") with a "script" that preloads a
+## third, the "part", with a "part_script". New ones for each test: Godot keeps a script it has loaded.
+func _scene_with_scripts(called: String) -> Dictionary:
+	var at := temp_dir().path_join(called)
+	var made := {"nest": at + "_nest.tscn", "scene": at + ".tscn", "script": at + ".gd", "part": at + "_part.tscn", "part_script": at + "_part.gd"}
+	_write(made["part_script"], "extends Node\n")
+	_write(made["part"], '[gd_scene load_steps=2 format=3]\n\n[ext_resource type="Script" path="%s" id="1"]\n\n[node name="Part" type="Node"]\nscript = ExtResource("1")\n' % made["part_script"])
+	_write(made["script"], 'extends Node\nconst PART := preload("%s")\nfunc _ready() -> void:\n\tadd_child(PART.instantiate())\n' % made["part"])
+	_write(made["scene"], '[gd_scene load_steps=2 format=3]\n\n[ext_resource type="Script" path="%s" id="1"]\n\n[node name="Scripted" type="Node"]\nscript = ExtResource("1")\n' % made["script"])
+	_write(made["nest"], '[gd_scene load_steps=2 format=3]\n\n[ext_resource type="PackedScene" path="%s" id="1"]\n\n[node name="Nest" type="Node"]\n\n[node name="Scripted" parent="." instance=ExtResource("1")]\n' % made["scene"])
+	return made
+
+
+func _write(path: String, text: String) -> void:
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	file.store_string(text)
+	file.close()
+
+
+func _is_on_thread(path: String) -> bool:
+	return ResourceLoader.load_threaded_get_status(path) != ResourceLoader.THREAD_LOAD_INVALID_RESOURCE
+
+
 func test_splash_runs_through_and_skips() -> void:
 	var image := Image.create(8, 8, false, Image.FORMAT_RGBA8)
 	image.fill(Color.WHITE)

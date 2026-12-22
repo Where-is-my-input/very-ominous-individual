@@ -22,7 +22,7 @@ var scene: Node = (await SceneLoader.finished)[0]
   shorter than it.
 - `set_status(text)`: a line over the bar, given translated. `status_label` and `bar`
   are there to restyle.
-- `warm(path)` starts loading early.
+- `warm(path)` starts loading early (the scripts, a part of each frame, on the main thread).
 - With `teardown_budget_usec > 0`, the old scene is freed a piece per frame
   (WimiSceneTeardown) instead of in one long frame.
 - `leave_at_once`: the old scene leaves the tree in the call that asks for the change,
@@ -83,6 +83,17 @@ if preloader.is_ready(path):                   # never blocks
 
 - `state(path)`, `is_loading(path)`, `progress(path)`, `requested()`.
 - `wait(path)` blocks until it is loaded.
+- Scripts are loaded on the main thread first, one after another for a part of each frame,
+  and the thread gets the rest, for WimiSceneLoader too. Godot 4.8 can stop a threaded load for
+  good, with no error, when a script compiled on the thread `preload()`s a scene with a script
+  of its own (the script's header says how; seen on busy PCs). So one script with all it
+  preloads is one frame: a script that preloads much makes a long one. A script built into a
+  scene file still compiles on the thread: give one that preloads scenes a file of its own.
+- `WimiScenePreloader.scripts_to_load(path)`: the scripts that would be.
+- `load_first` (WimiSceneLoader has it too): path -> the scripts or scenes to load before the
+  others, each by itself, so that no frame is long: `{"res://levels/city.tscn":
+  ["res://cars/car.gd", "res://city/streets.gd"]}`. Only for speed: what isn't named comes
+  anyway, with the script that needs it.
 - What it loaded is kept (in the resource cache too) until `release(path)` or
   `release_all()`.
 - Nothing it let go of stays loaded: every load it started is taken back from

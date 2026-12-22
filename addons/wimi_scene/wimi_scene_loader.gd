@@ -64,6 +64,8 @@ signal uncovered
 @export var layer := 128
 ## A load is never done sooner than this (msec): for testing a slow one.
 @export var min_load_msec := 0
+## What to load first for a scene, so that no frame is long: see WimiScenePreloader.load_first.
+var load_first: Dictionary = {}
 
 enum Step {
 	IDLE, ## no cover
@@ -210,9 +212,15 @@ func set_status(text: String) -> void:
 ## Starts loading `path` in the background without changing to it (a later
 ## change_scene() of the same path finishes sooner).
 func warm(path: String) -> void:
-	_loads.use_sub_threads = use_sub_threads
+	_set_up_loads()
 	if ResourceLoader.exists(path):
 		_loads.request(path, "PackedScene")
+
+
+func _set_up_loads() -> void:
+	_loads.use_sub_threads = use_sub_threads
+	_loads.min_load_msec = min_load_msec
+	_loads.load_first = load_first
 
 
 func _begin(path: String, status: String, waits_for_enter: bool) -> void:
@@ -226,8 +234,7 @@ func _begin(path: String, status: String, waits_for_enter: bool) -> void:
 	_path = path
 	_waits_for_enter = waits_for_enter
 	_held = false
-	_loads.use_sub_threads = use_sub_threads
-	_loads.min_load_msec = min_load_msec
+	_set_up_loads()
 	_loads.request(path, "PackedScene")
 	_step = Step.LOADING
 	set_status(status)
