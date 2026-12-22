@@ -47,10 +47,13 @@ The queue at a glance, in its order.
 
 **Tier A**
 - N6 (S) - a second thing on a button doesn't undo it (being built: Claude)
+- N26 (S) - starting a run in the browser doesn't freeze (after N23)
 
 **Tier B**
 - N11 (S) - credits and licences in a file (built; what is left goes with N23)
 - N23 (M) - our own sounds, and nothing by third parties (being built: Claude)
+- N24 (M) - settings: louder, a volume for the ambience, Erase progress (after N23)
+- N25 (S) - the main character in pure grey
 
 **Tier C**
 - N13 (M) - a UI that is easier to use and looks better (built; waiting for you to look at each screen)
@@ -59,6 +62,8 @@ The queue at a glance, in its order.
 **Tier D**
 
 **Tier E**
+
+- N27 (S) - version 1.0.0, ready for its itch.io page (last)
 
 #### Added, by date
 
@@ -87,6 +92,10 @@ run, and R no longer does it); N18 has its look, its style and who makes it.
 
 **Your answers, 22 December 2026:** the main character goes in (N22); a lamp stays off until both things have left
 its button (N6); every sound is made again and third-party content goes (N23, in tier B, from N11).
+
+**Added 22 December 2026, from your answers:** N24 (settings: louder, ambience, Erase progress) and N25 (the character in
+pure grey) in tier B; N26 (the freeze in the browser, from the Loose ends) in tier A, as the browser game is what
+goes on itch.io; N27 (1.0.0 and its page) last.
 
 #### A. Top priority: performance, bugs and broken controls
 
@@ -125,6 +134,11 @@ its button (N6); every sound is made again and third-party content goes (N23, in
 
 - N21. A new run starts with the corridor lit. ✅ Built 22 December 2026
   ([notes](docs/roadmap-built.md#n21-a-new-run-starts-with-the-corridor-lit)).
+
+- <a id="n26"></a>N26. **Starting a run in the browser doesn't freeze (S).** Added 22 December 2026, from the Loose ends:
+  the browser game is what goes on itch.io (N27).
+  - The first Start Game freezes the page for 1 to 1.5 s, partly while Godot unpacks the music (from N17).
+  - **Done when:** measured in a browser, no freeze a player would notice: at most a short one hidden behind a fade.
 
 #### B. Small improvements
 
@@ -169,6 +183,20 @@ its button (N6); every sound is made again and third-party content goes (N23, in
 
 - N12. Leftover files out of the repo and the build. ✅ Built 22 December 2026
   ([notes](docs/roadmap-built.md#n12-leftover-files-out-of-the-repo-and-the-build)).
+
+- <a id="n24"></a>N24. **Settings: a louder game, its own volume for the ambience, and Erase progress (M).** Added
+  22 December 2026, from your answers to N14 and N15.
+  - "make it louder": 100% is louder than today, without distorting when everything sounds at once.
+  - "add ambient sound settings": an Ambience row beside Music and Effects; the winds follow it.
+  - "yes, add the erase progress option": a row that forgets New Game+ and what came with it, after asking once
+    more. Settings and language stay.
+  - All 12 languages, and playable on a controller.
+  - **Done when:** the three work and are kept after closing the game.
+
+- <a id="n25"></a>N25. **The main character in pure grey (S).** Added 22 December 2026, from your answer to N22: "pure grey".
+  - Her skin is slightly warm and her eye pale blue. Both become greys as bright as they are now, in the game, the
+    menus, the ending and the icon.
+  - **Done when:** no pixel of her has a colour, and what burns is unchanged.
 
 #### C. Bigger improvements
 
@@ -265,9 +293,17 @@ its button (N6); every sound is made again and third-party content goes (N23, in
 - N17. A release build, checked and ready to upload. ✅ Built 22 December 2026
   ([notes](docs/roadmap-built.md#n17-a-release-build-checked-and-ready-to-upload)).
 
+- <a id="n27"></a>N27. **Version 1.0.0, ready for its itch.io page (S).** Added 22 December 2026, from your answers to N17.
+  - "fine, a browser game": the page is a free browser game, which can take donations. The checklist and the page's
+    draft are written for that.
+  - "Wrong because we'll also generate sound": the AI answer becomes yes for sound too.
+  - A cover of 630x500 in the game's style ("yes"), and new screenshots.
+  - The version becomes 1.0.0 ("yes"), and the builds are made and checked, the browser one played.
+  - **Done when:** all you have to do is upload it and fill in the page.
+
 ### Loose ends
 Bugs and gaps found while building something else, not fixed on the way.
-- In a browser, starting a run freezes for 1 to 1.5 s, partly while Godot unpacks the music (from N17).
+- None.
 
 ## Later
 Ideas outside the queue, not to be started until you say so.

@@ -241,6 +241,7 @@ open in these notes are gathered in [QUESTIONS.md](../QUESTIONS.md).
     - Built by an Opus agent at medium effort.
     - **Not verified:** a run on foot, riding the platforms of areas 4 and 7.
     - **For you to decide:** whether one lever may be enough to reach the void.
+  - **Your answer (22 December 2026):** pulling only area 7's lever is enough to reach the void: "Fine." It stays.
 
 ### N9. Clearer effects when the player is getting hurt
 
@@ -306,6 +307,7 @@ open in these notes are gathered in [QUESTIONS.md](../QUESTIONS.md).
     - **Try by hand:** both volumes during a run, fullscreen from both menus, then close the game and
       open it again.
     - **For you to decide:** whether 100% should be louder, and whether the wind counts as an effect.
+  - **Your answers (22 December 2026):** 100%: "make it louder". The wind: "add ambient sound settings". Both are N24.
 
 ### N22. The main character redrawn and animated
 
@@ -332,6 +334,7 @@ open in these notes are gathered in [QUESTIONS.md](../QUESTIONS.md).
   - ✅ **In the game since 22 December 2026 (0.7.0).** Your answer, on whether she is ready to go in: "Yes, put her in".
     - **Tests:** all 191 of the game's pass with everything else in it, and the light that burns is still the
       light on screen.
+  - **Your answers (22 December 2026):** the stare after 7 seconds: "keep it". Her colours: "pure grey" (N25).
 
 ## D. New features (last)
 
@@ -351,6 +354,7 @@ open in these notes are gathered in [QUESTIONS.md](../QUESTIONS.md).
     - **Not verified:** in a browser (the settings of N14, kept the same way, do survive a reload).
     - **Try by hand:** finish the game, close it, and open it again.
     - **For you to decide:** a way to start over from a first run. Closing the game used to do that.
+  - **Your answer (22 December 2026):** "yes, add the erase progress option" (N24).
 
 ### N16. The game in more than one language
 
@@ -376,6 +380,7 @@ open in these notes are gathered in [QUESTIONS.md](../QUESTIONS.md).
     A web build was tried in English and Japanese. Built by an Opus agent at high effort.
   - **Not verified:** no native speaker has read the texts. Turkish, Korean, Polish and Traditional Chinese are
     the least sure. Also a real French, Russian or Dvorak keyboard.
+  - **Your answers (22 December 2026):** "Dash" and "checkpoint" in Portuguese: "keep them". A native speaker reading the others before the release: "No."
 
 ## E. Lower priority for now
 
@@ -401,5 +406,6 @@ open in these notes are gathered in [QUESTIONS.md](../QUESTIONS.md).
     Game+, put at each spot, so without the platforming in between. Built by an Opus agent at medium effort.
   - **Not verified:** the sound by ear, a real pad on the builds, another PC or browser, Windows' warning about
     unsigned programs.
+  - **Your answers (22 December 2026):** what goes on itch.io: "fine, a browser game". AI on the page: "Wrong because we'll also generate sound". Version 1.0.0: "yes". A cover drawn by Claude: "yes". All are N27.
 
 ## Loose ends
