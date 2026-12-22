@@ -326,6 +326,31 @@ open in these notes are gathered in [QUESTIONS.md](../QUESTIONS.md).
     - **Try by hand:** finish the game, close it, and open it again.
     - **For you to decide:** a way to start over from a first run. Closing the game used to do that.
 
+### N16. The game in more than one language
+
+- N16. **The game in more than one language (M).** Added 21 December 2026, from your answer on
+  the goal ("Small full release").
+  - **Your answer (21 December 2026):** which languages: "the most important ones based on steam". Take
+    them from Steam's own language figures when the item starts, and check the font has their letters.
+  - Steam's figures for November 2026 ([survey](https://store.steampowered.com/hwsurvey/)), all above 1%: English
+    39.5, Simplified Chinese 21.9, Russian 10.2, Spanish 4.7, Brazilian Portuguese 4.3, German 2.9, French 2.4,
+    Japanese 2.3, Polish 1.8, Korean 1.3, Turkish 1.3, Traditional Chinese 1.3. These 12 are picked: 94% of
+    Steam's users.
+  - N13 already puts the text through `tr()`.
+  - **Done when:** every text shows in each language you pick, chosen in the settings (N14).
+- **Built (22 December 2026):** all 51 texts in 12 languages, in `locale/`, each with a note on where it shows.
+  - **Language**, a new row in Settings (main menu and pause), opens a list with each language in its own name.
+    It changes everything at once and is kept. The first start takes the system's or the browser's language if
+    it is one of the 12, else English.
+  - Chinese, Japanese and Korean have four small fonts (95 KB together) with only the letters the game uses,
+    each in its region's shapes. `tools/fonts.gd` makes them from MountainBall's Noto Sans CJK: run it after
+    changing a text in those languages (a test fails if a letter is missing).
+  - The movement keys show the player's own keyboard layout (ZQSD on a French one); in a browser they stay WASD.
+  - **Tests:** all 172 of the game's pass, and the modules' 437: no text missing or cut off in any language.
+    A web build was tried in English and Japanese. Built by an Opus agent at high effort.
+  - **Not verified:** no native speaker has read the texts. Turkish, Korean, Polish and Traditional Chinese are
+    the least sure. Also a real French, Russian or Dvorak keyboard.
+
 ## E. Lower priority for now
 
 ## Loose ends

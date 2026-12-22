@@ -56,6 +56,13 @@ taken in. So save, then say so.
   - Once you have been through every area: is the new look accepted?
 
 **Tier D**
+- [N16](docs/roadmap-built.md#n16-the-game-in-more-than-one-language) (languages: every text in `build/languages/texts.md`, pictures
+  beside it):
+  - Read the Brazilian Portuguese. "Dash" and "checkpoint" stay in English there: keep them, or "Investida"
+    and "ponto de controle"?
+  - Should a native speaker read the others before the release? At least Japanese, Simplified Chinese and
+    Russian would be good.
+
 - [N15](docs/roadmap-built.md#n15-new-game-is-still-there-after-closing-the-game) (New Game+ kept). Closing
   the game used to bring the first run back; now New Game+ stays for good. Should Settings have an
   "Erase progress" row, or is it fine without one?
