@@ -45,8 +45,7 @@ change raises the last. Docs-only and test-only changes don't bump.
 The queue at a glance, in its order.
 
 **Tier A**
-- N1 (M) - the whole game is playable on a controller (being built: Claude)
-- N2 (S) - walking between areas stops filling the log with physics errors
+- N2 (S) - walking between areas stops filling the log with physics errors (being built: Claude)
 - N3 (M) - the same cooldowns and light damage on every monitor
 - N4 (S) - a pause menu, so a run can be left
 - N5 (S) - the final time is right
@@ -82,14 +81,8 @@ build). N15 (saving New Game+) is settled by it: yes.
 
 #### A. Top priority: performance, bugs and broken controls
 
-- <a id="n1"></a>N1. **The whole game is playable on a controller (M).** Added 21 December 2026, from
-  the survey.
-  - `left`, `right`, `jump`, `dash`, `grab` and `respawn` have no controller binding at all.
-  - Controls, Credits and the ending screen focus no button, so a controller can't leave them
-    (checked: d-pad and A do nothing there).
-  - Prompts and the Controls screen name only keys.
-  - `wimi_input` for the device in use and its prompts.
-  - **Done when:** a run from the menu to the ending, and back to the menu, needs no keyboard.
+- N1. The whole game is playable on a controller. ✅ Built 21 December 2026
+  ([notes](docs/roadmap-built.md#n1-the-whole-game-is-playable-on-a-controller)).
 
 - <a id="n2"></a>N2. **Walking between areas stops filling the log with physics errors (S).** Added 21
   December 2026, from the survey.
@@ -213,6 +206,9 @@ build). N15 (saving New Game+) is settled by it: yes.
 
 ### Loose ends
 Bugs and gaps found while building something else, not fixed on the way.
+- The movement row on the Controls screen says WASD on every keyboard layout (from N1).
+- `tests/` and the modules' own tests would ship in the Web build, which exports everything (from N1;
+  for N12 or N17).
 
 ## Later
 Ideas outside the queue, not to be started until you say so.

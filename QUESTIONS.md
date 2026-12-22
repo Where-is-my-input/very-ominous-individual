@@ -14,6 +14,10 @@ taken in. So save, then say so.
   - Free or paid? A paid one needs every asset licence checked for it (N11).
 
 **Tier A**
+- [N1](docs/roadmap-built.md#n1-the-whole-game-is-playable-on-a-controller) (playing on a
+  controller). Two choices:
+  - Y (or Back) returns to the checkpoint in one press, next to jump and dash: fine, or only Back?
+  - The stick always walks at full speed, like the keyboard: fine?
 - [N6](ROADMAP.md#n6) (buttons flip once per body). Is any puzzle meant to use that, or is it a
   bug to fix?
 
