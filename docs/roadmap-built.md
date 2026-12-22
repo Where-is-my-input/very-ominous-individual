@@ -559,4 +559,24 @@ open in these notes are gathered in [QUESTIONS.md](../QUESTIONS.md).
     unsigned programs.
   - **Your answers (22 December 2026):** what goes on itch.io: "fine, a browser game". AI on the page: "Wrong because we'll also generate sound". Version 1.0.0: "yes". A cover drawn by Claude: "yes". All are N27.
 
+### N27. Version 1.0.0, ready for its itch.io page
+
+- N27. **Version 1.0.0, ready for its itch.io page (S).** Added 22 December 2026, from your answers to N17.
+  - "fine, a browser game": the page is a free browser game, which can take donations. The checklist and the page's
+    draft are written for that.
+  - "Wrong because we'll also generate sound": the AI answer becomes yes for sound too.
+  - A cover of 630x500 in the game's style ("yes"), and new screenshots.
+  - The version becomes 1.0.0 ("yes"), and the builds are made and checked, the browser one played.
+  - **Done when:** all you have to do is upload it and fill in the page.
+  - ✅ **Built (22 December 2026).** Version 1.0.0 is ready to upload; nothing has been uploaded.
+    - **The files:** `build/release/1.0.0/very-ominous-individual-web-1.0.0.zip` (17 MB) and the Windows one beside it
+      (46 MB); the cover, `docs/release/cover.png`; seven screenshots in `build/release/screenshots/`.
+    - **What to do:** `docs/release/checklist.md`, step by step; the page's texts are in `docs/release/page-draft.md`.
+    - **Tests:** the 230 tests passed on the same game before its version was set to 1.0.0. A build with the tests inside
+      played from the menu to the ending and New Game+, on Windows and in Chrome (34 checks each). The browser build to
+      upload was opened in Chrome: a run starts, she walks, and the pause menu opens, without an error.
+    - The browser build with the tests inside writes two errors of the engine as it quits, after its last check.
+    - **Not verified:** the page on itch.io itself, Firefox, Safari, a phone, a weaker PC, a real pad in the browser, a
+      whole run by hand.
+
 ## Loose ends

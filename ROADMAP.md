@@ -57,8 +57,6 @@ The queue at a glance, in its order.
 
 **Tier E**
 
-- N27 (S) - version 1.0.0, ready for its itch.io page (being built: Claude; the version and the builds wait for N26)
-
 #### Added, by date
 
 **Added 21 December 2026:** the first survey of the project (read through, then run on Godot 4.8
@@ -252,13 +250,8 @@ goes on itch.io; N27 (1.0.0 and its page) last.
 - N17. A release build, checked and ready to upload. ✅ Built 22 December 2026
   ([notes](docs/roadmap-built.md#n17-a-release-build-checked-and-ready-to-upload)).
 
-- <a id="n27"></a>N27. **Version 1.0.0, ready for its itch.io page (S).** Added 22 December 2026, from your answers to N17.
-  - "fine, a browser game": the page is a free browser game, which can take donations. The checklist and the page's
-    draft are written for that.
-  - "Wrong because we'll also generate sound": the AI answer becomes yes for sound too.
-  - A cover of 630x500 in the game's style ("yes"), and new screenshots.
-  - The version becomes 1.0.0 ("yes"), and the builds are made and checked, the browser one played.
-  - **Done when:** all you have to do is upload it and fill in the page.
+- N27. Version 1.0.0, ready for its itch.io page. ✅ Built 22 December 2026
+  ([notes](docs/roadmap-built.md#n27-version-100-ready-for-its-itchio-page)).
 
 ### Loose ends
 Bugs and gaps found while building something else, not fixed on the way.

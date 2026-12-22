@@ -43,5 +43,6 @@ taken in. So save, then say so.
   - Once you have been through every area: is the new look accepted?
 
 **Tier E**
-- [N27](ROADMAP.md#n27) (the itch.io page). It will be a free browser game that takes donations, and nothing is sold.
-  Should the Windows build be a free download on the same page?
+- [N27](docs/roadmap-built.md#n27-version-100-ready-for-its-itchio-page) (the itch.io page). It will be a free browser game that takes donations, and nothing is sold.
+  - Should the Windows build be a free download on the same page?
+  - Which cover: `build/release/cover/cover.png` (used unless you say otherwise) or `build/release/cover/runner-up.png`?
