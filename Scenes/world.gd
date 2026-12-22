@@ -1,30 +1,36 @@
 extends Node2D
 
 @onready var player = $Player
-@onready var world_1 = $World1
-@onready var world_2 = $world2
-@onready var world_3 = $world3
-@onready var world_4 = $world4
-@onready var world_5 = $world5
-@onready var world_6 = $world6
-@onready var world_7 = $World7
-@onready var world_8 = $world8
 
 @onready var camera_2d = $Camera2D
 @onready var audio_stream_player = $background/AudioStreamPlayer
 @onready var tmr_checkpoint = $tmrCheckpoint
 
-const WORLD_1 = preload("res://Scenes/world_1.tscn")
-const WORLD_2 = preload("res://Scenes/world_2.tscn")
-const WORLD_3 = preload("res://Scenes/world_3.tscn")
-const WORLD_4 = preload("res://Scenes/world_4.tscn")
-const WORLD_5 = preload("res://Scenes/world_5.tscn")
-const WORLD_6 = preload("res://Scenes/world_6.tscn")
-const WORLD_7 = preload("res://Scenes/world_7.tscn")
-const WORLD_8 = preload("res://Scenes/world_8.tscn")
+# The areas, by number: what each is made from and where it goes.
+const CHUNKS: Dictionary[int, Dictionary] = {
+	1: {"scene": preload("res://Scenes/world_1.tscn"), "position": Vector2(-896, 0)},
+	2: {"scene": preload("res://Scenes/world_2.tscn"), "position": Vector2(4692, 414)},
+	3: {"scene": preload("res://Scenes/world_3.tscn"), "position": Vector2(7798, -828)},
+	4: {"scene": preload("res://Scenes/world_4.tscn"), "position": Vector2(9112, -2001)},
+	5: {"scene": preload("res://Scenes/world_5.tscn"), "position": Vector2(7798, -1725)},
+	6: {"scene": preload("res://Scenes/world_6.tscn"), "position": Vector2(3933, -690)},
+	7: {"scene": preload("res://Scenes/world_7.tscn"), "position": Vector2(7797, 345)},
+	8: {"scene": preload("res://Scenes/world_8.tscn"), "position": Vector2(7797, 0)},
+}
 const ENDLESS_VOID_LOOP = preload("res://SoundTracks/endless_void_loop.wav")
 var checkPoint: Vector2 = Vector2(0,0)
 var checkpointCount = 0
+# The areas made so far, by number. A freed one stays here: ask isLoaded().
+@onready var chunks: Dictionary[int, Variant] = {
+	1: $World1,
+	2: $world2,
+	3: $world3,
+	4: $world4,
+	5: $world5,
+	6: $world6,
+	7: $World7,
+	8: $world8,
+}
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -39,27 +45,28 @@ func _ready():
 	Stats.light4 = true
 	checkPoint = player.global_position
 	Stats.connect("checkpoint", setCheckPoint)
-	Stats.connect("load", loadWorld)
-	Stats.connect("unload", unloadWorld)
-	Stats.connect("setBoundaries", setCameraBoundariesi)
+	# These come from inside a physics callback, where nothing may be added to the
+	# world or taken out of it: they wait for its end, and run in the order asked.
+	Stats.connect("load", loadWorld, CONNECT_DEFERRED)
+	Stats.connect("unload", unloadWorld, CONNECT_DEFERRED)
+	Stats.connect("setBoundaries", setCameraBoundaries, CONNECT_DEFERRED)
 	Stats.connect("death", death)
-	Stats.connect("gameOver", gameOver)
+	# Once: a second one in the same frame is not another New Game+.
+	Stats.connect("gameOver", gameOver, CONNECT_DEFERRED | CONNECT_ONE_SHOT)
 	playST(ENDLESS_VOID_LOOP)
-	setCameraBoundaries(world_1)
+	setCameraBoundaries(1)
 	unloadWorlds()
 
 func gameOver():
+	if !is_inside_tree():
+		return
 	Stats.newGame += 1
 	get_tree().change_scene_to_file("res://Scenes/game_over.tscn")
 
 func unloadWorlds():
-	world_2.queue_free()
-	world_3.queue_free()
-	world_4.queue_free()
-	world_5.queue_free()
-	world_6.queue_free()
-	world_7.queue_free()
-	world_8.queue_free()
+	for i: int in chunks:
+		if i != 1:
+			unloadWorld(i)
 
 func _on_btn_reset_pressed():
 	get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")
@@ -84,105 +91,26 @@ func playST(st):
 	audio_stream_player.stream = st
 	audio_stream_player.play()
 
-func loadWorld(i):
-	match i:
-		1: 
-			if world_1 == null:
-				world_1 = WORLD_1.instantiate()
-				world_1.global_position = Vector2(-896, 0)
-				self.add_child(world_1)
-		2: 
-			if world_2 == null:
-				world_2 = WORLD_2.instantiate()
-				world_2.global_position = Vector2(4692, 414)
-				self.add_child(world_2)
-		3: 
-			if world_3 == null:
-				world_3 = WORLD_3.instantiate()
-				world_3.global_position = Vector2(7798, -828)
-				self.add_child(world_3)
-		4: 
-			if world_4 == null:
-				world_4 = WORLD_4.instantiate()
-				world_4.global_position = Vector2(9112, -2001)
-				self.add_child(world_4)
-		5: 
-			if world_5 == null:
-				world_5 = WORLD_5.instantiate()
-				world_5.global_position = Vector2(7798, -1725)
-				self.add_child(world_5)
-		6: 
-			if world_6 == null:
-				world_6 = WORLD_6.instantiate()
-				world_6.global_position = Vector2(3933, -690)
-				self.add_child(world_6)
-		7: 
-			if world_7 == null:
-				world_7 = WORLD_7.instantiate()
-				world_7.global_position = Vector2(7797, 345)
-				self.add_child(world_7)
-		8: 
-			if world_8 == null:
-				world_8 = WORLD_8.instantiate()
-				world_8.global_position = Vector2(7797, 0)
-				self.add_child(world_8)
+func loadWorld(i: int) -> void:
+	if !is_inside_tree() || isLoaded(i):
+		return
+	var chunk: Node2D = CHUNKS[i]["scene"].instantiate()
+	chunk.position = CHUNKS[i]["position"]
+	add_child(chunk)
+	chunks[i] = chunk
 
-func unloadWorld(i):
-	match i:
-		1: 
-			if world_1 != null:
-				world_1.queue_free()
-		2: 
-			if world_2 != null:
-				world_2.queue_free()
-		3: 
-			if world_3 != null:
-				world_3.queue_free()
-		4: 
-			if world_4 != null:
-				world_4.queue_free()
-		5: 
-			if world_5 != null:
-				world_5.queue_free()
-		6: 
-			if world_6 != null:
-				world_6.queue_free()
-		7: 
-			if world_7 != null:
-				world_7.queue_free()
-		8: 
-			if world_8 != null:
-				world_8.queue_free()
+func unloadWorld(i: int) -> void:
+	if isLoaded(i):
+		chunks[i].queue_free()
 
-func setCameraBoundaries(newWorld):
-	player.set_camera_limits(newWorld.returnTileMap(), camera_2d, newWorld.global_position)
+# An area freed this frame is still there until the frame ends, but no longer
+# counts: asked for again, it is made anew.
+func isLoaded(i: int) -> bool:
+	return is_instance_valid(chunks.get(i)) && !chunks[i].is_queued_for_deletion()
 
-func setCameraBoundariesi(i):
-	match i:
-		1: 
-			if world_1 != null:
-				player.set_camera_limits(world_1.returnTileMap(), camera_2d, world_1.global_position)
-		2: 
-			if world_2 != null:
-				player.set_camera_limits(world_2.returnTileMap(), camera_2d, world_2.global_position)
-		3: 
-			if world_3 != null:
-				player.set_camera_limits(world_3.returnTileMap(), camera_2d, world_3.global_position)
-		4: 
-			if world_4 != null:
-				player.set_camera_limits(world_4.returnTileMap(), camera_2d, world_4.global_position)
-		5: 
-			if world_5 != null:
-				player.set_camera_limits(world_5.returnTileMap(), camera_2d, world_5.global_position)
-		6: 
-			if world_6 != null:
-				player.set_camera_limits(world_6.returnTileMap(), camera_2d, world_6.global_position)
-		7: 
-			if world_7 != null:
-				player.set_camera_limits(world_7.returnTileMap(), camera_2d, world_7.global_position)
-		8: 
-			if world_8 != null:
-				player.set_camera_limits(world_8.returnTileMap(), camera_2d, world_8.global_position)
+func setCameraBoundaries(i: int) -> void:
+	if is_inside_tree() && is_instance_valid(chunks.get(i)):
+		player.set_camera_limits(chunks[i].returnTileMap(), camera_2d, chunks[i].global_position)
 
 
 func _on_tmr_checkpoint_timeout():
