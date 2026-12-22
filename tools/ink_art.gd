@@ -3,7 +3,7 @@ extends SceneTree
 ## strokes of Art/Player.png and of the first drawing, player.png. Run it after
 ## a change; it gives the same pictures every time:
 ##   godot --headless --path . --log-file build/ink.log --script res://tools/ink_art.gd
-## Scenes/look.gd puts them in the game.
+## Scenes/stage.gd and look.gd put them in the game.
 
 const OUT := "res://Art/ink/"
 const SEED := 69
@@ -56,6 +56,7 @@ func _initialize() -> void:
 	shapes()
 	mist()
 	lamp()
+	standingWatcher() # after the others: they stay as they are
 	quit()
 
 func save(image: Image, named: String) -> void:
@@ -253,6 +254,14 @@ func mist() -> void:
 	noise.fractal_octaves = 2
 	noise.fractal_gain = 0.3
 	var clouds := noise.get_seamless_image(MIST.x, MIST.y)
+	# The outline of the liquid fog follows these clouds, and 256 tones make it ragged:
+	# small and soft, with tones in between.
+	var soft := clouds.duplicate() as Image
+	soft.convert(Image.FORMAT_RF)
+	soft.resize(MIST.x / 4, MIST.y / 4, Image.INTERPOLATE_TRILINEAR)
+	soft.clear_mipmaps()
+	soft.convert(Image.FORMAT_RH)
+	print("clouds.exr %s: %s" % [soft.get_size(), error_string(soft.save_exr(OUT + "clouds.exr", true))])
 	clouds.convert(Image.FORMAT_RGB8)
 	var strands := Page.new(MIST.x, MIST.y, true, true)
 	for i in 26:
@@ -321,6 +330,14 @@ func lamp() -> void:
 				var solid := maxf(black.ink[at], clampf(13.0 - Vector2(x, y).distance_to(Vector2(64, 60)), 0.0, 1.0))
 				sheet.set_pixel(on * size.x + x, y, Color(white, white, white, maxf(white, solid)))
 	save(sheet, "lamp")
+
+# --- One more who watches ----------------------------------------------------
+
+## The first drawing again, by itself, on the ground of the level.
+func standingWatcher() -> void:
+	var page := Page.new(192, 320)
+	watcher(page, Vector2(96, 320), 232.0)
+	save(grey([page]), "watcher")
 
 ## One page a colour channel.
 func grey(pages: Array[Page]) -> Image:

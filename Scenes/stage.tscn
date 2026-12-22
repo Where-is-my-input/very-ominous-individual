@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scenes/stage.gd" id="1"]
+[ext_resource type="Shader" path="res://Scenes/backdrop.gdshader" id="2"]
+[ext_resource type="Script" path="res://Scenes/ink_walls.gd" id="3"]
+[ext_resource type="Texture2D" path="res://Art/ink/edges.png" id="4"]
+[ext_resource type="Texture2D" path="res://Art/ink/hatch.png" id="5"]
+[ext_resource type="Texture2D" path="res://Art/ink/mist.png" id="6"]
+[ext_resource type="Texture2D" path="res://Art/ink/shapes.png" id="7"]
+[ext_resource type="Texture2D" path="res://Art/ink/watcher.png" id="8"]
+[ext_resource type="Texture2D" path="res://Art/ink/clouds.exr" id="9"]
+
+[sub_resource type="ShaderMaterial" id="Backdrop"]
+resource_local_to_scene = true
+shader = ExtResource("2")
+shader_parameter/mist = ExtResource("6")
+shader_parameter/clouds_soft = ExtResource("9")
+shader_parameter/shapes = ExtResource("7")
+shader_parameter/hatch = ExtResource("5")
+shader_parameter/watchers = ExtResource("8")
+
+[sub_resource type="CanvasItemMaterial" id="Unlit"]
+light_mode = 1
+
+[node name="Stage" type="Node2D"]
+process_priority = 100
+script = ExtResource("1")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+z_index = -9
+material = SubResource("Backdrop")
+mouse_filter = 2
+
+[node name="Walls" type="Node2D" parent="."]
+script = ExtResource("3")
+edges = ExtResource("4")
+hatch = ExtResource("5")
+unlit = SubResource("Unlit")
+
+[node name="Fills" type="Node2D" parent="Walls"]
+z_index = -6
+
+[node name="Lines" type="Node2D" parent="Walls"]
+z_index = -5
