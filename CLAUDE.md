@@ -32,7 +32,12 @@ full release (saves, settings, translations), not new areas; the queue is in
 - `Scenes/pause_menu.tscn` (in the world): pauses the tree, so everything in a run stops but the music.
   Also opened by losing the window or the pad in use. On `wimi_ui`'s menu stack: a new row is a button in
   `Rows`. What is pressed in it must not reach the game: `backFromPause()` in `player.gd`.
-- `Scenes/player.gd`: movement, and light detection (a SubViewport read back every frame).
+- `Scenes/player.gd`: movement, and `isLit` and `luminance`, told anew in every physics tick.
+- `Scenes/light_meter.gd`: how bright a spot is, worked out from the lamps and what gives shade; nothing
+  is drawn or read back. It finds them by group: `lamps` (the light in `light_bulb.tscn`), `shades`
+  (`LightOccluder2D`s) and `walls` (tile maps). Something new that shines or gives shade joins its group.
+  The darkness (`AMBIENT`) and the player's sprite (`SKIN`) are constants there: change them with the
+  world's DirectionalLight2D and `Art/Player.png`.
 - `Scenes/main_menu.tscn` is the main scene; `controls.gd` (root) is the Controls screen's script.
 - `Scenes/debug_room.tscn`: a test room, not reachable from the menu.
 - No `config/version` yet.
@@ -50,7 +55,7 @@ full release (saves, settings, translations), not new areas; the queue is in
 ## Tests
 
 `tests/*_test.gd`, run by `wimi_test`. So far they cover playing on a controller (N1), crossing between
-areas (N2), timing (N3) and the pause menu (N4); N8 adds the rest. Run them on a copy
+areas (N2), timing (N3), the pause menu (N4) and the light (N7); N8 adds the rest. Run them on a copy
 (`WIMI_TEST_COPY=1`, made in `build/`) until N10: the import step rewrites the `.import` files.
 
 ```
@@ -59,8 +64,15 @@ WIMI_TEST_COPY=1 bash addons/wimi_test/run_tests.sh --test=<name>  # one suite
 WIMI_TEST_COPY=1 bash addons/wimi_test/run_tests.sh --test=res://tests  # only the game's own (20 s; all: 2-4 min)
 ```
 
-A headless run draws nothing, so the player's light detection fails there: turn its `_process` off
-(`withoutLight()` in `tests/pad_case.gd`, the base with the simulated pad and keys).
+`tests/pad_case.gd` is the base with the simulated pad and keys.
+
+After changing a lamp, what gives shade, the player's sprite or `light_meter.gd`, check that the light that
+burns is the light on screen, everywhere. It draws, so it needs a window (1 min; on a copy, imported).
+`-- --area=4` does one area, `-- --out=<dir>` saves the pictures:
+
+```
+timeout 300 "<godot>" --path . --log-file build/light.log res://tests/light_picture.tscn
+```
 
 ## Shared modules
 

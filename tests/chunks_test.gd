@@ -33,7 +33,6 @@ func before_each() -> void:
 	Stats.unload.connect(heard.bind("unload"))
 	Stats.setBoundaries.connect(heard.bind("setBoundaries"))
 	OS.add_logger(errors)
-	get_tree().node_added.connect(withoutLight)
 	await open(WORLD)
 	world = get_tree().current_scene
 	player = world.get_node("Player")
@@ -47,7 +46,6 @@ func after_each() -> void:
 	await super()
 	noErrors("leaving the run")
 	OS.remove_logger(errors)
-	get_tree().node_added.disconnect(withoutLight)
 	Stats.load.disconnect(heard)
 	Stats.unload.disconnect(heard)
 	Stats.setBoundaries.disconnect(heard)

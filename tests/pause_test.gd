@@ -17,7 +17,6 @@ func _init() -> void:
 	time_limit = 120.0
 
 func before_each() -> void:
-	get_tree().node_added.connect(drawn)
 	await start(0)
 
 func after_each() -> void:
@@ -25,11 +24,13 @@ func after_each() -> void:
 		key(code, false)
 	button(JOY_BUTTON_B, false)
 	await super()
-	get_tree().node_added.disconnect(drawn)
 
-func drawn(node: Node) -> void:
-	if node.is_in_group("player"):
-		node.set_script(load("res://tests/drawn_player.gd"))
+## A lit lamp `height` above `spot`, shining down on it.
+func lampOver(spot: Vector2, height: float = 100.0) -> void:
+	var lamp := (load("res://Scenes/light_1.tscn") as PackedScene).instantiate() as Node2D
+	lamp.position = spot + Vector2(0, -height)
+	world.add_child(lamp)
+	lamp.get_node("LightBulb").call("setLightState", true)
 
 ## A run, with the player standing where it starts.
 func start(newGame: int) -> void:
@@ -114,8 +115,7 @@ func test_everything_stops_while_paused() -> void:
 	# Burning, in the air, and with both cooldowns running.
 	player.set("maxHealth", 1000.0)
 	player.set("health", 1000.0)
-	player.set("lamp", player.global_position)
-	player.set("reach", 1000.0)
+	lampOver(player.global_position)
 	await frames(3)
 	button(JOY_BUTTON_A, true)
 	await frames(4)
@@ -364,7 +364,7 @@ func test_no_burn_from_the_light_left_behind() -> void:
 	var hurt: Array[float] = [0.0]
 	player.set("health", 60.0)
 	player.global_position = checkpoint + Vector2(300, -40)
-	player.set("lamp", player.global_position)
+	lampOver(player.global_position, 60.0)
 	await wait_until(func() -> bool: return player.get("isLit"), 1.0)
 	check(player.get("isLit"), "in the light")
 	await pause()

@@ -77,8 +77,3 @@ func arrived(scene: String) -> bool:
 func focusedText() -> String:
 	var focused := get_viewport().gui_get_focus_owner() as Button
 	return focused.text if focused != null else ""
-
-## The player reads the light by rendering it, which a headless run can't do.
-func withoutLight(node: Node) -> void:
-	if node.is_in_group("player"):
-		node.ready.connect(node.set_process.bind(false))

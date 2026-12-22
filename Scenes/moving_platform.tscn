@@ -87,7 +87,7 @@ position = Vector2(295.839, 0)
 shape = SubResource("RectangleShape2D_gr87i")
 one_way_collision = true
 
-[node name="LightOccluder2D" type="LightOccluder2D" parent="Path2D/AnimatableBody2D"]
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Path2D/AnimatableBody2D" groups=["shades"]]
 occluder = SubResource("OccluderPolygon2D_atuhr")
 occluder_light_mask = 5
 metadata/_edit_lock_ = true

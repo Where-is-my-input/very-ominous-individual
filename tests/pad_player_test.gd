@@ -12,7 +12,6 @@ func before_each() -> void:
 	add_child(ground(Vector2(0, 400), false))
 	player = load("res://Scenes/player.tscn").instantiate()
 	player.position = Vector2(0, -40)
-	withoutLight(player)
 	add_child(player)
 	check(await wait_until(player.is_on_floor, 3.0), "stands on the platform")
 

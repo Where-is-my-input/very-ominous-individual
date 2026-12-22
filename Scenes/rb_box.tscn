@@ -19,7 +19,7 @@ script = ExtResource("1_bbooj")
 shape = SubResource("RectangleShape2D_ht8ly")
 debug_color = Color(0, 0.640473, 0.349366, 0.42)
 
-[node name="LightOccluder2D" type="LightOccluder2D" parent="."]
+[node name="LightOccluder2D" type="LightOccluder2D" parent="." groups=["shades"]]
 light_mask = 3
 visibility_layer = 2
 occluder = SubResource("OccluderPolygon2D_6xlx8")

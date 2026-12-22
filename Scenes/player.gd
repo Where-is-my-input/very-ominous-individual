@@ -1,16 +1,12 @@
 extends CharacterBody2D
 
-@onready var light_detection = $SubViewport/LightDetection
-@onready var sub_viewport = $SubViewport
-@onready var camera_2d = $SubViewport/LightDetection/Camera2D
-#@onready var color_rect = $SubViewport/LightDetection/ColorRect
-@onready var texture_rect = $SubViewport/LightDetection/TextureRect
 @onready var sfx_burning = $sfxBurning
 @onready var sfx_dash = $sfxDash
 @onready var a_2d_grab = $a2dGrab
 @onready var cs_grab = $a2dGrab/csGrab
 @onready var sfx_hit = $sfxHit
 
+const LightMeter = preload("res://Scenes/light_meter.gd")
 const SPEED = 300.0
 const JUMP_VELOCITY = -550.0
 const DASH_SPEED = 1500
@@ -28,7 +24,7 @@ const HEAL_RATE = 60.0
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 var push_force = 250
 var isLit = false
-# How bright the player's spot was when last drawn, 0 to 1.
+# How bright the player's spot is, 0 to 1, as of the last physics tick.
 var luminance = 0.0
 
 var isDashing = false
@@ -61,31 +57,15 @@ var stickIsDown = false
 
 # Just back from the pause menu: a press from this very moment was for the menu.
 var backThisTick = false
-# Moved to a checkpoint: the light last drawn is that of the place left behind.
-var drawnElsewhere = false
 
-func _ready():
-	sub_viewport.debug_draw = 2
-	sub_viewport.world_2d = get_tree().root.world_2d
-	#Stats.emit_signal("setMaxHealth", maxHealth)
-
-# The light can only be read once per drawn frame. What it does, and the
-# cooldowns, wait for the physics tick, which comes as often on every monitor.
-func _process(_delta):
-	readLight()
-
-func readLight():
-	#camera_2d.global_transform.origin = global_position
-	#Light detection
-	light_detection.global_position = global_position
-	var texture = sub_viewport.get_texture()
-	texture_rect.texture = texture
-	if drawnElsewhere:
-		drawnElsewhere = false
-		return
-	var color = get_average_color(texture)
-	luminance = color.get_luminance()
+# Told in the same physics tick it burns in, so it is always the light of where
+# the player stands, and nothing is read while the game is paused.
+func readLight() -> void:
+	luminance = lightAt(global_position)
 	isLit = luminance > 0.5
+
+func lightAt(spot: Vector2) -> float:
+	return LightMeter.luminanceAt(get_tree(), spot)
 
 func coolDown(delta):
 	if dashCD < DASH_READY:
@@ -140,11 +120,6 @@ func die():
 	Stats.healthChanged.emit(health)
 	Stats.death.emit()
 	#queue_free()
-
-func get_average_color(texture):
-	var image = texture.get_image()
-	image.resize(1,1, Image.INTERPOLATE_LANCZOS)
-	return image.get_pixel(0,0)
 
 func _physics_process(delta):
 	var takesPresses = !backThisTick
@@ -204,6 +179,7 @@ func _physics_process(delta):
 		if dashLeft <= 0:
 			endDash()
 	coolDown(delta)
+	readLight()
 	burnOrHeal(delta)
 
 #Fall through one way platform
@@ -291,4 +267,3 @@ func respawn(v):
 	global_position = v
 	isLit = false
 	luminance = 0.0
-	drawnElsewhere = true

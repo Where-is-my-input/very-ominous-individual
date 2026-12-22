@@ -11,7 +11,7 @@ script = ExtResource("1_7a3lh")
 
 [node name="LightBulb" parent="." instance=ExtResource("1_70qky")]
 
-[node name="LightOccluder2D" type="LightOccluder2D" parent="."]
+[node name="LightOccluder2D" type="LightOccluder2D" parent="." groups=["shades"]]
 position = Vector2(0, 8)
 occluder = SubResource("OccluderPolygon2D_hrd47")
 occluder_light_mask = 3

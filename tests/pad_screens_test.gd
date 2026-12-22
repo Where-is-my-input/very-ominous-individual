@@ -7,13 +7,6 @@ const CREDITS := "res://Scenes/credits.tscn"
 const WORLD := "res://Scenes/world.tscn"
 const ENDING := "res://Scenes/game_over.tscn"
 
-func before_each() -> void:
-	get_tree().node_added.connect(withoutLight)
-
-func after_each() -> void:
-	get_tree().node_added.disconnect(withoutLight)
-	await super()
-
 func test_the_menu_opens_each_screen() -> void:
 	var downs := 1
 	for scene: String in [CREDITS, CONTROLS]:
