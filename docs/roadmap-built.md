@@ -305,6 +305,18 @@ open in these notes are gathered in [QUESTIONS.md](../QUESTIONS.md).
     - **Tests:** all 141 pass, with N9. Built by an Opus agent at medium effort.
     - **Not verified:** the editor in a window, a browser.
 
+### N25. The main character in pure grey
+
+- N25. **The main character in pure grey (S).** Added 22 December 2026, from your answer to N22: "pure grey".
+  - Her skin is slightly warm and her eye pale blue. Both become greys as bright as they are now, in the game, the
+    menus, the ending and the icon.
+  - **Done when:** no pixel of her has a colour, and what burns is unchanged.
+  - ✅ **Built (22 December 2026).** She is drawn in pure greys, as bright to the eye as the old colours. Nothing
+    else about her changed.
+    - **Tests:** three new ones (every pose, hurt and dead, her picture); all 199 pass, and the light that burns is
+      still the light on screen. Built by an Opus agent at medium effort.
+    - **See it:** `build/character/grey_before_after.png`.
+
 ## C. Bigger improvements
 
 ### N14. Volume and fullscreen settings that are kept

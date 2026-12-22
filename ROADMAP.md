@@ -52,7 +52,6 @@ The queue at a glance, in its order.
 - N11 (S) - credits and licences in a file (built; what is left goes with N23)
 - N23 (M) - our own sounds, and nothing by third parties (being built: Claude)
 - N24 (M) - settings: louder, a volume for the ambience, Erase progress (after N23)
-- N25 (S) - the main character in pure grey (being built: Claude)
 
 **Tier C**
 - N13 (M) - a UI that is easier to use and looks better (built; waiting for you to look at each screen)
@@ -186,10 +185,8 @@ goes on itch.io; N27 (1.0.0 and its page) last.
   - All 12 languages, and playable on a controller.
   - **Done when:** the three work and are kept after closing the game.
 
-- <a id="n25"></a>N25. **The main character in pure grey (S).** Added 22 December 2026, from your answer to N22: "pure grey".
-  - Her skin is slightly warm and her eye pale blue. Both become greys as bright as they are now, in the game, the
-    menus, the ending and the icon.
-  - **Done when:** no pixel of her has a colour, and what burns is unchanged.
+- N25. The main character in pure grey. ✅ Built 22 December 2026
+  ([notes](docs/roadmap-built.md#n25-the-main-character-in-pure-grey)).
 
 #### C. Bigger improvements
 
