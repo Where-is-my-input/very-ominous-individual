@@ -77,6 +77,8 @@ func test_y_returns_to_the_checkpoint_in_new_game_plus() -> void:
 		var world := get_tree().current_scene
 		var player := world.get_node("Player") as Node2D
 		player.set_physics_process(false)
+		# The run starts inside a checkpoint: let it notice before moving away.
+		await physics_frames(5)
 		player.global_position = world.checkPoint + Vector2(60, -40)
 		await tap(JOY_BUTTON_Y)
 		check_eq(player.global_position == world.checkPoint, newGame > 0, "Y with New Game+ at %d" % newGame)

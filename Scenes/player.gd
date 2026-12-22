@@ -5,7 +5,6 @@ extends CharacterBody2D
 @onready var camera_2d = $SubViewport/LightDetection/Camera2D
 #@onready var color_rect = $SubViewport/LightDetection/ColorRect
 @onready var texture_rect = $SubViewport/LightDetection/TextureRect
-@onready var tm_dash = $tmDash
 @onready var sfx_burning = $sfxBurning
 @onready var sfx_dash = $sfxDash
 @onready var a_2d_grab = $a2dGrab
@@ -15,17 +14,29 @@ extends CharacterBody2D
 const SPEED = 300.0
 const JUMP_VELOCITY = -550.0
 const DASH_SPEED = 1500
+# Seven physics ticks, as long as a dash has always lasted at 60 frames a second.
+const DASH_SECONDS = 0.11
+# What the cooldowns and the light count in a second of play. The bars in
+# ctrl_ui.tscn go up to the same DASH_READY and JUMP_READY.
+const DASH_READY = 100.0
+const JUMP_READY = 35.0
+const COOLDOWN_RATE = 60.0
+const BURN_RATE = 60.0 # in the brightest light; less in a dimmer one
+const HEAL_RATE = 60.0
 
 # Get the gravity from the project settings to be synced with RigidBody nodes.
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 var push_force = 250
 var isLit = false
+# How bright the player's spot was when last drawn, 0 to 1.
+var luminance = 0.0
 
 var isDashing = false
+var dashLeft = 0.0
 var maxDashes = Stats.newGame
 var dashes = maxDashes
-var dashCD = 100
-var jumpCD = 35
+var dashCD = DASH_READY
+var jumpCD = JUMP_READY
 
 var maxJumps = Stats.newGame + 1
 var jumps = maxJumps
@@ -53,26 +64,35 @@ func _ready():
 	sub_viewport.world_2d = get_tree().root.world_2d
 	#Stats.emit_signal("setMaxHealth", maxHealth)
 
+# The light can only be read once per drawn frame. What it does, and the
+# cooldowns, wait for the physics tick, which comes as often on every monitor.
 func _process(_delta):
+	readLight()
+
+func readLight():
 	#camera_2d.global_transform.origin = global_position
 	#Light detection
-	if dashCD < 100:
-		dashCD += 1
-		Stats.dashCd.emit(dashCD)
-	if jumpCD < 35:
-		jumpCD += 1
-		Stats.jumpCd.emit(jumpCD)
 	light_detection.global_position = global_position
 	var texture = sub_viewport.get_texture()
 	texture_rect.texture = texture
 	var color = get_average_color(texture)
-	isLit = color.get_luminance() > 0.5
-	#print(color.get_luminance())
+	luminance = color.get_luminance()
+	isLit = luminance > 0.5
+
+func coolDown(delta):
+	if dashCD < DASH_READY:
+		dashCD = minf(dashCD + COOLDOWN_RATE * delta, DASH_READY)
+		Stats.dashCd.emit(dashCD)
+	if jumpCD < JUMP_READY:
+		jumpCD = minf(jumpCD + COOLDOWN_RATE * delta, JUMP_READY)
+		Stats.jumpCd.emit(jumpCD)
+
+func burnOrHeal(delta):
 	if isLit:
 		#maybe take more damage from brightness
-		getHurt(1 * color.get_luminance())
+		getHurt(BURN_RATE * luminance * delta)
 	elif health < maxHealth:
-		heal(1)
+		heal(HEAL_RATE * delta)
 
 func upgradeMaxHealth():
 	maxHealth += 50
@@ -108,6 +128,8 @@ func knockback(eGPos):
 func die():
 	sfx_hit.play()
 	health = maxHealth
+	sfx_burning.stop()
+	Stats.healthChanged.emit(health)
 	Stats.death.emit()
 	#queue_free()
 
@@ -128,7 +150,7 @@ func _physics_process(delta):
 		jumps = maxJumps
 
 	# Handle jump.
-	if Input.is_action_just_pressed("jump") && jumps > 0 && jumpCD >= 35:
+	if Input.is_action_just_pressed("jump") && jumps > 0 && jumpCD >= JUMP_READY:
 		jumpCD = 0
 		jumps -= 1
 		velocity.y = JUMP_VELOCITY
@@ -145,7 +167,7 @@ func _physics_process(delta):
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		
 	# Handle dash.
-	if Input.is_action_just_pressed("dash") && !isDashing && dashes > 0 && direction != 0 && dashCD >= 100:
+	if Input.is_action_just_pressed("dash") && !isDashing && dashes > 0 && direction != 0 && dashCD >= DASH_READY:
 		dashCD = 0
 		dashes -= 1
 		health -= 25
@@ -154,9 +176,9 @@ func _physics_process(delta):
 		sfx_dash.play()
 		isDashing = true
 		dashDirection = Vector2(direction, signf(Input.get_axis("up", "down")))
-		tm_dash.start(0.1)
+		dashLeft = DASH_SECONDS
 
-	if isDashing && !tm_dash.is_stopped():
+	if isDashing:
 		velocity.x = dashDirection.x * DASH_SPEED
 		velocity.y = dashDirection.y * (DASH_SPEED / 2)
 
@@ -166,6 +188,13 @@ func _physics_process(delta):
 		var c = get_slide_collision(i)
 		if c.get_collider() is RigidBody2D:
 			c.get_collider().apply_central_impulse(-c.get_normal() * push_force)
+
+	if isDashing:
+		dashLeft -= delta
+		if dashLeft <= 0:
+			endDash()
+	coolDown(delta)
+	burnOrHeal(delta)
 
 #Fall through one way platform
 func fallThrough() -> void:
@@ -199,8 +228,8 @@ func _input(event):
 		if grabbedObject != null: grabbedObject.released()
 		grabbedObject = null
 
-func _on_tm_dash_timeout():
-	if isDashing && !is_on_floor(): velocity = Vector2(0,0)
+func endDash():
+	if !is_on_floor(): velocity = Vector2(0,0)
 	isDashing = false
 
 func set_camera_limits(tilemap, playerCamera, globalPosition):
