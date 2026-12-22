@@ -54,6 +54,8 @@ full release (saves, settings, translations), not new areas; the queue is in
   out in the physics tick. Tunables: the exports of `look.gd`, the constants of `fog_field.gd`, the `tones`
   of the shader. The pictures in `Art/ink/` come from `tools/ink_art.gd` (its header has the command), then
   `--import`.
+- `Scenes/hurt_fx.tscn` (in the player): all that shows on a hurt player, drawn in physics ticks from the player's signals
+  and light; its numbers are at the top of the script. No lights in it. `tests/hurt_test.gd` covers it.
 - `Scenes/main_menu.tscn` is the main scene; `controls.gd` (root) is the Controls screen's script.
 - `Scenes/debug_room.tscn`: a test room, not reachable from the menu.
 - No `config/version` yet.

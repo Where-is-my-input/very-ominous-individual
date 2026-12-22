@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://c3mx2f2tn3lpt"]
+
+[ext_resource type="Script" uid="uid://ykvvcitwgg3a" path="res://Scenes/hurt_fx.gd" id="1_hurt"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_unshaded"]
+light_mode = 1
+
+[node name="HurtFx" type="Node2D"]
+show_behind_parent = true
+material = SubResource("CanvasItemMaterial_unshaded")
+script = ExtResource("1_hurt")
+
+[node name="Front" type="Node2D" parent="."]
+z_index = 1
+use_parent_material = true

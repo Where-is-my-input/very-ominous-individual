@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://ba5aa2t0kfl2p"]
+[gd_scene load_steps=11 format=3 uid="uid://ba5aa2t0kfl2p"]
 
 [ext_resource type="Script" uid="uid://ckldf8n02mjo4" path="res://Scenes/player.gd" id="1_mhc21"]
 [ext_resource type="Texture2D" uid="uid://dax8ods3tlfpx" path="res://Art/Player.png" id="2_sbtbl"]
@@ -6,6 +6,7 @@
 [ext_resource type="AudioStream" uid="uid://ddcbtkgo5erc2" path="res://SFX/qubodupFireLoop.ogg" id="4_twatu"]
 [ext_resource type="AudioStream" uid="uid://cpu4e85axr6pk" path="res://SFX/sfx_dash.wav" id="5_8clxs"]
 [ext_resource type="PackedScene" uid="uid://bo4khdlh3bcpu" path="res://Scenes/ctrl_ui.tscn" id="5_yyfxp"]
+[ext_resource type="PackedScene" uid="uid://c3mx2f2tn3lpt" path="res://Scenes/hurt_fx.tscn" id="6_hurt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6wsci"]
 size = Vector2(37, 40)
@@ -26,6 +27,8 @@ shape = SubResource("RectangleShape2D_6wsci")
 [node name="Sprite2D" type="Sprite2D" parent="."]
 scale = Vector2(0.375, 0.375)
 texture = ExtResource("2_sbtbl")
+
+[node name="HurtFx" parent="." instance=ExtResource("6_hurt")]
 
 [node name="LightOccluder2D" type="LightOccluder2D" parent="."]
 light_mask = 2
