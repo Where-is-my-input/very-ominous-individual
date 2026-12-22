@@ -4,7 +4,7 @@ extends WimiTestCase
 const PRESETS := "res://export_presets.cfg"
 # Godot loads these by itself: no file of the game names them.
 const BY_THE_ENGINE: Array[String] = ["res://default_bus_layout.tres"]
-const KINDS: Array[String] = ["gd", "tscn", "tres", "png", "svg", "wav", "ogg", "otf", "po"]
+const KINDS: Array[String] = ["gd", "tscn", "tres", "png", "svg", "wav", "ogg", "mp3", "otf", "po"]
 
 func test_no_test_code_ships() -> void:
 	var shipped := WimiExportPaths.test_code_shipped()
@@ -100,23 +100,3 @@ func test_the_version_is_written_once() -> void:
 	check_eq(windows["application/product_name"], ProjectSettings.get_setting("application/config/name"))
 	var version: String = ProjectSettings.get_setting("application/config/version")
 	check(RegEx.create_from_string("^\\d+\\.\\d+\\.\\d+$").search(version) != null, version)
-
-func test_the_music_is_small_and_loops() -> void:
-	var song := load("res://SoundTracks/endless_void_loop.wav") as AudioStreamWAV
-	check_eq(song.format, AudioStreamWAV.FORMAT_QOA)
-	check_lt(song.data.size() / 1e6, 13.0, "MB, of 59")
-	check_near(song.get_length(), 307.2, 0.01, "all of it")
-	check_eq(song.loop_mode, AudioStreamWAV.LOOP_FORWARD, "by itself, with no gap")
-	check_eq(song.loop_begin, 2, "not to the two silent samples Godot puts first in a browser")
-	check_near(song.loop_end, song.get_length() * song.mix_rate, 1.5, "from its very end")
-	# No click: the step from its last sample to its first is no bigger than others near.
-	var playback := song.instantiate_playback()
-	playback.start(song.get_length() - 0.1)
-	var heard := playback.mix_audio(AudioServer.get_mix_rate() / song.mix_rate, int(0.2 * song.mix_rate))
-	var steps: Array[float] = []
-	for i in range(1, heard.size()):
-		steps.append((heard[i] - heard[i - 1]).length())
-	var middle := steps.size() / 2
-	var before: float = steps.slice(0, middle - 200).max()
-	check_gt(before, 0.0, "there is sound")
-	check_le(steps.slice(middle - 40, middle + 40).max(), before, "the loop is no click")

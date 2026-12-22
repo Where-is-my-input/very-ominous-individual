@@ -56,13 +56,11 @@ Traditional Chinese, Japanese, Korean
 >
 > **Credits**
 >
-> By Ikkisoad. First made for Godot Wild Jam #69 (theme: Void). Music: "Endless Void" by Tsorthan Grove. Sounds by dawith,
-> IgnasD, TinyWorlds, qubodup, spookymodem and the Blender Foundation. Tiles by Kenney. The spiders are drawn after those of Stephen
-> Challener (Redshrike) and Poss. Made with Godot Engine. Every licence is in the game, under Credits.
+> By Ikkisoad. First made for Godot Wild Jam #69 (theme: Void). Made with Godot Engine. Fonts: Open Sans and Noto Sans CJK. Their
+> licences are in the game, under Credits.
 >
-> **Made with AI:** much of the code written since the jam, the scripts that draw the world, the main character, the objects and the menus, and the
-> translations were made with the help of an AI (Claude). No image generator was used. The music and the sounds are by the
-> people above.
+> **Made with AI:** much of the code written since the jam, the scripts that draw the world, the main character, the objects and the menus and
+> that make the sounds, and the translations were made with the help of an AI (Claude). No image generator and no recordings were used.
 
 ## Description, Brazilian Portuguese
 
@@ -101,15 +99,13 @@ Traditional Chinese, Japanese, Korean
 >
 > **Créditos**
 >
-> Por Ikkisoad. Feito primeiro para o Godot Wild Jam #69 (tema: Void). Música: "Endless Void", de Tsorthan Grove. Sons de dawith,
-> IgnasD, TinyWorlds, qubodup, spookymodem e Blender Foundation. Tiles de Kenney. As aranhas foram desenhadas a partir das de Stephen
-> Challener (Redshrike) e Poss. Feito com Godot Engine. Todas as licenças estão no jogo, em Créditos.
+> Por Ikkisoad. Feito primeiro para o Godot Wild Jam #69 (tema: Void). Feito com Godot Engine. Fontes: Open Sans e Noto Sans CJK. As
+> licenças estão no jogo, em Créditos.
 >
-> **Feito com IA:** boa parte do código escrito depois da jam, os scripts que desenham o mundo, a personagem, os objetos e os menus, e as
-> traduções foram feitos com a ajuda de uma IA (Claude). Nenhum gerador de imagens foi usado. A música e os sons são das
-> pessoas acima.
+> **Feito com IA:** boa parte do código escrito depois da jam, os scripts que desenham o mundo, a personagem, os objetos e os menus e que
+> fazem os sons, e as traduções foram feitos com a ajuda de uma IA (Claude). Nenhum gerador de imagens e nenhuma gravação foram usados.
 
 ## Before it goes up
 
-- The music's credit depends on its licence (N11).
+- The music: until your track is in, a drone made by a script plays. If the track is from Suno, name it in the credits and in the lines on AI.
 - The sentence on AI is a draft of the disclosure: yours to decide.

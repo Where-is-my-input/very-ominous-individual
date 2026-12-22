@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" path="res://Art/objects/spider.png" id="1_ruslc"]
 [ext_resource type="Script" path="res://Scenes/spider_look.gd" id="2_look"]
 [ext_resource type="Material" path="res://Scenes/drawn.tres" id="3_drawn"]
-[ext_resource type="AudioStream" uid="uid://dsbsxvfs2aq75" path="res://SFX/Spider Chattering.wav" id="5_0qotk"]
+[ext_resource type="AudioStream" path="res://SFX/spider.wav" id="5_0qotk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bpu0f"]
 size = Vector2(21.9947, 22.158)

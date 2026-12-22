@@ -65,7 +65,7 @@ full release (saves, settings, translations), not new areas; the queue is in
   front of the player. `fog_field.gd` is the fog's memory, a window around the camera worked out in the physics tick.
   Tunables: the exports of `stage.gd` and `ink_walls.gd`, the constants of `fog_field.gd`, the `tones` of the shader.
 - `Scenes/look.tscn` + `look.gd` (in each area): its lamps and what is its own (how plain the trees, a watcher). The
-  tile map's own tiles are invisible (its `modulate`) but still collide and give shade. A new area needs one, and
+  tile map's own tiles are invisible (its `modulate`; `Art/ink/tiles.png` is for the editor) but still collide and give shade. A new area needs one, and
   has to be in `world.tscn` when a run starts. A tile that isn't solid has to be named in `land.gd`.
 - The pictures in `Art/ink/` come from `tools/ink_art.gd` (its header has the command), then `--import`.
 - The objects (N18): `tools/objects_art.gd` draws their sheets into `Art/objects/` (a row is a state, a column a
@@ -85,10 +85,15 @@ full release (saves, settings, translations), not new areas; the queue is in
   Texts sit in containers with room for 40% more: `tests/screens_test.gd` checks it, on every screen.
 - `Scenes/main_menu.tscn` is the main scene; `controls.gd` (root) is the Controls screen's script.
 - `Scenes/licences.tscn` + `licences.gd` (from Credits, whose scene and script it takes over): the licence texts, whole and in English.
-  Godot's come from the engine; the CC BY works are a list there, which goes with `CREDITS.md`.
+  Godot's come from the engine, the fonts' from `Fonts/OFL.txt`.
 - `Scenes/debug_room.tscn`: a test room, not reachable from the menu.
 - `config/version` in `project.godot`: when it goes up is in ROADMAP.md.
-- The music loops by its import settings (Quite OK Audio, 59 to 12 MB; `edit/loop_begin=2` avoids a tick in browsers).
+- The sounds (N23): `tools/sounds.gd` makes them all into `SFX/` (its header has the command, then `--import`), with their lengths and
+  levels in its `SOUNDS`. What goes round (`burning.wav`, `drone.wav`) says so in its `.import`; `edit/loop_begin=2` avoids a tick in
+  browsers. Nothing by others: a new sound is made there too. `tests/sounds_test.gd` covers them.
+- **To change the music, put a track in `SoundTracks/` as `ominous.mp3`, `.ogg` or `.wav`,** then `--import`: `world.gd` (`MUSIC`) plays
+  the first there is, and loops it. Until then it is `drone.wav`, which can be deleted once there is a track. An `.mp3` leaves a short gap where
+  it goes round; the other two don't. Its level: `volume_db` of `background/AudioStreamPlayer` in `world.tscn`. Name it in `CREDITS.md`.
 
 ## Texts
 
@@ -116,7 +121,7 @@ The English text is the key; the others are in `locale/<code>.po`. To add or cha
 
 `tests/*_test.gd`, run by `wimi_test`. They cover playing on a controller (N1), crossing between
 areas (N2), timing (N3), the pause menu (N4), the light (N7), the settings (N14), New Game+ kept (N15),
-the look and the liquid fog (N18), the screens and bars (N13), the main character's animations (N22) and that a jump, a dash and a run stay as
+the look and the liquid fog (N18), the sounds and the music (N23), the screens and bars (N13), the main character's animations (N22) and that a jump, a dash and a run stay as
 long, hanging on walls and returning to a checkpoint (N19), the languages (N16), what the build ships (N12: a file nothing loads
 goes in `exclude_filter`, in `export_presets.cfg`), and the game itself (N8): the levers and the way to the
 void, floor buttons with one thing on them or two (N6), moving platforms, power-ups, spiders and
@@ -157,6 +162,7 @@ The two presets (Web, Windows Desktop) leave out the same files: change `exclude
 
 `wimi_input` (device in use, button names), `wimi_ui` (the menus' stack, screens and rows),
 `wimi_settings` (the settings, saved through `wimi_storage`),
+`wimi_audio` (the synthesizer of `tools/sounds.gd`, never shipped),
 `wimi_l10n` (finds the texts and checks the translations, never shipped),
 `wimi_release` (checks on the build, never shipped) and
 `wimi_test`. They come from `J:\GitHub Repositories\wimi-components`:
@@ -169,7 +175,7 @@ bash ../wimi-components/tools/wimi.sh install . wimi_x
 ## Rules
 
 - No Python. Use GDScript, bash, awk, sed or PowerShell.
-- Every third-party asset or addon is listed with its licence in `CREDITS.md`;
+- Nothing by third parties but Godot and the letters goes into the game (N23, the owner's decision). Every asset is listed in `CREDITS.md`;
   the in-game Credits screen carries the short version (change both together).
 - Git: commit and push finished, tested work to `main` without asking; ask first for experimental
   changes.

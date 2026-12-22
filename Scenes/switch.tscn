@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://b2m0a0jbc2e58" path="res://Scenes/switch.gd" id="1_k0x2f"]
 [ext_resource type="Material" path="res://Scenes/drawn.tres" id="2_drawn"]
 [ext_resource type="Texture2D" path="res://Art/objects/lever.png" id="3_art"]
-[ext_resource type="AudioStream" uid="uid://c13j2yox7nrkm" path="res://SFX/switch_strength_stove_01.wav" id="4_54cii"]
+[ext_resource type="AudioStream" path="res://SFX/lever.wav" id="4_54cii"]
 [ext_resource type="Script" path="res://Scenes/drawn.gd" id="5_drawn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2f5nb"]
