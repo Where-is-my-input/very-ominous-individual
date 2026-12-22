@@ -46,7 +46,7 @@ Texts to paste are in [page-draft.md](page-draft.md), in this order.
 - [ ] **Description, genre, tags, languages and inputs.**
 - [ ] **AI disclosure: Yes,** for code, text, graphics and sound (section 4).
 - [ ] **Cover:** `docs/release/cover.png`, 630 x 500.
-- [ ] **Screenshots:** the seven in `build/release/screenshots/`. itch.io advises 3 to 5: 02, 04, 05, 06 and 07 if you want fewer.
+- [ ] **Screenshots:** the seven in `docs/marketing/screenshots/`. itch.io advises 3 to 5: 02, 04, 05, 06 and 07 if you want fewer.
 - [ ] **Adult content:** no. Cartoon spiders that bite and a figure that burns; no blood, words or gambling.
 - [ ] **Visibility: Draft.** Save.
 

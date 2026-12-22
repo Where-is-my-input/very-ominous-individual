@@ -168,14 +168,16 @@ bash tools/release.sh --check  # the same with the tests inside, played from the
 
 The two presets (Web, Windows Desktop) leave out the same files: change `exclude_filter` in both.
 
-The page's cover (`docs/release/cover.png`; `docs/` is never imported nor shipped) and its screenshots (kept out of git), made again after a
+The page's cover (`docs/release/cover.png`; `docs/` is never imported nor shipped) and its screenshots (`docs/marketing/screenshots/`), made again after a
 change of the look. The screenshots are played by a script: `SHOTS` in `tools/screenshots.gd`, and `--strip` shows each place tick by tick.
 Both need a window for a few seconds:
 
 ```
 timeout 120 "<godot>" --path . --resolution 64x64 --audio-driver Dummy --log-file build/cover.log --script res://tools/cover_art.gd -- --profile=cover
-timeout 120 "<godot>" --path . --fixed-fps 60 --audio-driver Dummy --log-file build/screenshots.log res://tools/screenshots.tscn -- --profile=screenshots --out=res://build/release/screenshots
+timeout 120 "<godot>" --path . --fixed-fps 60 --audio-driver Dummy --log-file build/screenshots.log res://tools/screenshots.tscn -- --profile=screenshots --out=res://docs/marketing/screenshots
 ```
+
+All marketing is listed in `MARKETING.md`; what is published is never written over: its next version is a new file.
 
 ## Shared modules
 

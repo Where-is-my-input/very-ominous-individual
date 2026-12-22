@@ -59,5 +59,6 @@ taken in. So save, then say so.
 **Tier E**
 - [N27](docs/roadmap-built.md#n27-version-100-ready-for-its-itchio-page) (the itch.io page). It will be a free browser game that takes donations, and nothing is sold.
   - Should the Windows build be a free download on the same page?
-  - Which cover: `build/release/cover/cover.png` (used unless you say otherwise) or `build/release/cover/runner-up.png`?
+  - Which cover: `docs/release/cover.png` (used unless you say otherwise) or `docs/marketing/cover-runner-up.png`?
     - **Claude's choice (22 December 2026):** `cover.png`, as the checklist already says. Look at it small, as in a list.
+  - Are the page text (`docs/release/page-draft.md`, the Portuguese above all) and the screenshots (`docs/marketing/screenshots/`) right?
