@@ -5,6 +5,7 @@ extends "res://tests/pad_case.gd"
 
 const CONTROLS := "res://Scenes/controls.tscn"
 const CREDITS := "res://Scenes/credits.tscn"
+const LICENCES := "res://Scenes/licences.tscn"
 const WORLD := "res://Scenes/world.tscn"
 const ENDING := "res://Scenes/game_over.tscn"
 const InkGauge := preload("res://Scenes/ink_gauge.gd")
@@ -161,6 +162,53 @@ func test_the_credits_name_everyone() -> void:
 			"creativecommons.org/licenses/by/3.0", "godotengine.org/license", "Juan Linietsky, Ariel Manzur"]:
 		check(all.contains(named), named)
 
+func test_the_licences_are_all_there() -> void:
+	await open(CREDITS)
+	await tap(JOY_BUTTON_DPAD_RIGHT)
+	check_eq(focusedText(), "Licences", "beside the way out")
+	await tap(JOY_BUTTON_A)
+	check(await arrived(LICENCES), "a pad opens them")
+	var page := scene()
+	var all := ""
+	var font := (page.get_node("%Text") as Control).get_theme_font(&"font", &"Quiet")
+	var lacking := ""
+	for label: Label in page.get_node("%Text").find_children("*", "Label", true, false):
+		all += label.text + "\n"
+	for i in all.length():
+		if all[i] != "\n" && !font.has_char(all.unicode_at(i)) && !lacking.contains(all[i]):
+			lacking += all[i]
+	check_eq(lacking, "", "every letter can be drawn")
+	# Word for word: the licences ask for their whole text.
+	var whole := {"Godot's own": Engine.get_license_text(), "the letters'": FileAccess.get_file_as_string("res://Fonts/OFL.txt")}
+	whole.merge(Engine.get_license_info())
+	check_gt(whole.size(), 10, "there are many")
+	var said := words(all)
+	for named: String in whole:
+		check_gt((whole[named] as String).length(), 100, named)
+		check(said.contains(words(whole[named] as String)), "%s, whole" % named)
+	for component: Dictionary in Engine.get_copyright_info():
+		check(all.contains(component["name"] as String), component["name"] as String)
+		for part: Dictionary in component["parts"]:
+			for who: String in part["copyright"]:
+				check(all.contains(who), who)
+	var credits := FileAccess.get_file_as_string("res://CREDITS.md")
+	for work: Array in (page.get_script() as GDScript).get_script_constant_map()["CC_BY"]:
+		check(credits.contains(work[2] as String), "%s, as in CREDITS.md" % work[2])
+	var text := page.get_node("%Text") as WimiTextScroll
+	await tapKey(KEY_DOWN)
+	check_gt(text.scroll_vertical, 0, "keys go through them")
+	await tapKey(KEY_END)
+	check(!text.can_scroll(1), "to their end")
+	await tapKey(KEY_ESCAPE)
+	check(await arrived(CREDITS), "and Esc goes back")
+	await click(scene().get_node("Page/Column/Rows/Licences") as Control)
+	check(await arrived(LICENCES), "the mouse too")
+	await click(scene().get_node("%Back") as Control)
+	check(await arrived(CREDITS), "both ways")
+
+func words(text: String) -> String:
+	return " ".join(text.replace("\r", "").replace("\n", " ").replace("\t", " ").split(" ", false))
+
 func test_every_window_shows_the_whole_picture() -> void:
 	# Wide, 4:3 or small, the game is always laid out on this size, with bars beside
 	# it where the window has another shape. So one size stands for all.
@@ -208,10 +256,10 @@ func everyScreen(how: String) -> void:
 	(scene().get_node("%SettingsRows/%Language") as Button).pressed.emit()
 	await settle()
 	laidOut("the languages " + how)
-	for path: String in [CONTROLS, CREDITS, ENDING]:
+	for path: String in [CONTROLS, CREDITS, LICENCES, ENDING]:
 		await open(path)
 		laidOut("%s on keys %s" % [path, how])
-		if path == CREDITS:
+		if path in [CREDITS, LICENCES]:
 			creditsFit(how)
 		if path == CONTROLS:
 			await tap(JOY_BUTTON_X)

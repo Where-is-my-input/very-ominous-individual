@@ -77,8 +77,11 @@ full release (saves, settings, translations), not new areas; the queue is in
   `Scenes/menu_scene.tscn` is the scene behind the main menu, Settings, Controls, Credits and the ending; its `picture` is the character.
   Texts sit in containers with room for 40% more: `tests/screens_test.gd` checks it, on every screen.
 - `Scenes/main_menu.tscn` is the main scene; `controls.gd` (root) is the Controls screen's script.
+- `Scenes/licences.tscn` + `licences.gd` (from Credits, whose scene and script it takes over): the licence texts, whole and in English.
+  Godot's come from the engine; the CC BY works are a list there, which goes with `CREDITS.md`.
 - `Scenes/debug_room.tscn`: a test room, not reachable from the menu.
 - `config/version` in `project.godot`: when it goes up is in ROADMAP.md.
+- The music loops by its import settings (Quite OK Audio, 59 to 12 MB; `edit/loop_begin=2` avoids a tick in browsers).
 
 ## Texts
 
@@ -130,6 +133,17 @@ burns is the light on screen, everywhere. It draws, so it needs a window (1 min;
 ```
 timeout 300 "<godot>" --path . --log-file build/light.log res://tests/light_picture.tscn -- --profile=light
 ```
+
+## Release
+
+Works on a copy in `build/release/`, uploads nothing. What is left for the owner is in `docs/release/`.
+
+```
+bash tools/release.sh          # both builds, checked, and their zips: build/release/<version>/
+bash tools/release.sh --check  # the same with the tests inside, played from the menu to the ending (never to upload)
+```
+
+The two presets (Web, Windows Desktop) leave out the same files: change `exclude_filter` in both.
 
 ## Shared modules
 

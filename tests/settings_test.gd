@@ -100,10 +100,9 @@ func test_the_song_looping_changes_no_volume() -> void:
 	check_eq(levels(), before, "nor does a run starting")
 	var music := get_tree().current_scene.get_node("background/AudioStreamPlayer") as AudioStreamPlayer
 	check_eq(music.volume_db, -15.0, "the song's own level")
-	music.stop()
-	music.finished.emit()
-	await settle()
-	check(music.playing, "it plays again")
+	music.seek(music.stream.get_length() - 0.05)
+	check(await wait_until(func() -> bool: return music.get_playback_position() < 1.0), "it starts over")
+	check(music.playing, "by itself, and plays on")
 	check_eq(levels(), before, "as loud as before")
 	check_eq(music.volume_db, -15.0, "the song too")
 

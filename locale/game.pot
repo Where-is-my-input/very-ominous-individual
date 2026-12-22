@@ -47,6 +47,11 @@ msgstr ""
 msgid "Credits"
 msgstr ""
 
+#. The Credits screen, a button, and the title of the screen it opens: the licences of what the game is made with, which stay in English.
+#: Scenes/credits.tscn Scenes/licences.tscn
+msgid "Licences"
+msgstr ""
+
 #. The ending screen, over a number. How long the run took.
 #: Scenes/game_over.tscn
 msgid "Final time"
@@ -67,8 +72,8 @@ msgstr ""
 msgid "Language"
 msgstr ""
 
-#. The last row of the settings and of the languages.
-#: Scenes/language_rows.tscn Scenes/settings_rows.tscn
+#. The last row of the settings, of the languages and of the licences.
+#: Scenes/language_rows.tscn Scenes/licences.tscn Scenes/settings_rows.tscn
 msgid "Back"
 msgstr ""
 

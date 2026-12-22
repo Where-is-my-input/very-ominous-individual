@@ -39,6 +39,10 @@ msgstr "主選單"
 msgid "Credits"
 msgstr "製作名單"
 
+#. The Credits screen, a button, and the title of the screen it opens: the licences of what the game is made with, which stay in English.
+msgid "Licences"
+msgstr "授權條款"
+
 #. The ending screen, over a number. How long the run took.
 msgid "Final time"
 msgstr "最終時間"
@@ -55,7 +59,7 @@ msgstr "完成度"
 msgid "Language"
 msgstr "語言"
 
-#. The last row of the settings and of the languages.
+#. The last row of the settings, of the languages and of the licences.
 msgid "Back"
 msgstr "返回"
 

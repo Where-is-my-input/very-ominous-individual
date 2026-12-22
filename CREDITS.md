@@ -119,10 +119,9 @@ the cards.
   choices for the spiders, and the game doesn't use it.
 - **Credit lines the authors ask for:** the Blender Foundation, "(c) copyright Blender Foundation |
   apricot.blender.org"; the spiders' page, a link back to opengameart.org. Both are on the screen.
-- **Still missing for the release (N17):** the notices of the third-party parts inside Godot
-  (`Engine.get_copyright_info()`, `Engine.get_license_info()`), Open Sans among them, and the full
-  text of Godot's own licence (`Engine.get_license_text()`). The screen has Godot's copyright lines
-  and the link. This file should ship next to the game: it holds the links and the changes made.
+- **In the game, under Credits, Licences (`Scenes/licences.gd`):** the whole texts of Godot's licence and of its third-party
+  parts (read from the engine, Open Sans among them), of the OFL, and for each CC BY 3.0 work its author, link and changes:
+  change that list with this file.
 
 ## Open questions
 
