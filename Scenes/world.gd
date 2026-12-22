@@ -35,8 +35,9 @@ var checkpointCount = 0
 	8: $world8,
 }
 
-# Called when the node enters the scene tree for the first time.
-func _ready():
+# Before the areas in it are ready: they read these (the corridor's lamps, the
+# levers, the power-ups).
+func _enter_tree() -> void:
 	Stats.time = 0
 	Stats.deaths = 0
 	Stats.collected = 0
@@ -46,6 +47,8 @@ func _ready():
 	Stats.light2 = true
 	Stats.light3 = true
 	Stats.light4 = true
+
+func _ready():
 	checkPoint = player.global_position
 	Stats.connect("checkpoint", setCheckPoint)
 	# These come from inside a physics callback, where nothing may be added to the

@@ -27,9 +27,6 @@ func test_each_lever_turns_off_its_own_lamp_for_the_run() -> void:
 		await pull(number)
 		check_eq(Stats.collected, pulled as float, "area %d's lever is still pulled on coming back" % number)
 	await start()
-	await only([1])
-	# Once made anew: at the very start they are as the last run left them, a bug
-	# told of when this was written.
 	check_eq(lit(), LEVERS.keys(), "the next run has the four on")
 	await pull(6)
 	check_eq(Stats.collected, 1.0, "and with its levers to pull")
