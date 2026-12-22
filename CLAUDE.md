@@ -64,6 +64,12 @@ full release (saves, settings, translations), not new areas; the queue is in
   tile map's own tiles are invisible (its `modulate`) but still collide and give shade. A new area needs one, and
   has to be in `world.tscn` when a run starts. A tile that isn't solid has to be named in `land.gd`.
 - The pictures in `Art/ink/` come from `tools/ink_art.gd` (its header has the command), then `--import`.
+- The objects (N18): `tools/objects_art.gd` draws their sheets into `Art/objects/` (a row is a state, a column a
+  drawing), `drawn.gd` goes round them in physics ticks, `drawn.gdshader` says how bright they are in the dark and in
+  the light. What can be used is white with a black outline; walls are black with white lines. An eye is open while its
+  object is on: a lever not pulled, a platform that moves. Each scene's `Picture` only looks; z_index keeps them behind
+  the player, boxes in front. `spider_look.gd` follows `spider.gd`, `spider_remains.gd` is a dead one, `button_threads.gd`
+  the threads to what a button switched, `void.gdshader` the void. `tests/objects_test.gd` covers them.
 - `Scenes/hurt_fx.tscn` (in the player): all that shows on a hurt player, drawn in physics ticks from the player's signals
   and light; its numbers are at the top of the script. No lights in it. `tests/hurt_test.gd` covers it.
 - `Scenes/main_menu.tscn` is the main scene; `controls.gd` (root) is the Controls screen's script.

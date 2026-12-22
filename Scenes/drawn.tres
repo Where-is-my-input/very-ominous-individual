@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://Scenes/drawn.gdshader" id="1"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/dark = 0.44
+shader_parameter/above = 0.0
+shader_parameter/leans = false

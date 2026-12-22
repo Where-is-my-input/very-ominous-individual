@@ -1,7 +1,9 @@
-[gd_scene load_steps=7 format=3 uid="uid://x05m68a4ulwc"]
+[gd_scene format=3 uid="uid://x05m68a4ulwc"]
 
 [ext_resource type="Script" uid="uid://3vvfr58mpi4m" path="res://Scenes/dash_power_up.gd" id="1_burwy"]
-[ext_resource type="Texture2D" uid="uid://2iwwe281k5ac" path="res://Art/dashUpgrade.png" id="2_wbrmw"]
+[ext_resource type="Texture2D" path="res://Art/objects/dash.png" id="2_wbrmw"]
+[ext_resource type="Material" path="res://Scenes/drawn.tres" id="8_drawn"]
+[ext_resource type="Script" path="res://Scenes/drawn.gd" id="9_drawn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q1vwx"]
 size = Vector2(48, 48)
@@ -76,9 +78,15 @@ script = ExtResource("1_burwy")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 shape = SubResource("RectangleShape2D_q1vwx")
 
-[node name="Sprite2D" type="Sprite2D" parent="Area2D"]
-scale = Vector2(0.625, 0.625)
+[node name="Picture" type="Sprite2D" parent="Area2D"]
+z_index = -1
+texture_filter = 4
+material = ExtResource("8_drawn")
+scale = Vector2(0.333333, 0.333333)
 texture = ExtResource("2_wbrmw")
+hframes = 6
+script = ExtResource("9_drawn")
+drawings = 6
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

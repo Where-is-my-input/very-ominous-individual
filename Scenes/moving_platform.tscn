@@ -1,7 +1,15 @@
-[gd_scene load_steps=12 format=3 uid="uid://dxxq2yo4e43xb"]
+[gd_scene format=3 uid="uid://dxxq2yo4e43xb"]
 
 [ext_resource type="Script" uid="uid://rhxjf102hcro" path="res://Scenes/moving_platform.gd" id="1_i88qb"]
-[ext_resource type="Texture2D" uid="uid://coxdmiaw40x51" path="res://Art/platform.png" id="1_piovb"]
+[ext_resource type="Texture2D" path="res://Art/objects/platform.png" id="1_piovb"]
+[ext_resource type="Shader" path="res://Scenes/drawn.gdshader" id="3_drawn"]
+[ext_resource type="Script" path="res://Scenes/drawn.gd" id="4_drawn"]
+
+[sub_resource type="ShaderMaterial" id="Drawn"]
+shader = ExtResource("3_drawn")
+shader_parameter/dark = 0.44
+shader_parameter/above = 20.0
+shader_parameter/leans = true
 
 [sub_resource type="Curve2D" id="Curve2D_2qdis"]
 _data = {
@@ -92,9 +100,16 @@ occluder = SubResource("OccluderPolygon2D_atuhr")
 occluder_light_mask = 5
 metadata/_edit_lock_ = true
 
-[node name="Sprite2D" type="Sprite2D" parent="Path2D/AnimatableBody2D"]
-light_mask = 0
+[node name="Picture" type="Sprite2D" parent="Path2D/AnimatableBody2D"]
+z_index = -2
+texture_filter = 4
+material = SubResource("Drawn")
+position = Vector2(0, 6)
+scale = Vector2(0.333333, 0.333333)
 texture = ExtResource("1_piovb")
+hframes = 3
+vframes = 2
+script = ExtResource("4_drawn")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Path2D"]
 libraries = {

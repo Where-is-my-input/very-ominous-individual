@@ -3,8 +3,10 @@ extends Node2D
 
 @export var state = false
 var defaultState = state
+var isPressed := false
 @onready var lights = $lights
-@onready var animated_sprite_2d = $AnimatedSprite2D
+@onready var picture = $Picture
+@onready var threads = $Threads
 @onready var platforms = $platforms
 
 func _on_area_2d_body_entered(body):
@@ -18,10 +20,8 @@ func _on_area_2d_body_exited(body):
 		switchPlatforms()
 
 func switch():
-	if animated_sprite_2d.animation == "default":
-		animated_sprite_2d.animation = "pressed"
-	else:
-		animated_sprite_2d.animation = "default"
+	isPressed = !isPressed
+	picture.loop(picture.hframes if isPressed else 0, picture.drawings)
 	audio_stream_player_2d.play()
 	for i in lights.get_children():
 		i.switch()
@@ -29,3 +29,4 @@ func switch():
 func switchPlatforms():
 	for i in platforms.get_children():
 		i.switch()
+	threads.show_(lights.get_children(), platforms.get_children())

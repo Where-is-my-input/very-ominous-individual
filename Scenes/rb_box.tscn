@@ -1,7 +1,15 @@
-[gd_scene load_steps=6 format=3 uid="uid://ofd47r5v4lbt"]
+[gd_scene format=3 uid="uid://ofd47r5v4lbt"]
 
 [ext_resource type="Script" uid="uid://cgiwb0qia3tkl" path="res://Scenes/rb_box.gd" id="1_bbooj"]
-[ext_resource type="Texture2D" uid="uid://cylv42ib4c0k4" path="res://Art/box.png" id="1_pdh7i"]
+[ext_resource type="Texture2D" path="res://Art/objects/box.png" id="1_pdh7i"]
+[ext_resource type="Shader" path="res://Scenes/drawn.gdshader" id="3_drawn"]
+[ext_resource type="Script" path="res://Scenes/drawn.gd" id="4_drawn"]
+
+[sub_resource type="ShaderMaterial" id="Drawn"]
+shader = ExtResource("3_drawn")
+shader_parameter/dark = 0.44
+shader_parameter/above = 24.0
+shader_parameter/leans = false
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ht8ly"]
 size = Vector2(32, 32)
@@ -25,9 +33,14 @@ visibility_layer = 2
 occluder = SubResource("OccluderPolygon2D_6xlx8")
 occluder_light_mask = 3
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-scale = Vector2(0.457143, 0.457143)
+[node name="Picture" type="Sprite2D" parent="."]
+z_index = 1
+texture_filter = 4
+material = SubResource("Drawn")
+scale = Vector2(0.333333, 0.333333)
 texture = ExtResource("1_pdh7i")
+hframes = 3
+script = ExtResource("4_drawn")
 
 [node name="Area2D" type="Area2D" parent="."]
 

@@ -4,8 +4,7 @@ extends RefCounted
 ## same light (Light in light_bulb.tscn), stopped by the same occluders.
 ## tests/light_picture.tscn compares the two (see CLAUDE.md).
 
-# Groups, set in the scenes. LightWithShadow, next to Light, is hidden there and
-# lights nothing.
+# Groups, set in the scenes.
 const LAMPS := &"lamps" # Light, in light_bulb.tscn
 const SHADES := &"shades" # the occluders of lamps, boxes and platforms
 const WALLS := &"walls" # the tile maps
