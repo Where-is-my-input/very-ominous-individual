@@ -261,6 +261,20 @@ open in these notes are gathered in [QUESTIONS.md](../QUESTIONS.md).
     - **Try by hand:** in the browser, stand near area 6's button while the spider crosses it.
     - **Not verified:** other browsers, weaker PCs, a run on foot.
 
+### N29. A run isn't lost by accident in a browser
+
+- N29. **A run isn't lost by accident in a browser (S).** Added 22 December 2026, from a review of the code before release.
+  - Holding Ctrl (grab) and pressing W closes the browser's tab, and the run with it.
+  - Leaving the page for another window doesn't pause the game in a browser.
+  - **Done when:** neither happens.
+  - ✅ **Built (22 December 2026),** after the 1.0.0 builds were made: it comes with the next ones.
+    - In a browser, Ctrl grabs nothing, and Controls doesn't name it; C and KeyPad 1 still do. On Windows nothing changed. The page's
+      text no longer names Ctrl either.
+    - Losing the window pauses the run in a browser too. The builds before heard only what Windows says.
+    - **Tests:** `prompts`, `pause` and `pad_bindings` pass (22 tests), with both cases in them. Not the whole suite: the PC was busy.
+    - **Try by hand:** in a browser, during a run, click outside the game.
+    - **Not verified:** in a real browser. The page's own code was read: it does tell the game when it loses the keyboard.
+
 ## B. Small improvements
 
 ### N12. Leftover files out of the repo and the build

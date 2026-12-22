@@ -46,8 +46,10 @@ change raises the last. Docs-only and test-only changes don't bump.
 The queue at a glance, in its order.
 
 **Tier A**
+- N30 (S) - Esc in the browser's fullscreen pauses too (needs a run in real browsers)
 
 **Tier B**
+- N31 (S) - a Quit row in the Windows build (only if you offer that build)
 
 **Tier C**
 - N13 (M) - a UI that is easier to use and looks better (built; waiting for you to look at each screen)
@@ -91,6 +93,8 @@ goes on itch.io; N27 (1.0.0 and its page) last.
 
 **Added 22 December 2026, found by N26:** N28 (area 6 in the browser), in tier A, before 1.0.0.
 
+**Added 22 December 2026, from a review of the code:** N29 to N31, in tier A but for N31 in B.
+
 #### A. Top priority: performance, bugs and broken controls
 
 - N1. The whole game is playable on a controller. ✅ Built 21 December 2026
@@ -129,7 +133,21 @@ goes on itch.io; N27 (1.0.0 and its page) last.
 - N28. Area 6 runs smoothly in the browser. ✅ Built 22 December 2026
   ([notes](docs/roadmap-built.md#n28-area-6-runs-smoothly-in-the-browser)).
 
+- N29. A run isn't lost by accident in a browser. ✅ Built 22 December 2026
+  ([notes](docs/roadmap-built.md#n29-a-run-isnt-lost-by-accident-in-a-browser)).
+
+- <a id="n30"></a>N30. **Esc in the browser's fullscreen pauses too (S).** Added 22 December 2026, from the same review.
+  - Browsers keep that Esc to leave fullscreen, so the run probably goes on, in a smaller window, until a second Esc.
+  - First see it happen, in Chrome and in Firefox. Then: leaving fullscreen from outside the game opens the pause menu
+    (`followWindow()` in `settings.gd`).
+  - **Done when:** one Esc in fullscreen leaves the run paused, in both browsers.
+
 #### B. Small improvements
+
+- <a id="n31"></a>N31. **A Quit row in the Windows build (S).** Added 22 December 2026, from the same review.
+  - The game has no way to close itself: in fullscreen, a player with only a pad can't leave it.
+  - Only matters if you offer the Windows build ([your question](QUESTIONS.md), N27). Hidden in a browser; one new text in 11 languages.
+  - **Done when:** Quit closes the Windows game, with a pad too.
 
 - N8. Automated tests. ✅ Built 22 December 2026
   ([notes](docs/roadmap-built.md#n8-automated-tests)).
