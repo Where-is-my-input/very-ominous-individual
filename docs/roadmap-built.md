@@ -51,6 +51,29 @@ open in these notes are gathered in [QUESTIONS.md](../QUESTIONS.md).
     - **Not verified:** a full run on foot, the Web build.
     - **Try by hand:** cross between areas back and forth; nothing should look different.
 
+### N3. The same cooldowns and light damage on every monitor
+
+- N3. **The same cooldowns and light damage on every monitor (M).** Added 21 December
+  2026, from the survey.
+  - Jump cooldown (35), dash cooldown (100), light damage and healing all count rendered frames.
+    A full health bar under one lamp lasted 123 frames: about 2 s at 60 Hz, 0.85 s at 144 Hz.
+  - Move them to seconds or the physics tick, keeping the 60 Hz feel.
+  - **Done when:** the numbers are the same at 30, 60 and 144 frames a second.
+  - ✅ **Built (21 December 2026).** Cooldowns, the dash, light damage and healing take the same time
+    on every monitor: what a 60 Hz player has always had.
+    - **The numbers:** 0.58 s between jumps, 1.67 s between dashes, 1.67 s to die in the brightest
+      light or to heal. Under the first lamp, with real light: 4.18 s at 30 fps, 2.08 at 60 and
+      about 0.93 at 144 before; 2.07 to 2.10 s at all three now. One long frame costs at most 8
+      health.
+    - Dying refills the health bar and stops the fire sound at once.
+    - **Tests:** the same checks at a simulated 30, 60 and 144 fps, and one 1.5 s frame. All 58 of
+      the game's tests pass. A test from N1 that failed now and then is fixed. Built by an Opus
+      agent at high effort; no new module.
+    - **Not verified:** a real 144 Hz monitor, the Web build.
+    - **Try by hand:** stand in a light, dash and double jump on your usual monitor.
+    - **For you to decide:** on a fast monitor the light is now gentler and the cooldowns longer
+      than they were there. The rates are at the top of `player.gd`.
+
 ## B. Small improvements
 
 ## C. Bigger improvements

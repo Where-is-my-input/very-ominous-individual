@@ -45,8 +45,7 @@ change raises the last. Docs-only and test-only changes don't bump.
 The queue at a glance, in its order.
 
 **Tier A**
-- N3 (M) - the same cooldowns and light damage on every monitor (being built: Claude)
-- N4 (S) - a pause menu, so a run can be left
+- N4 (S) - a pause menu, so a run can be left (being built: Claude)
 - N5 (S) - the final time is right
 - N6 (S) - a second thing on a button doesn't undo it
 - N7 (M) - light detection costs less per frame
@@ -86,12 +85,8 @@ build). N15 (saving New Game+) is settled by it: yes.
 - N2. Walking between areas stops filling the log with physics errors. ✅ Built 21 December 2026
   ([notes](docs/roadmap-built.md#n2-walking-between-areas-stops-filling-the-log-with-physics-errors)).
 
-- <a id="n3"></a>N3. **The same cooldowns and light damage on every monitor (M).** Added 21 December
-  2026, from the survey.
-  - Jump cooldown (35), dash cooldown (100), light damage and healing all count rendered frames.
-    A full health bar under one lamp lasted 123 frames: about 2 s at 60 Hz, 0.85 s at 144 Hz.
-  - Move them to seconds or the physics tick, keeping the 60 Hz feel.
-  - **Done when:** the numbers are the same at 30, 60 and 144 frames a second.
+- N3. The same cooldowns and light damage on every monitor. ✅ Built 21 December 2026
+  ([notes](docs/roadmap-built.md#n3-the-same-cooldowns-and-light-damage-on-every-monitor)).
 
 - <a id="n4"></a>N4. **A pause menu, so a run can be left (S).** Added 21 December 2026, from the
   survey.
@@ -208,6 +203,8 @@ Bugs and gaps found while building something else, not fixed on the way.
   go: seen in area 1 near (3846, 146) (from N2).
 - Dying after the last checkpoint's area was freed may drop the player into nothing: returning to a
   checkpoint loads no area and moves no camera limits. Read in the code, not reproduced (from N2).
+- A spider hit or a dash takes health without telling the bar, which catches up a moment later (from
+  N3).
 - With the player outside the camera's limits, a dark spot reads as lit and burns (from N2; for N7).
 
 ## Later

@@ -22,6 +22,10 @@ taken in. So save, then say so.
     - **Your answer (21 December 2026):** move it to the pause menu
   - The stick always walks at full speed, like the keyboard: fine?
     - **Your answer (21 December 2026):** fine
+- [N3](docs/roadmap-built.md#n3-the-same-cooldowns-and-light-damage-on-every-monitor) (the same
+  timing on every monitor). One choice:
+  - It keeps the 60 Hz feel, about 2 s under a lamp. If you made the game on a faster monitor,
+    light is now gentler and cooldowns longer than you remember: fine, or faster?
 - [N6](ROADMAP.md#n6) (buttons flip once per body). Is any puzzle meant to use that, or is it a
   bug to fix?
   - **Your answer (21 December 2026):** clarify the question
