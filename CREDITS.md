@@ -42,6 +42,8 @@ of the same names. None of these is used.
 | `Art/dashUpgrade.png`, `jumppowerup.png` (not used any more: N18) | the box looks like the same pack's; the symbols look drawn for this game | Kenney; Ikkisoad? | the same | CC0 for Kenney's part (listing) | black and white, symbols added |
 | `Art/spider/spider1.png` to `spider3.png` (not used any more: N18 drew a new one, after them) | Platformer Bugs from Last Escape | Stephen Challener (Redshrike) and Poss (death animations) | [OpenGameArt](https://opengameart.org/content/platformer-bugs-from-last-escape) | CC BY 3.0, the one this game uses; CC BY-SA 3.0 and OGA-BY 3.0 also offered (listing) | black and white, cut into frames |
 
+The Credits screen goes on naming the authors of the spiders: the new one (`tools/objects_art.gd`) is drawn after theirs.
+
 `Art/tileset/tiles_spritesheet.png` is the coloured sheet the black and white ones come from. It is
 not used.
 
@@ -72,6 +74,11 @@ The Credits screen says "Code and some art: Ikkisoad", without saying which art.
 The main character herself is drawn as the game runs, by `Scenes/figure_drawing.gd`, traced over the first
 `Art/Player.png`: no files.
 
+`tools/ui_art.gd` draws these, the same every time (N13): the menus and what shows in play. No outside art or font.
+
+- `Art/ui/swash.png` (under the row in use), `panel.png`, `key.png`, `line.png`, `bar.png` (the scroll bar),
+  `gauge.png` (the health), `switch.png` and `symbols.png` (all used).
+
 `tools/objects_art.gd` draws these, the same way (N18). The spider is a new drawing of the same creature as
 Redshrike's, which it takes the place of: a round body in rings, four pale dots, small legs.
 
@@ -85,8 +92,8 @@ The flames, smoke and strokes on a hurt player are drawn as the game runs, by `S
 ## Godot Wild Jam
 
 `Art/GWJ/69-All-Cards.png` (a red cross was drawn over one card), `69-Void.png` and
-`GWJ-Full-Logo-tag-4k.png` belong to [Godot Wild Jam](https://godotwildjam.com/). The main menu uses
-them until N13 takes them out. Licence: **not verified**. The jam's
+`GWJ-Full-Logo-tag-4k.png` belong to [Godot Wild Jam](https://godotwildjam.com/). **Not used** since N13, and out of
+the build; the Credits screen names the jam. Licence: **not verified**. The jam's
 [branding page](https://godotwildjam.com/branding/) says how its logo should look, but states no
 licence, and neither it nor the [jam's page](https://itch.io/jam/godot-wild-jam-69) gives terms for
 the cards.
@@ -116,7 +123,7 @@ the cards.
   choices for the spiders, and the game doesn't use it.
 - **Credit lines the authors ask for:** the Blender Foundation, "(c) copyright Blender Foundation |
   apricot.blender.org"; the spiders' page, a link back to opengameart.org. Both are on the screen.
-- **Still missing for the release (N13 or N17):** the notices of the third-party parts inside Godot
+- **Still missing for the release (N17):** the notices of the third-party parts inside Godot
   (`Engine.get_copyright_info()`, `Engine.get_license_info()`), Open Sans among them, and the full
   text of Godot's own licence (`Engine.get_license_text()`). The screen has Godot's copyright lines
   and the link. This file should ship next to the game: it holds the links and the changes made.

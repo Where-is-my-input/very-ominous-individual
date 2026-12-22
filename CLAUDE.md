@@ -24,7 +24,8 @@ full release (saves, settings, translations), not new areas; the queue is in
 
 - `stats.gd` (autoload `Stats`): run state, what is kept of it, and every global signal.
 - `prompts.gd` (autoload `Prompts`): the device used last (keyboard or pad) and the names of its
-  buttons, read from the Input Map. Text that names a button asks it and listens to `changed`.
+  buttons, read from the Input Map (`list(action)`). `Scenes/key_line.gd` draws a sentence with them as keys;
+  what shows one listens to `changed`.
 - The bindings, keyboard and pad, are in the Input Map (`project.godot`). A stick counts as a d-pad
   (`player.gd`): never a fraction of the speed. Esc and Start are `pause`; the pad's Y and Back are free.
 - `settings.gd` (autoload `Settings`, on `wimi_settings`): music and effects volume and fullscreen, saved at
@@ -72,6 +73,13 @@ full release (saves, settings, translations), not new areas; the queue is in
   the threads to what a button switched, `void.gdshader` the void. `tests/objects_test.gd` covers them.
 - `Scenes/hurt_fx.tscn` (in the player): all that shows on a hurt player, drawn in physics ticks from the player's signals
   and light; its numbers are at the top of the script. No lights in it. `tests/hurt_test.gd` covers it.
+- The UI (N13): `Default.tres` is the look of every control (variations: `Heading`, `Quiet`, `Key`, `Notice`, `LitButton`).
+  `Scenes/ink_*.gd` draw in chalk with the pictures of `Art/ui/`, made by `tools/ui_art.gd` (its header has the
+  command, then `--import`): `ink_focus` the stroke under the row in use (first child of a menu; the mouse moves the
+  focus too), `ink_slider`, `ink_switch`, `ink_gauge` (health), `ink_symbol` (jump, dash and the other symbols).
+  `Scenes/ctrl_ui.tscn` is the bars, `Scenes/hud.tscn` the timer and the notices.
+  `Scenes/menu_scene.tscn` is the scene behind the main menu, Settings, Controls, Credits and the ending; its `picture` is the character.
+  Texts sit in containers with room for 40% more: `tests/screens_test.gd` checks it, on every screen.
 - `Scenes/main_menu.tscn` is the main scene; `controls.gd` (root) is the Controls screen's script.
 - `Scenes/debug_room.tscn`: a test room, not reachable from the menu.
 - `config/version` in `project.godot`: when it goes up is in ROADMAP.md.
@@ -89,7 +97,7 @@ full release (saves, settings, translations), not new areas; the queue is in
 
 `tests/*_test.gd`, run by `wimi_test`. They cover playing on a controller (N1), crossing between
 areas (N2), timing (N3), the pause menu (N4), the light (N7), the settings (N14), New Game+ kept (N15),
-the look and the liquid fog (N18), the main character's animations (N22) and that a jump, a dash and a run stay as
+the look and the liquid fog (N18), the screens and bars (N13), the main character's animations (N22) and that a jump, a dash and a run stay as
 long, hanging on walls and returning to a checkpoint (N19), what the build ships (N12: a file nothing loads
 goes in `exclude_filter`, in `export_presets.cfg`), and the game itself (N8): the levers and the way to the
 void, floor buttons with one thing on them (two wait for N6), moving platforms, power-ups, spiders and

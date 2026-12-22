@@ -1,15 +1,27 @@
-[gd_scene load_steps=9 format=3 uid="uid://ciovatly52v81"]
+[gd_scene format=3 uid="uid://ciovatly52v81"]
 
 [ext_resource type="Script" uid="uid://bt6nglepp30wg" path="res://Scenes/main_menu.gd" id="1_x5788"]
-[ext_resource type="Texture2D" uid="uid://34skb887xd71" path="res://Art/GWJ/GWJ-Full-Logo-tag-4k.png" id="2_qilxn"]
-[ext_resource type="Texture2D" uid="uid://d4g1gikk0oixv" path="res://Art/GWJ/69-Void.png" id="3_lklog"]
-[ext_resource type="Texture2D" uid="uid://dohu0lqfgieqk" path="res://Art/GWJ/69-All-Cards.png" id="4_tboj6"]
 [ext_resource type="Texture2D" path="res://Art/figureGameOver.png" id="5_wymxu"]
 [ext_resource type="Texture2D" uid="uid://bsj0d8qnks6fu" path="res://Art/title.png" id="6_frn6b"]
 [ext_resource type="Script" path="res://addons/wimi_ui/wimi_menu_stack.gd" id="7_stack"]
 [ext_resource type="PackedScene" path="res://Scenes/settings_rows.tscn" id="8_settings"]
+[ext_resource type="PackedScene" path="res://Scenes/menu_scene.tscn" id="9_scene"]
+[ext_resource type="Script" path="res://Scenes/ink_focus.gd" id="10_focus"]
+[ext_resource type="Script" path="res://Scenes/ink_switch.gd" id="11_switch"]
+[ext_resource type="Shader" path="res://Scenes/title.gdshader" id="12_title"]
+[ext_resource type="PackedScene" path="res://Scenes/heading.tscn" id="13_heading"]
+
+[sub_resource type="AtlasTexture" id="Title"]
+atlas = ExtResource("6_frn6b")
+region = Rect2(39, 194, 904, 496)
+
+[sub_resource type="ShaderMaterial" id="Readable"]
+shader = ExtResource("12_title")
 
 [node name="Node" type="Node"]
+
+[node name="MenuScene" parent="." instance=ExtResource("9_scene")]
+picture = ExtResource("5_wymxu")
 
 [node name="MainMenu" type="MarginContainer" parent="."]
 anchors_preset = 15
@@ -17,126 +29,108 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = -745
+mouse_filter = 2
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 24
 script = ExtResource("1_x5788")
 
-[node name="CenterContainer" type="CenterContainer" parent="MainMenu"]
+[node name="Focus" type="Control" parent="MainMenu"]
 layout_mode = 2
+script = ExtResource("10_focus")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MainMenu/CenterContainer"]
+[node name="Column" type="VBoxContainer" parent="MainMenu"]
 layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 26
+alignment = 1
 
-[node name="StartGame" type="Button" parent="MainMenu/CenterContainer/VBoxContainer"]
+[node name="Title" type="TextureRect" parent="MainMenu/Column"]
+material = SubResource("Readable")
+custom_minimum_size = Vector2(448, 246)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+texture = SubResource("Title")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Rows" type="VBoxContainer" parent="MainMenu/Column"]
+custom_minimum_size = Vector2(330, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 5
+
+[node name="StartGame" type="Button" parent="MainMenu/Column/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Start Game"
+alignment = 0
 
-[node name="Credits" type="Button" parent="MainMenu/CenterContainer/VBoxContainer"]
-unique_name_in_owner = true
-layout_mode = 2
-text = "Credits"
-
-[node name="Controls" type="Button" parent="MainMenu/CenterContainer/VBoxContainer"]
+[node name="Controls" type="Button" parent="MainMenu/Column/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Controls"
+alignment = 0
 
-[node name="Settings" type="Button" parent="MainMenu/CenterContainer/VBoxContainer"]
+[node name="Settings" type="Button" parent="MainMenu/Column/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Settings"
+alignment = 0
 
-[node name="CheckButton" type="CheckButton" parent="MainMenu/CenterContainer/VBoxContainer"]
+[node name="Timer" type="CheckButton" parent="MainMenu/Column/Rows"]
+unique_name_in_owner = true
 layout_mode = 2
 text = "In Game Timer"
+script = ExtResource("11_switch")
 
-[node name="TextureRect" type="TextureRect" parent="."]
-offset_left = 504.0
-offset_top = -80.0
-offset_right = 4504.0
-offset_bottom = 2170.0
-scale = Vector2(0.202798, 0.202798)
-texture = ExtResource("2_qilxn")
+[node name="Credits" type="Button" parent="MainMenu/Column/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Credits"
+alignment = 0
 
-[node name="TextureRect2" type="TextureRect" parent="."]
-offset_left = 688.0
-offset_top = 288.0
-offset_right = 3388.0
-offset_bottom = 1058.0
-scale = Vector2(0.165244, 0.165244)
-texture = ExtResource("3_lklog")
-
-[node name="TextureRect3" type="TextureRect" parent="."]
-offset_left = 688.0
-offset_top = 424.0
-offset_right = 2922.0
-offset_bottom = 1433.0
-scale = Vector2(0.199603, 0.199603)
-texture = ExtResource("4_tboj6")
-
-[node name="TextureRect4" type="TextureRect" parent="."]
-modulate = Color(1, 1, 1, 0.294118)
-z_index = -3
-offset_left = -16.0
-offset_top = -208.0
-offset_right = 984.0
-offset_bottom = 792.0
-scale = Vector2(1.1858, 1.1858)
-mouse_filter = 2
-texture = ExtResource("5_wymxu")
-
-[node name="TextureRect5" type="TextureRect" parent="."]
-modulate = Color(1, 1, 1, 0.294118)
-z_index = -3
-offset_left = 40.0
-offset_top = -256.0
-offset_right = 1040.0
-offset_bottom = 744.0
-scale = Vector2(0.377205, 0.377205)
-pivot_offset = Vector2(474.382, 356.558)
-mouse_filter = 2
-texture = ExtResource("6_frn6b")
-
-[node name="SettingsPage" type="CanvasLayer" parent="."]
+[node name="SettingsPage" type="MarginContainer" parent="."]
 unique_name_in_owner = true
 visible = false
-
-[node name="Black" type="ColorRect" parent="SettingsPage"]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 1)
-
-[node name="CenterContainer" type="CenterContainer" parent="SettingsPage"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 40
 
-[node name="VBoxContainer" type="VBoxContainer" parent="SettingsPage/CenterContainer"]
+[node name="Focus" type="Control" parent="SettingsPage"]
 layout_mode = 2
+script = ExtResource("10_focus")
 
-[node name="Label" type="Label" parent="SettingsPage/CenterContainer/VBoxContainer"]
+[node name="Column" type="VBoxContainer" parent="SettingsPage"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 34
+
+[node name="Heading" parent="SettingsPage/Column" instance=ExtResource("13_heading")]
 layout_mode = 2
 text = "Settings"
-horizontal_alignment = 1
 
-[node name="Screens" type="Container" parent="SettingsPage/CenterContainer/VBoxContainer"]
+[node name="Screens" type="Container" parent="SettingsPage/Column"]
 unique_name_in_owner = true
 layout_mode = 2
 script = ExtResource("7_stack")
 
-[node name="SettingsRows" parent="SettingsPage/CenterContainer/VBoxContainer/Screens" instance=ExtResource("8_settings")]
+[node name="SettingsRows" parent="SettingsPage/Column/Screens" instance=ExtResource("8_settings")]
 unique_name_in_owner = true
 layout_mode = 2
 
-[connection signal="pressed" from="MainMenu/CenterContainer/VBoxContainer/StartGame" to="MainMenu" method="_on_start_game_pressed"]
-[connection signal="pressed" from="MainMenu/CenterContainer/VBoxContainer/Credits" to="MainMenu" method="_on_credits_pressed"]
-[connection signal="pressed" from="MainMenu/CenterContainer/VBoxContainer/Controls" to="MainMenu" method="_on_controls_pressed"]
-[connection signal="toggled" from="MainMenu/CenterContainer/VBoxContainer/CheckButton" to="MainMenu" method="_on_check_button_toggled"]
-[connection signal="pressed" from="MainMenu/CenterContainer/VBoxContainer/Settings" to="MainMenu" method="_on_settings_pressed"]
-[connection signal="back_requested" from="SettingsPage/CenterContainer/VBoxContainer/Screens/SettingsRows" to="MainMenu" method="_on_settings_back"]
+[connection signal="pressed" from="MainMenu/Column/Rows/StartGame" to="MainMenu" method="_on_start_game_pressed"]
+[connection signal="pressed" from="MainMenu/Column/Rows/Controls" to="MainMenu" method="_on_controls_pressed"]
+[connection signal="pressed" from="MainMenu/Column/Rows/Settings" to="MainMenu" method="_on_settings_pressed"]
+[connection signal="toggled" from="MainMenu/Column/Rows/Timer" to="MainMenu" method="_on_timer_toggled"]
+[connection signal="pressed" from="MainMenu/Column/Rows/Credits" to="MainMenu" method="_on_credits_pressed"]
+[connection signal="back_requested" from="SettingsPage/Column/Screens/SettingsRows" to="MainMenu" method="_on_settings_back"]

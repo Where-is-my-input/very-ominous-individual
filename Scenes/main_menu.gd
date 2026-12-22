@@ -1,40 +1,47 @@
-extends MarginContainer
-@onready var start_game = %StartGame
-@onready var credits = %Credits
-@onready var check_button = $CenterContainer/VBoxContainer/CheckButton
-@onready var texture_rect_4 = $"../TextureRect4"
-@onready var settingsPage: CanvasLayer = %SettingsPage
+extends Control
 
-func _ready():
-	check_button.visible = false
-	texture_rect_4.visible = false
-	if Stats.newGame > 0:
-		check_button.visible = true
-		check_button.set_pressed_no_signal(Stats.showTimer)
-		texture_rect_4.visible = true
-		#texture_rect_4.modulate = Color(1,1,1, Stats.newGame * 0.1)
-	RenderingServer.set_default_clear_color(Color.BLACK)
+const MenuScene := preload("res://Scenes/menu_scene.gd")
+const FADE := 0.25 # seconds; a press works from the first
+const VEIL := 0.75 # over what is behind the settings
+
+@onready var behind: MenuScene = $"../MenuScene"
+@onready var start_game: Button = %StartGame
+@onready var timer: BaseButton = %Timer
+@onready var settingsPage: Control = %SettingsPage
+
+func _ready() -> void:
+	timer.visible = Stats.newGame > 0
+	timer.set_pressed_no_signal(Stats.showTimer)
+	behind.isPictureShown = Stats.newGame > 0
 	start_game.grab_focus()
+	fadeIn(self)
 
-func _on_start_game_pressed():
+static func fadeIn(page: Control) -> void:
+	page.create_tween().tween_property(page, "modulate:a", 1.0, FADE).from(0.0)
+
+func _on_start_game_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/world.tscn")
 
-func _on_credits_pressed():
+func _on_credits_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/credits.tscn")
 
-
-func _on_check_button_toggled(toggled_on):
+func _on_timer_toggled(toggled_on: bool) -> void:
 	Stats.showTimer = toggled_on
 	Stats.saveProgress()
 
-
-func _on_controls_pressed():
+func _on_controls_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/controls.tscn")
 
 func _on_settings_pressed() -> void:
-	settingsPage.visible = true
+	turnTo(settingsPage, self, VEIL)
 	(%Screens as WimiMenuStack).reset(%SettingsRows as WimiMenuScreen)
 
 func _on_settings_back() -> void:
-	settingsPage.visible = false
+	turnTo(self, settingsPage, 0.0)
 	(%Settings as Button).grab_focus()
+
+func turnTo(page: Control, from: Control, veil: float) -> void:
+	from.visible = false
+	page.visible = true
+	behind.veil = veil
+	fadeIn(page)

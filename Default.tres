@@ -1,24 +1,134 @@
-[gd_resource type="Theme" load_steps=5 format=3 uid="uid://cajmnfybbu4g7"]
+[gd_resource type="Theme" format=3 uid="uid://cajmnfybbu4g7"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u48ut"]
+[ext_resource type="Script" path="res://Scenes/ink_box.gd" id="1_box"]
+[ext_resource type="Texture2D" path="res://Art/ui/panel.png" id="2_panel"]
+[ext_resource type="Texture2D" path="res://Art/ui/key.png" id="3_key"]
+[ext_resource type="Texture2D" path="res://Art/ui/bar.png" id="4_bar"]
+[ext_resource type="Texture2D" path="res://Art/ui/symbols.png" id="5_symbols"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xbxlu"]
-bg_color = Color(0.991164, 0.991164, 0.991164, 1)
+[sub_resource type="StyleBoxEmpty" id="Row"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 6.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bffw7"]
-bg_color = Color(0, 0, 0, 1)
-border_color = Color(0.8, 0.8, 0.8, 0)
+[sub_resource type="StyleBoxEmpty" id="Nothing"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_00ygm"]
-bg_color = Color(0.920995, 0.920995, 0.920995, 1)
+[sub_resource type="AtlasTexture" id="SwitchRoom"]
+atlas = ExtResource("5_symbols")
+region = Rect2(0, 0, 1, 1)
+margin = Rect2(0, 0, 63, 31)
+
+[sub_resource type="StyleBox" id="Key"]
+script = ExtResource("1_box")
+picture = ExtResource("3_key")
+corner = 30.0
+content_margin_left = 13.0
+content_margin_top = 5.0
+content_margin_right = 13.0
+content_margin_bottom = 7.0
+
+[sub_resource type="StyleBox" id="Panel"]
+script = ExtResource("1_box")
+picture = ExtResource("2_panel")
+corner = 44.0
+content_margin_left = 40.0
+content_margin_top = 26.0
+content_margin_right = 40.0
+content_margin_bottom = 30.0
+
+[sub_resource type="StyleBox" id="Notice"]
+script = ExtResource("1_box")
+picture = ExtResource("2_panel")
+corner = 44.0
+content_margin_left = 24.0
+content_margin_top = 14.0
+content_margin_right = 26.0
+content_margin_bottom = 16.0
+
+[sub_resource type="StyleBox" id="Bar"]
+script = ExtResource("1_box")
+picture = ExtResource("4_bar")
+corner = 12.0
+tone = Color(0.6, 0.6, 0.6, 1)
+content_margin_left = 6.0
+content_margin_right = 6.0
+
+[sub_resource type="StyleBox" id="BarInUse"]
+script = ExtResource("1_box")
+picture = ExtResource("4_bar")
+corner = 12.0
+content_margin_left = 6.0
+content_margin_right = 6.0
+
+[sub_resource type="StyleBoxLine" id="BarWay"]
+color = Color(0.3, 0.3, 0.3, 1)
+vertical = true
+content_margin_left = 6.0
+content_margin_right = 6.0
 
 [resource]
-Button/colors/font_color = Color(0, 0, 0, 1)
-Button/colors/font_focus_color = Color(0, 0, 0, 1)
-Button/colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
-Button/colors/font_pressed_color = Color(0, 0, 0, 1)
-Button/styles/normal = SubResource("StyleBoxFlat_u48ut")
-CheckButton/styles/focus = SubResource("StyleBoxFlat_xbxlu")
-Label/font_sizes/font_size = 50
-ProgressBar/styles/background = SubResource("StyleBoxFlat_bffw7")
-ProgressBar/styles/fill = SubResource("StyleBoxFlat_00ygm")
+default_font_size = 22
+Button/colors/font_color = Color(0.8, 0.8, 0.8, 1)
+Button/colors/font_disabled_color = Color(0.4, 0.4, 0.4, 1)
+Button/colors/font_focus_color = Color(0.8, 0.8, 0.8, 1)
+Button/colors/font_hover_color = Color(0.8, 0.8, 0.8, 1)
+Button/colors/font_hover_pressed_color = Color(0.8, 0.8, 0.8, 1)
+Button/colors/font_pressed_color = Color(0.8, 0.8, 0.8, 1)
+Button/font_sizes/font_size = 27
+Button/styles/disabled = SubResource("Row")
+Button/styles/focus = SubResource("Nothing")
+Button/styles/hover = SubResource("Row")
+Button/styles/hover_pressed = SubResource("Row")
+Button/styles/normal = SubResource("Row")
+Button/styles/pressed = SubResource("Row")
+CheckButton/colors/font_color = Color(0.8, 0.8, 0.8, 1)
+CheckButton/colors/font_disabled_color = Color(0.4, 0.4, 0.4, 1)
+CheckButton/colors/font_focus_color = Color(0.8, 0.8, 0.8, 1)
+CheckButton/colors/font_hover_color = Color(0.8, 0.8, 0.8, 1)
+CheckButton/colors/font_hover_pressed_color = Color(0.8, 0.8, 0.8, 1)
+CheckButton/colors/font_pressed_color = Color(0.8, 0.8, 0.8, 1)
+CheckButton/constants/h_separation = 14
+CheckButton/font_sizes/font_size = 27
+CheckButton/icons/checked = SubResource("SwitchRoom")
+CheckButton/icons/checked_disabled = SubResource("SwitchRoom")
+CheckButton/icons/unchecked = SubResource("SwitchRoom")
+CheckButton/icons/unchecked_disabled = SubResource("SwitchRoom")
+CheckButton/styles/disabled = SubResource("Row")
+CheckButton/styles/focus = SubResource("Nothing")
+CheckButton/styles/hover = SubResource("Row")
+CheckButton/styles/hover_pressed = SubResource("Row")
+CheckButton/styles/normal = SubResource("Row")
+CheckButton/styles/pressed = SubResource("Row")
+Heading/base_type = &"Label"
+Heading/colors/font_color = Color(1, 1, 1, 1)
+Heading/font_sizes/font_size = 44
+Key/base_type = &"Label"
+Key/colors/font_color = Color(1, 1, 1, 1)
+Key/font_sizes/font_size = 21
+Key/styles/normal = SubResource("Key")
+Label/colors/font_color = Color(0.9, 0.9, 0.9, 1)
+Label/font_sizes/font_size = 22
+LitButton/base_type = &"Button"
+LitButton/colors/font_color = Color(0.03, 0.03, 0.03, 1)
+LitButton/colors/font_focus_color = Color(0.03, 0.03, 0.03, 1)
+LitButton/colors/font_hover_color = Color(0.03, 0.03, 0.03, 1)
+LitButton/colors/font_hover_pressed_color = Color(0.03, 0.03, 0.03, 1)
+LitButton/colors/font_pressed_color = Color(0.03, 0.03, 0.03, 1)
+LitCheckButton/base_type = &"CheckButton"
+LitCheckButton/colors/font_color = Color(0.03, 0.03, 0.03, 1)
+LitCheckButton/colors/font_focus_color = Color(0.03, 0.03, 0.03, 1)
+LitCheckButton/colors/font_hover_color = Color(0.03, 0.03, 0.03, 1)
+LitCheckButton/colors/font_hover_pressed_color = Color(0.03, 0.03, 0.03, 1)
+LitCheckButton/colors/font_pressed_color = Color(0.03, 0.03, 0.03, 1)
+Notice/base_type = &"PanelContainer"
+Notice/styles/panel = SubResource("Notice")
+PanelContainer/styles/panel = SubResource("Panel")
+Quiet/base_type = &"Label"
+Quiet/colors/font_color = Color(0.62, 0.62, 0.62, 1)
+Quiet/font_sizes/font_size = 19
+VScrollBar/styles/grabber = SubResource("Bar")
+VScrollBar/styles/grabber_highlight = SubResource("BarInUse")
+VScrollBar/styles/grabber_pressed = SubResource("BarInUse")
+VScrollBar/styles/scroll = SubResource("BarWay")
+VScrollBar/styles/scroll_focus = SubResource("BarWay")

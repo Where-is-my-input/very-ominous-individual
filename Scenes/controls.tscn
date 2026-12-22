@@ -1,112 +1,160 @@
-[gd_scene load_steps=3 format=3 uid="uid://bg267e7mw458p"]
+[gd_scene format=3 uid="uid://bg267e7mw458p"]
 
 [ext_resource type="Script" uid="uid://d3ka8wh2ye2jf" path="res://controls.gd" id="1_b5omt"]
 [ext_resource type="Texture2D" path="res://Art/figureGameOver.png" id="2_tyxyp"]
+[ext_resource type="PackedScene" path="res://Scenes/menu_scene.tscn" id="3_scene"]
+[ext_resource type="Script" path="res://Scenes/ink_focus.gd" id="4_focus"]
+[ext_resource type="PackedScene" path="res://Scenes/heading.tscn" id="5_heading"]
+[ext_resource type="Script" path="res://Scenes/ink_symbol.gd" id="6_symbol"]
+[ext_resource type="Script" path="res://Scenes/key_line.gd" id="7_keys"]
 
 [node name="controls" type="Node"]
 script = ExtResource("1_b5omt")
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
+[node name="MenuScene" parent="." instance=ExtResource("3_scene")]
+picture = ExtResource("2_tyxyp")
+veil = 0.75
+
+[node name="Page" type="MarginContainer" parent="."]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 40
 
-[node name="CenterContainer" type="CenterContainer" parent="MarginContainer"]
+[node name="Focus" type="Control" parent="Page"]
 layout_mode = 2
+script = ExtResource("4_focus")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/CenterContainer"]
+[node name="Column" type="VBoxContainer" parent="Page"]
 layout_mode = 2
-alignment = 1
+size_flags_horizontal = 0
+theme_override_constants/separation = 34
 
-[node name="Label" type="Label" parent="MarginContainer/CenterContainer/VBoxContainer"]
+[node name="Heading" parent="Page/Column" instance=ExtResource("5_heading")]
 layout_mode = 2
 text = "Controls"
-horizontal_alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/CenterContainer/VBoxContainer"]
+[node name="List" type="GridContainer" parent="Page/Column"]
 layout_mode = 2
-alignment = 1
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 14
+columns = 3
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/CenterContainer/VBoxContainer/HBoxContainer"]
+[node name="MoveSymbol" type="Range" parent="Page/Column/List"]
+custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
-alignment = 1
+value = 100.0
+script = ExtResource("6_symbol")
+symbol = 4
 
-[node name="Label" type="Label" parent="MarginContainer/CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer"]
+[node name="MoveName" type="Label" parent="Page/Column/List"]
 layout_mode = 2
-text = "Movement:"
-horizontal_alignment = 1
-vertical_alignment = 1
+theme_override_font_sizes/font_size = 26
+text = "Movement"
 
-[node name="Label2" type="Label" parent="MarginContainer/CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer"]
+[node name="Move" type="HFlowContainer" parent="Page/Column/List"]
+unique_name_in_owner = true
 layout_mode = 2
-text = "Jump:"
-horizontal_alignment = 1
-vertical_alignment = 1
+size_flags_vertical = 4
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 6
+script = ExtResource("7_keys")
+widest = 420.0
 
-[node name="Label3" type="Label" parent="MarginContainer/CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer"]
+[node name="JumpSymbol" type="Range" parent="Page/Column/List"]
+custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
-text = "Dash:"
-horizontal_alignment = 1
-vertical_alignment = 1
+value = 100.0
+script = ExtResource("6_symbol")
+symbol = 2
 
-[node name="Label4" type="Label" parent="MarginContainer/CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer"]
+[node name="JumpName" type="Label" parent="Page/Column/List"]
 layout_mode = 2
-text = "Grab/Interact:"
-horizontal_alignment = 1
-vertical_alignment = 1
+theme_override_font_sizes/font_size = 26
+text = "Jump"
 
-[node name="Label6" type="Label" parent="MarginContainer/CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer"]
+[node name="Jump" type="HFlowContainer" parent="Page/Column/List"]
+unique_name_in_owner = true
 layout_mode = 2
-text = "Pause:"
-horizontal_alignment = 1
-vertical_alignment = 1
+size_flags_vertical = 4
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 6
+script = ExtResource("7_keys")
+widest = 420.0
 
-[node name="Label" type="Label" parent="MarginContainer/CenterContainer/VBoxContainer/HBoxContainer"]
-visible = false
+[node name="DashSymbol" type="Range" parent="Page/Column/List"]
+custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
-text = "|"
+value = 100.0
+script = ExtResource("6_symbol")
+symbol = 3
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/CenterContainer/VBoxContainer/HBoxContainer"]
+[node name="DashName" type="Label" parent="Page/Column/List"]
 layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Dash"
 
-[node name="Label" type="Label" parent="MarginContainer/CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer2"]
+[node name="Dash" type="HFlowContainer" parent="Page/Column/List"]
+unique_name_in_owner = true
 layout_mode = 2
-text = "WASD / Arrow Keys"
+size_flags_vertical = 4
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 6
+script = ExtResource("7_keys")
+widest = 420.0
 
-[node name="Label2" type="Label" parent="MarginContainer/CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer2"]
+[node name="GrabSymbol" type="Range" parent="Page/Column/List"]
+custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
-text = "Space / Enter / Z"
+value = 100.0
+script = ExtResource("6_symbol")
+symbol = 5
 
-[node name="Label3" type="Label" parent="MarginContainer/CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer2"]
+[node name="GrabName" type="Label" parent="Page/Column/List"]
 layout_mode = 2
-text = "X / KeyPad 4 / Shift"
+theme_override_font_sizes/font_size = 26
+text = "Grab/Interact"
 
-[node name="Label4" type="Label" parent="MarginContainer/CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer2"]
+[node name="Grab" type="HFlowContainer" parent="Page/Column/List"]
+unique_name_in_owner = true
 layout_mode = 2
-text = "C / KeyPad 1 / Ctrl"
+size_flags_vertical = 4
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 6
+script = ExtResource("7_keys")
+widest = 420.0
 
-[node name="Label6" type="Label" parent="MarginContainer/CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer2"]
+[node name="PauseSymbol" type="Range" parent="Page/Column/List"]
+custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
-text = "Escape"
+value = 100.0
+script = ExtResource("6_symbol")
+symbol = 6
 
-[node name="TextureRect" type="TextureRect" parent="."]
-modulate = Color(1, 1, 1, 0.294118)
-z_index = -3
-offset_left = -184.0
-offset_top = -528.0
-offset_right = 816.0
-offset_bottom = 472.0
-scale = Vector2(2.36777, 2.3217)
-mouse_filter = 2
-texture = ExtResource("2_tyxyp")
+[node name="PauseName" type="Label" parent="Page/Column/List"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Pause"
 
-[node name="Button" type="Button" parent="."]
-offset_left = 8.0
-offset_top = 592.0
-offset_right = 96.0
-offset_bottom = 632.0
+[node name="Pause" type="HFlowContainer" parent="Page/Column/List"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 6
+script = ExtResource("7_keys")
+widest = 420.0
+
+[node name="Back" type="Button" parent="Page/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
 text = "Main Menu"
 
-[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Page/Column/Back" to="." method="_on_button_pressed"]

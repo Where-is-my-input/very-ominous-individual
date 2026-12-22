@@ -34,6 +34,6 @@ func test_the_in_game_timer_shows_the_same() -> void:
 	for time: float in SHOWN:
 		stopAt(time)
 		hud.updateTimer()
-		var shown: String = hud.hours.text + hud.minutes.text + hud.seconds.text + hud.miliseconds.text
+		var shown: String = hud.timer.text
 		check_eq(shown, SHOWN[time], "%.3f s" % time)
 	hud.free()
