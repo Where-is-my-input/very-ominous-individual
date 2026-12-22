@@ -236,7 +236,9 @@ open in these notes are gathered in [QUESTIONS.md](../QUESTIONS.md).
       0.31 s, behind the black. From the page to the menu, a first visit takes 5.1 to 5.6 s (7.1 to 9.5 before); a
       later one 2.2 to 2.5 s (2.0 before). Later starts take 0.8 s with the fades (0.4 before).
     - She starts standing on the floor, not 77 px above it.
-    - **Tests:** nine new ones; all 225 pass, and the light that burns is still the light on screen. Both check builds
+    - **Tests:** nine new ones, and the light that burns is still the light on screen. It landed with two of N24's tests
+      failing: they looked for code that this item had moved. The tests were put right just after; the game had no fault.
+      Both check builds
       play from the menu to the ending. Built by an Opus agent at high effort, with `wimi_scene` 1.4.0 installed.
     - **Try by hand:** in a private window, Start Game and mash jump and Esc during the black.
     - **Not verified:** Firefox, Safari, a weaker graphics card, a real pad in the browser, a long song.

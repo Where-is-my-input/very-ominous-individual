@@ -4,7 +4,7 @@ extends "res://tests/run_case.gd"
 
 const PLAYER := "res://Scenes/player.tscn"
 const WINDS := "res://Scenes/sfx_background.tscn"
-const World := preload("res://Scenes/world.gd")
+const Music := preload("res://Scenes/music.gd")
 ## What a sound in the world is played at on each side, in the middle of the screen; anywhere else
 ## it is less, as Godot 4.8 has it (measured).
 const IN_THE_WORLD := 0.5
@@ -23,7 +23,7 @@ func highest(scene: String, named: String) -> float:
 		level *= IN_THE_WORLD
 	var stream := player.get("stream") as AudioStream
 	if scene == WORLD:
-		stream = World.song()
+		stream = Music.song()
 	var most := 0.0
 	if stream is AudioStreamRandomizer:
 		for i in (stream as AudioStreamRandomizer).streams_count:

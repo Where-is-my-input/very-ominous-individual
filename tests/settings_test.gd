@@ -112,11 +112,12 @@ func test_every_sound_is_on_a_bus_with_a_setting() -> void:
 		root.free()
 	check_gt(players, 8, "found the players")
 	# None is made in code: one that is has to name its bus, and be checked here.
+	# (Handing a browser a sound before it plays, as loading.gd does, is neither.)
 	for folder: String in ["res://", "res://Scenes"]:
 		for script in DirAccess.get_files_at(folder):
 			if script.get_extension() == "gd":
 				var source := FileAccess.get_file_as_string(folder.path_join(script))
-				check(!RegEx.create_from_string("AudioStreamPlayer\\w*\\.new|AudioServer\\.").search(source), "%s makes no player and moves no bus" % script)
+				check(!RegEx.create_from_string("AudioStreamPlayer\\w*\\.new|AudioServer\\.(?!register_stream_as_sample\\()").search(source), "%s makes no player and moves no bus" % script)
 
 func test_the_song_looping_changes_no_volume() -> void:
 	Settings.set_volume("Music", 0.5)
