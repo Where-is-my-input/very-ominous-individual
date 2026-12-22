@@ -30,6 +30,12 @@ taken in. So save, then say so.
   that a nice shortcut, or should every lamp left on kill?
 
 **Tier C**
+- [N18](ROADMAP.md#n18) (the new look, tried in area 1: pictures in `build/look/`, a copy to play in
+  `build/look-trial/`). It is not in the game yet.
+  - Is this the look for the whole game?
+  - The watchers (the tall scribble-headed figures behind the trees, from your first drawing): keep them?
+  - The fog: is there enough of it, and is the drawn outline around it right?
+  - Lit places get clearly brighter where the light starts to burn: keep that step?
 - [N14](docs/roadmap-built.md#n14-volume-and-fullscreen-settings-that-are-kept) (settings). Two choices:
   - 100% is as loud as the game was before, which is quiet: keep it, or make it louder?
   - The wind follows the effects volume: right, or should it follow the music?

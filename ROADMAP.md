@@ -50,12 +50,12 @@ The queue at a glance, in its order.
 
 **Tier B**
 - N9 (S) - clearer effects when the player is getting hurt (being built: Claude)
-- N10 (S) - the project moves to Godot 4.8
+- N10 (S) - the project moves to Godot 4.8 (being built: Claude)
 - N11 (S) - credits and licences in a file (built; the licences need you to open their pages)
 
 **Tier C**
 - N13 (M) - a UI that is easier to use and looks better (after N1, N4)
-- N18 (L) - the whole visuals reworked (first phase, the look tried in area 1, being built: Claude)
+- N18 (L) - the whole visuals reworked (the look tried in area 1, waiting on your answer in QUESTIONS.md)
 
 **Tier D**
 - N16 (M) - the game in more than one language (after N13)
@@ -195,6 +195,14 @@ run, and R no longer does it); N18 has its look, its style and who makes it.
     are constants in `light_meter.gd` (N7), and `tests/light_picture.tscn` checks them.
   - The UI (N13) and the hurt effects (N9) should share the look.
   - **Done when:** you've seen every area in the new look and accepted it.
+  - 🔶 **First phase built (22 December 2026), on the branch `n18-look`, not in the game yet.** Area 1 in pen
+    strokes: walls, lamps, bare trees and watchers behind, and a liquid fog that parts around the player,
+    piles up when they run or land, and flows back.
+    - Drawn by `tools/ink_art.gd`. The levels' shapes, the shadows and what burns are unchanged.
+    - Frame times: about the same as before on this PC and in Chrome.
+    - All 131 tests pass with `main` merged in; the light that burns is still the light on screen.
+    - Still in the old style: boxes, spiders, buttons, the player. Area 2 still starts with the old tiles.
+    - The other seven areas would be an M item, then the objects and spiders.
 
 #### D. New features (last)
 
