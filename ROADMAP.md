@@ -22,7 +22,8 @@ Size: **S** is up to a day, **M** a few days, **L** a week or more.
 The questions for you are in [QUESTIONS.md](QUESTIONS.md). Answer there.
 
 ### Work queue (order approved 21 December 2026)
-Work goes **top to bottom, one task at a time**. Claude's agents and Codex's tasks count
+Work goes **top to bottom, up to two tasks at once** (your rule, 21 December 2026), each in its own
+worktree and landed one at a time. Claude's agents and Codex's tasks count
 together. An item that touches the same systems as one in flight, or builds on one, waits for it.
 Fixes and improvements come first; new features come last.
 
@@ -53,7 +54,7 @@ The queue at a glance, in its order.
 - N8 (M) - automated tests
 - N9 (S) - clearer effects when the player is getting hurt
 - N10 (S) - the project moves to Godot 4.8
-- N11 (S) - credits and licences in a file
+- N11 (S) - credits and licences in a file (being built: Claude)
 - N12 (S) - leftover files out of the repo and the build
 
 **Tier C**
