@@ -55,11 +55,11 @@ full release (saves, settings, translations), not new areas; the queue is in
 - `Scenes/light_meter.gd`: how bright a spot is, worked out from the lamps and what gives shade; nothing
   is drawn or read back. It finds them by group: `lamps` (the light in `light_bulb.tscn`), `shades`
   (`LightOccluder2D`s) and `walls` (the `TileMapLayer`s). Something new that shines or gives shade joins its group.
+  The darkness (`AMBIENT`) and the player's brightness (`SKIN`) are constants there. `AMBIENT` goes with the
+  world's DirectionalLight2D. `SKIN` is the game's rule for what burns, not how the player looks: leave it.
 - `Scenes/tile_map.gd` (on `tile_map.tscn`): the shade the walls give, drawn as a few long lines instead of tile by tile (N28), so the tiles' own is
   off (`occlusion_enabled`; the meter still reads the tiles, and the editor shows no shade from walls). Each lamp on screen draws each occluder near one four times, in every frame: that,
   and `draw_polyline(..., true)` many times in one `_draw()` (each line is a buffer of its own: use `pen_strokes.gd`), is what slows a browser.
-  The darkness (`AMBIENT`) and the player's brightness (`SKIN`) are constants there. `AMBIENT` goes with the
-  world's DirectionalLight2D. `SKIN` is the game's rule for what burns, not how the player looks: leave it.
 - `Scenes/figure.tscn` + `figure.gd` (in the player): the main character, a girl of long pale hair, animated
   (N22). It follows the player's state and says her pose (`POSES`); `figure_drawing.gd` draws her (her shapes,
   traced over `Art/Player.png`, and her springing hair); `pen_strokes.gd` puts every stroke in one draw call.
