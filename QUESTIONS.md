@@ -45,6 +45,9 @@ taken in. So save, then say so.
     art drew them almost like wall; now they look like open, dark passages. Were they meant to be
     secrets? Then they should look like wall again.
   - Four watchers now stand in the level and fade away when you come near: keep them?
+  - Levers, platforms and the double jump have eyes, and the void looks at the player: keep them?
+  - A button draws a thread to each lamp it switches, for half a second: keep it?
+  - Once you have been through every area: is the new look accepted?
 
 **Tier D**
 - [N15](docs/roadmap-built.md#n15-new-game-is-still-there-after-closing-the-game) (New Game+ kept). Closing
