@@ -60,7 +60,7 @@ The queue at a glance, in its order.
 
 **Tier C**
 - N13 (M) - a UI that is easier to use and looks better (after N1, N4)
-- N18 (L) - the whole visuals reworked (after N19)
+- N18 (L) - the whole visuals reworked (first phase, the look tried in area 1, being built: Claude)
 
 **Tier D**
 - N16 (M) - the game in more than one language (after N13)
