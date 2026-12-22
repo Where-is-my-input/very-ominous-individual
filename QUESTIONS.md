@@ -30,6 +30,12 @@ taken in. So save, then say so.
   that a nice shortcut, or should every lamp left on kill?
 
 **Tier C**
+- [N13](ROADMAP.md#n13) (the menus and bars: pictures in `build/ui/`):
+  - Look at each screen: is the new UI accepted?
+  - The character stands in the menu only once you have finished the game, as before: keep it, or show her
+    from the start?
+  - The rows are now Start Game, Controls, Settings, Credits: fine?
+
 - [N14](docs/roadmap-built.md#n14-volume-and-fullscreen-settings-that-are-kept) (settings). Two choices:
   - 100% is as loud as the game was before, which is quiet: keep it, or make it louder?
   - The wind follows the effects volume: right, or should it follow the music?
