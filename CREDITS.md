@@ -42,6 +42,8 @@ of the same names. None of these is used.
 | `Art/dashUpgrade.png`, `jumppowerup.png` (not used any more: N18) | the box looks like the same pack's; the symbols look drawn for this game | Kenney; Ikkisoad? | the same | CC0 for Kenney's part (listing) | black and white, symbols added |
 | `Art/spider/spider1.png` to `spider3.png` (not used any more: N18 drew a new one, after them) | Platformer Bugs from Last Escape | Stephen Challener (Redshrike) and Poss (death animations) | [OpenGameArt](https://opengameart.org/content/platformer-bugs-from-last-escape) | CC BY 3.0, the one this game uses; CC BY-SA 3.0 and OGA-BY 3.0 also offered (listing) | black and white, cut into frames |
 
+The Credits screen goes on naming the authors of the spiders: the new one (`tools/objects_art.gd`) is drawn after theirs.
+
 `Art/tileset/tiles_spritesheet.png` is the coloured sheet the black and white ones come from. It is
 not used.
 

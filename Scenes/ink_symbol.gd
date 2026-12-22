@@ -57,7 +57,7 @@ func _draw() -> void:
 	if most < 2:
 		return
 	for i in mini(most, MOST_DOTS):
-		var dot := Rect2(size.y + 1.0 + (i % 3) * DOT, (size.y - DOT * ceili(minf(most, MOST_DOTS) / 3.0)) / 2.0 + (i / 3) * DOT, DOT, DOT)
+		var dot := Rect2(size.y + 4.0 + (i % 3) * DOT, (size.y - DOT * ceili(minf(most, MOST_DOTS) / 3.0)) / 2.0 + (i / 3) * DOT, DOT, DOT)
 		put(self, Symbol.DOT, dot, 1.0 if i < left else 0.0, Color.WHITE, Color.WHITE if i < left else HOLLOW)
 
 ## Draws one, `full` of the way up from below in `tone`, its outline in `outline`.

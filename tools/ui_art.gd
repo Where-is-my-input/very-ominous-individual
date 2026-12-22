@@ -168,29 +168,50 @@ const CELL := 96
 ## Two rows: each symbol's outline on black, and what fills it. In Scenes/ink_symbol.gd
 ## they have names, in this order.
 func symbols() -> void:
-	var up := PackedVector2Array([Vector2(48, 10), Vector2(78, 42), Vector2(60, 42), Vector2(60, 68), Vector2(36, 68), Vector2(36, 42), Vector2(18, 42)])
-	var ahead := PackedVector2Array([Vector2(86, 48), Vector2(58, 78), Vector2(58, 60), Vector2(34, 60), Vector2(34, 36), Vector2(58, 36), Vector2(58, 18)])
 	var both := PackedVector2Array([Vector2(8, 48), Vector2(30, 26), Vector2(30, 40), Vector2(66, 40), Vector2(66, 26), Vector2(88, 48), Vector2(66, 70), Vector2(66, 56), Vector2(30, 56), Vector2(30, 70)])
 	var crate := PackedVector2Array([Vector2(28, 28), Vector2(68, 28), Vector2(68, 68), Vector2(28, 68)])
-	var dot := PackedVector2Array()
-	for i in 20:
-		dot.append(Vector2(48, 48) + Vector2.from_angle(i * TAU / 20.0) * 24.0)
+	# The two power-ups of tools/objects_art.gd, in as few strokes as they are told by
+	# when small: an eye with wings, and a comet.
+	var wings: Array[PackedVector2Array] = []
+	for side: float in [-1.0, 1.0]:
+		wings.append(feather(Vector2(48 + side * 10, 57), Vector2(48 + side * 45, 50), 9.0))
+		wings.append(feather(Vector2(48 + side * 10, 50), Vector2(48 + side * 42, 16), 11.0))
+	var comet := PackedVector2Array()
+	for point: Vector2 in [Vector2(91, 48), Vector2(86, 36), Vector2(74, 28), Vector2(60, 29), Vector2(50, 36), Vector2(47, 48), Vector2(50, 60), Vector2(60, 67), Vector2(74, 68), Vector2(86, 60)]:
+		comet.append(point)
 	var drawn: Array[Dictionary] = [
-		{"shapes": [heart()], "lines": []},
-		{"shapes": [heart()], "lines": [], "crack": PackedVector2Array([Vector2(52, 24), Vector2(42, 40), Vector2(55, 50), Vector2(44, 64), Vector2(50, 82)])},
-		{"shapes": [up], "lines": [[Vector2(16, 82), Vector2(80, 81)]]},
-		{"shapes": [ahead], "lines": [[Vector2(8, 36), Vector2(25, 36)], [Vector2(4, 48), Vector2(23, 48)], [Vector2(10, 60), Vector2(25, 60)]]},
-		{"shapes": [both], "lines": []},
+		{"shapes": [heart()]},
+		{"shapes": [heart()], "crack": PackedVector2Array([Vector2(52, 24), Vector2(42, 40), Vector2(55, 50), Vector2(44, 64), Vector2(50, 82)])},
+		{"shapes": wings + [oval(Vector2(48, 53), Vector2(21, 21))] as Array[PackedVector2Array], "eye": Vector2(48, 52), "locks": [[Vector2(40, 70), Vector2(37, 86)], [Vector2(49, 70), Vector2(49, 92)], [Vector2(57, 70), Vector2(60, 86)]]},
+		{"shapes": [comet], "eye": Vector2(71, 46), "locks": [[Vector2(58, 33), Vector2(16, 26)], [Vector2(52, 43), Vector2(4, 40)], [Vector2(52, 53), Vector2(8, 56)], [Vector2(58, 63), Vector2(18, 70)]]},
+		{"shapes": [both]},
 		{"shapes": [crate], "lines": [[Vector2(24, 14), Vector2(12, 14)], [Vector2(12, 14), Vector2(12, 82)], [Vector2(12, 82), Vector2(24, 82)], [Vector2(72, 14), Vector2(84, 14)], [Vector2(84, 14), Vector2(84, 82)], [Vector2(84, 82), Vector2(72, 82)]]},
-		{"shapes": [pill(32.0), pill(64.0)], "lines": []},
-		{"shapes": [dot], "lines": []},
+		{"shapes": [pill(32.0), pill(64.0)]},
+		{"shapes": [oval(Vector2(48, 48), Vector2(24, 24))]},
 	]
 	var sheet := empty(Vector2i(CELL * drawn.size(), CELL * 2))
 	for i in drawn.size():
 		var chalk := Page.new(CELL, CELL)
 		var black := Page.new(CELL, CELL)
 		var filled := Page.new(CELL, CELL)
+		for ends: Array in drawn[i].get("lines", []):
+			var stroke := hand(ends[0] as Vector2, ends[1] as Vector2, 0.8)
+			black.line(stroke, 13.0, 13.0)
+			chalk.line(stroke, 5.4, 4.2)
+			filled.line(stroke, 5.4, 4.2)
+		for ends: Array in drawn[i].get("locks", []):
+			var lock := hand(ends[0] as Vector2, ends[1] as Vector2, 1.6)
+			black.line(lock, 17.0, 11.0)
+			chalk.line(lock, 5.0, 3.0)
+			filled.line(lock, 9.0, 3.5)
 		for shape: PackedVector2Array in drawn[i]["shapes"]:
+			# It covers what is behind it, and keeps a little apart from it.
+			var cover := Page.new(CELL, CELL)
+			fill(cover, shape, 1.0)
+			wipe(chalk, cover)
+			for k in shape.size():
+				cover.segment(shape[k], shape[(k + 1) % shape.size()], 5.5, 1.0)
+			wipe(filled, cover)
 			fill(black, shape, 1.0)
 			fill(filled, shape, 1.0)
 			for k in shape.size():
@@ -198,20 +219,38 @@ func symbols() -> void:
 				black.line(side, 13.0, 13.0)
 				chalk.line(side, 5.0, 4.2)
 				filled.line(side, 5.0, 4.2)
-		for ends: Array in drawn[i]["lines"]:
-			var stroke := hand(ends[0] as Vector2, ends[1] as Vector2, 0.8)
-			black.line(stroke, 13.0, 13.0)
-			chalk.line(stroke, 5.4, 4.2)
-			filled.line(stroke, 5.4, 4.2)
+		if drawn[i].has("eye"):
+			var at: Vector2 = drawn[i]["eye"]
+			var hole := Page.new(CELL, CELL)
+			fill(hole, oval(at, Vector2(12, 12)), 1.0)
+			wipe(filled, hole)
+			fill(filled, oval(at + Vector2(1, -2), Vector2(6, 6)), 1.0)
+			fill(chalk, oval(at, Vector2(7, 7)), 1.0)
 		if drawn[i].has("crack"):
 			var crack := Page.new(CELL, CELL)
 			crack.line(drawn[i]["crack"] as PackedVector2Array, 8.0, 5.0)
-			for at in crack.ink.size():
-				filled.ink[at] *= 1.0 - crack.ink[at]
-				chalk.ink[at] *= 1.0 - crack.ink[at]
+			wipe(filled, crack)
+			wipe(chalk, crack)
 		onto(sheet, Vector2i(i * CELL, 0), chalk, black)
 		onto(sheet, Vector2i(i * CELL, CELL), filled)
 	save(sheet, "symbols")
+
+## Takes away what is under `cover`.
+func wipe(page: Page, cover: Page) -> void:
+	for at in page.ink.size():
+		page.ink[at] *= 1.0 - cover.ink[at]
+
+func oval(middle: Vector2, size: Vector2) -> PackedVector2Array:
+	var points := PackedVector2Array()
+	for i in 20:
+		points.append(middle + Vector2.from_angle(i * TAU / 20.0) * size)
+	return points
+
+## Broad in its middle, `wide` px to each side, and pointed.
+func feather(root: Vector2, tip: Vector2, wide: float) -> PackedVector2Array:
+	var across := (tip - root).normalized().orthogonal() * wide
+	return PackedVector2Array([root - across * 0.5, root.lerp(tip, 0.5) - across, root.lerp(tip, 0.85) - across * 0.7, tip,
+		root.lerp(tip, 0.85) + across * 0.7, root.lerp(tip, 0.5) + across, root + across * 0.5])
 
 func heart() -> PackedVector2Array:
 	var points := PackedVector2Array()

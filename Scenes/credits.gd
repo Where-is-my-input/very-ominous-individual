@@ -12,10 +12,9 @@ const SOUNDS: Array[Array] = [
 	["Jump Sound Effect (Yo Frankie!)", "Blender Foundation", "CC BY 3.0"],
 	["Fire Whip Hit (Yo Frankie!)", "Blender Foundation", "CC BY 3.0"],
 ]
-const ART: Array[Array] = [
-	["Platformer Art Complete Pack", "Kenney", "CC0"],
-	["Platformer Bugs from Last Escape", "Stephen Challener (Redshrike), Poss", "CC BY 3.0"],
-]
+const TILES := ["Platformer Art Complete Pack", "Kenney", "CC0"]
+## The spiders of today are a new drawing of theirs.
+const SPIDERS := ["Platformer Bugs from Last Escape", "Stephen Challener (Redshrike), Poss", "CC BY 3.0"]
 
 @onready var button: Button = %Back
 @onready var text: WimiTextScroll = %Text
@@ -44,8 +43,9 @@ func fill() -> void:
 		entry(sound[0] as String, "%s, %s" % [sound[1], sound[2]])
 	line("(c) copyright Blender Foundation | apricot.blender.org", &"Quiet")
 	section(tr("Art, edited for this game"))
-	for art in ART:
-		entry(art[0] as String, "%s, %s" % [art[1], art[2]])
+	entry(TILES[0] as String, "%s, %s" % [TILES[1], TILES[2]])
+	section(tr("The spiders are drawn after"))
+	entry(SPIDERS[0] as String, "%s, %s" % [SPIDERS[1], SPIDERS[2]])
 	section(tr("Where they come from"))
 	line("opengameart.org")
 	line("CC BY 3.0: creativecommons.org/licenses/by/3.0", &"Quiet")
