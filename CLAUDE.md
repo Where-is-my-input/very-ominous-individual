@@ -31,6 +31,7 @@ full release (saves, settings, translations), not new areas; the queue is in
   what shows one listens to `changed`.
 - The bindings, keyboard and pad, are in the Input Map (`project.godot`). A stick counts as a d-pad
   (`player.gd`): never a fraction of the speed. Esc and Start are `pause`; the pad's Y and Back are free.
+  In a browser Ctrl grabs nothing (`prompts.gd`): with W it would close the page.
 - `settings.gd` (autoload `Settings`, on `wimi_settings`): music, effects and ambience volume and fullscreen, saved at
   once in `user://settings.cfg`. `Scenes/settings_rows.tscn` is its screen, in the main menu and the pause menu.
   A sound names its bus, `Music`, `Sfx` or `Ambience` (the winds, `Scenes/sfx_background.tscn`), never Master; 100% is the bus's level in

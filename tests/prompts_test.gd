@@ -73,3 +73,15 @@ func test_a_playstation_pad_has_its_own_names() -> void:
 	check_eq(" ".join(Prompts.names("jump", true, style)), "Cross")
 	check_eq(" ".join(Prompts.names("dash", true, style)), "Square R1")
 	check_eq(" ".join(Prompts.names("grab", true, style)), "Circle R2")
+
+func test_a_browser_has_no_ctrl_to_close_the_page_with() -> void:
+	await open("res://Scenes/controls.tscn")
+	Prompts.leaveOutCtrl()
+	useKeys()
+	usePad()
+	useKeys()
+	checkList(["WASD / Arrow Keys", "Space / Enter / Z", "X / KeyPad 4 / Shift", "C / KeyPad 1", "Escape"])
+	key(KEY_CTRL, true)
+	check(!Input.is_action_pressed("grab"), "it grabs nothing")
+	key(KEY_CTRL, false)
+	InputMap.load_from_project_settings()

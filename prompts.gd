@@ -22,7 +22,17 @@ var layout: Callable = onThisKeyboard
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	if OS.has_feature("web"):
+		leaveOutCtrl()
 	Input.joy_connection_changed.connect(_onJoyConnectionChanged)
+
+## A browser closes the page on Ctrl and W: grabbing with one and looking up with the other
+## would lose the run. Nothing can keep it from that, so there Ctrl is no key of the game.
+static func leaveOutCtrl() -> void:
+	for action in InputMap.get_actions():
+		for event in InputMap.action_get_events(action):
+			if event is InputEventKey && event.physical_keycode == KEY_CTRL:
+				InputMap.action_erase_event(action, event)
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_TRANSLATION_CHANGED:

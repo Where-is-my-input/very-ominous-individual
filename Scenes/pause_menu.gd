@@ -19,8 +19,9 @@ func _ready() -> void:
 	screens.changed.connect(func(screen: WimiMenuScreen) -> void: title.text = screen.title)
 	Prompts.padLost.connect(open)
 
+## A browser tells only of its window, not of the application.
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_APPLICATION_FOCUS_OUT && is_node_ready():
+	if (what == NOTIFICATION_APPLICATION_FOCUS_OUT || what == NOTIFICATION_WM_WINDOW_FOCUS_OUT) && is_node_ready():
 		open()
 
 func open() -> void:

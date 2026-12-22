@@ -45,7 +45,7 @@ Traditional Chinese, Japanese, Korean
 > | Move | Arrow keys or WASD | Left stick or D-pad |
 > | Jump | Space, Enter or Z | A |
 > | Dash | X, Shift or KeyPad 4 | X or right shoulder |
-> | Grab, pull a lever | C, Ctrl or KeyPad 1 | B or right trigger |
+> | Grab, pull a lever | C or KeyPad 1 | B or right trigger |
 > | Pause | Esc | Start |
 >
 > **Good to know**
@@ -88,7 +88,7 @@ Traditional Chinese, Japanese, Korean
 > | Mover | Setas ou WASD | Analógico esquerdo ou direcional |
 > | Pular | Espaço, Enter ou Z | A |
 > | Dash | X, Shift ou 4 do teclado numérico | X ou botão superior direito (RB) |
-> | Agarrar, puxar alavanca | C, Ctrl ou 1 do teclado numérico | B ou gatilho direito (RT) |
+> | Agarrar, puxar alavanca | C ou 1 do teclado numérico | B ou gatilho direito (RT) |
 > | Pausar | Esc | Start |
 >
 > **Bom saber**
