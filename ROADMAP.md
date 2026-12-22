@@ -46,10 +46,11 @@ change raises the last. Docs-only and test-only changes don't bump.
 The queue at a glance, in its order.
 
 **Tier A**
-- N6 (S) - a second thing on a button doesn't undo it (waiting on your answer in QUESTIONS.md)
+- N6 (S) - a second thing on a button doesn't undo it (being built: Claude)
 
 **Tier B**
-- N11 (S) - credits and licences in a file (built; the licences need you to open their pages)
+- N11 (S) - credits and licences in a file (built; what is left goes with N23)
+- N23 (M) - our own sounds, and nothing by third parties (being built: Claude)
 
 **Tier C**
 - N13 (M) - a UI that is easier to use and looks better (built; waiting for you to look at each screen)
@@ -84,6 +85,9 @@ run, and R no longer does it); N18 has its look, its style and who makes it.
 
 **Added 22 December 2026, from the dashboard:** N22 (the main character), beside N18 in tier C.
 
+**Your answers, 22 December 2026:** the main character goes in (N22); a lamp stays off until both things have left
+its button (N6); every sound is made again and third-party content goes (N23, in tier B, from N11).
+
 #### A. Top priority: performance, bugs and broken controls
 
 - N1. The whole game is playable on a controller. ✅ Built 21 December 2026
@@ -107,6 +111,7 @@ run, and R no longer does it); N18 has its look, its style and who makes it.
     and spiders all count, so two of them on one button switch the lamps back.
   - Count the bodies: pressed while at least one is on it. Check the puzzles still solve (see the
     question about this in QUESTIONS.md).
+  - **Your answer (22 December 2026):** should the lamp stay off until both have left? "Stay off".
   - **Done when:** a button stays pressed until the last body leaves.
 
 - N7. Light detection costs less per frame. ✅ Built 21 December 2026
@@ -147,6 +152,20 @@ run, and R no longer does it); N18 has its look, its style and who makes it.
       paid game. **The music (Endless Void) has no known licence yet.** The questions are in
       QUESTIONS.md.
     - **Tests:** the screens suite passes. Built by an Opus agent at medium effort.
+
+- <a id="n23"></a>N23. **Our own sounds, and nothing by third parties (M).** Added 22 December 2026, from your
+  answers to N11: "Just recreate every sound and remove third party content" and, on the music, "Prompt a new
+  song to suno".
+  - Every sound is made again by a script (`wimi_audio`): the button's click, the winds, the lever, the burning,
+    the spider, the bite and the dash.
+  - The music: a prompt for Suno waits for you in QUESTIONS.md. Until your track is in, a quiet drone made by
+    the same script plays, so Endless Void can go now.
+  - Kenney's tiles, the old sprites, the jam's pictures and every sound that isn't ours leave the repo. The
+    spider, drawn after Redshrike's, gets a design of its own.
+  - What stays: Godot and the letters (Open Sans, Noto Sans CJK), whose licences allow a paid game. Your own
+    drawings stay too.
+  - The Credits and Licences screens, `CREDITS.md` and the release's page say the same.
+  - **Done when:** the build has nothing by third parties but the engine and the letters, and the sounds fit.
 
 - N12. Leftover files out of the repo and the build. ✅ Built 22 December 2026
   ([notes](docs/roadmap-built.md#n12-leftover-files-out-of-the-repo-and-the-build)).
