@@ -11,7 +11,7 @@ pages on 22 December 2026 (links at the end). Nothing was uploaded, and no accou
 - [ ] **The music, only if you put in a track from Suno:** a game that takes donations needs that allowed by Suno's terms and by the plan you
       had when you made it. Not checked here: read them, and note the plan and the day. Without a track, a drone made by a
       script plays, and there is nothing to do.
-- [ ] **The build:** version 1.0.0, `build/release/1.0.0/very-ominous-individual-web-1.0.0.zip`. After any later change, make it again with
+- [ ] **The build:** version 1.0.1, `build/release/1.0.1/very-ominous-individual-web-1.0.1.zip`. After any later change, make it again with
       `bash tools/release.sh`. Never upload anything from `build/release/check/`: those have the tests inside.
 
 Everything else is settled: only Godot and the letters are by others, and their notices are in the game, under Credits, Licences.
@@ -36,7 +36,7 @@ Texts to paste are in [page-draft.md](page-draft.md), in this order.
 - [ ] **Title and short description.**
 - [ ] **Kind of project: HTML.**
 - [ ] **Pricing: $0 or donate** (or No payments). itch.io's browser games can only take donations.
-- [ ] **Uploads:** `very-ominous-individual-web-1.0.0.zip`. Tick **This file will be played in the browser**.
+- [ ] **Uploads:** `very-ominous-individual-web-1.0.1.zip`. Tick **This file will be played in the browser**.
 - [ ] **Embed options:**
   - Embed in page, viewport **1152 x 648**.
   - **Fullscreen button:** on.
@@ -74,7 +74,7 @@ The description ends with the same, in one line. If your track goes in, use the 
 Not decided: should the same page also offer the Windows build, free? Its documentation doesn't say how a browser game's page
 shows one; the page's editor will tell. If you want it:
 
-- [ ] Upload `very-ominous-individual-windows-1.0.0.zip`, marked **Windows**, and play it once yourself.
+- [ ] Upload `very-ominous-individual-windows-1.0.1.zip`, marked **Windows**, and play it once yourself.
 - [ ] Paste the Windows lines of page-draft.md. The `.exe` is not signed, so Windows shows "Windows protected your PC" to the first players.
 
 ## Where this comes from

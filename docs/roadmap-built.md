@@ -267,13 +267,15 @@ open in these notes are gathered in [QUESTIONS.md](../QUESTIONS.md).
   - Holding Ctrl (grab) and pressing W closes the browser's tab, and the run with it.
   - Leaving the page for another window doesn't pause the game in a browser.
   - **Done when:** neither happens.
-  - ✅ **Built (22 December 2026),** after the 1.0.0 builds were made: it comes with the next ones.
+  - ✅ **Built (22 December 2026),** after the 1.0.0 builds were made: it is in 1.0.1.
     - In a browser, Ctrl grabs nothing, and Controls doesn't name it; C and KeyPad 1 still do. On Windows nothing changed. The page's
       text no longer names Ctrl either.
     - Losing the window pauses the run in a browser too. The builds before heard only what Windows says.
-    - **Tests:** `prompts`, `pause` and `pad_bindings` pass (22 tests), with both cases in them. Not the whole suite: the PC was busy.
+    - **Tests:** all 231 pass, with both cases in them, and the light that burns is still the light on screen. The 1.0.1 builds with the
+      tests inside played from the menu to the ending, on Windows and in Chrome (34 checks each).
     - **Try by hand:** in a browser, during a run, click outside the game.
-    - **Not verified:** in a real browser. The page's own code was read: it does tell the game when it loses the keyboard.
+    - **In Chrome:** the build to upload pauses when the page's keyboard goes elsewhere, and its Controls name no Ctrl; 1.0.0 does neither.
+    - **Not verified:** Firefox, Safari, another window coming in front.
 
 ## B. Small improvements
 
