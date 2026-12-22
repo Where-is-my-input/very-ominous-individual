@@ -26,12 +26,11 @@ const NECK := Vector2(2.0, -2.5)
 const LEG := 11.5
 const ARM := 10.5
 
-# Her inks, and how bright each is in the dark and in the light that burns.
+# Her inks, all pure grey, and how bright each is in the dark and in the light that burns.
+# Her skin and eye are as bright to look at as in the first picture, which tints them.
 enum { HAIR, HAIR_BEHIND, SKIN, DRESS, PLEATS, EYEBALL, INK, FAINT }
-const DARK: Array[float] = [0.46, 0.29, 0.56, 0.035, 0.2, 1.0, 0.0, 0.0]
-const LIT: Array[float] = [1.0, 0.72, 0.97, 0.03, 0.42, 1.0, 0.0, 0.0]
-const SKIN_TINT := Color(1.0, 0.975, 0.935) # both from the first picture
-const EYE_TINT := Color(0.89, 1.0, 1.0)
+const DARK: Array[float] = [0.46, 0.29, 0.547, 0.035, 0.2, 0.978, 0.0, 0.0]
+const LIT: Array[float] = [1.0, 0.72, 0.948, 0.03, 0.42, 0.978, 0.0, 0.0]
 const FAINT_ALPHA := 0.38
 
 const EDGE := 1.5 # px: the black all around her, which cuts her out of the fog
@@ -341,8 +340,7 @@ func palette() -> PackedColorArray:
 	var colors := PackedColorArray()
 	for ink in INK + 1:
 		var grey := lerpf(DARK[ink], LIT[ink], light)
-		var tint := SKIN_TINT if ink == SKIN else EYE_TINT if ink == EYEBALL else Color.WHITE
-		colors.append(Color(grey * tint.r, grey * tint.g, grey * tint.b))
+		colors.append(Color(grey, grey, grey))
 	colors.append(Color(0.0, 0.0, 0.0, FAINT_ALPHA))
 	return colors
 

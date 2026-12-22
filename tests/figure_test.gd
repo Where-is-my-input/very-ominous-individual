@@ -5,6 +5,8 @@ extends "res://tests/run_case.gd"
 
 const Figure := preload("res://Scenes/figure.gd")
 const Drawing := preload("res://Scenes/figure_drawing.gd")
+const HurtFx := preload("res://Scenes/hurt_fx.gd")
+const PICTURE := "res://Art/figureGameOver.png"
 
 var figure: Figure
 
@@ -192,3 +194,68 @@ func test_her_hair_stays_with_her() -> void:
 		for lock in figure.drawing.locks:
 			for point in lock.points:
 				check(point.is_finite() && point.length() < 75.0, "a lock at %s" % point)
+
+func isGrey(color: Color) -> bool:
+	return color.r == color.g && color.g == color.b
+
+## The colours of what `drawing` last put on the screen that are no grey.
+func hues(drawing: Drawing) -> Array[Color]:
+	var found: Array[Color] = []
+	for color in drawing.strokes.plan.colors:
+		if !isGrey(color) && !found.has(color):
+			found.append(color)
+	return found
+
+func test_she_is_pure_grey_in_every_pose() -> void:
+	var poses: Array[Dictionary] = [Figure.PULLED, Figure.FALLEN]
+	for each: Dictionary in Figure.POSES.values():
+		poses.append(each)
+	var drawing := Drawing.new()
+	var paper := Node2D.new()
+	add_child(paper)
+	var found: Array[Color] = []
+	for changes in poses:
+		drawing.pose = Figure.posed(changes)
+		for side: float in [-1.0, 0.0, 1.0]:
+			for light: float in [0.0, Figure.DIM, 1.0]:
+				drawing.look = side
+				drawing.light = light
+				drawing.place()
+				drawing.drawOn(paper)
+				check(!drawing.strokes.plan.colors.is_empty(), "drawn")
+				found.append_array(hues(drawing).filter(func(color: Color) -> bool: return !found.has(color)))
+	check_eq(found, [] as Array[Color], "colours with a hue")
+	paper.free()
+
+## Nothing tints her on the way to the screen either.
+func test_she_stays_grey_burning_bitten_dead_and_back() -> void:
+	check(isGrey(HurtFx.PALE), "what is scribbled over her")
+	await put(LEVERS[2])
+	await physics_frames(3)
+	check_eq(figure.brightness(), 1.0, "burning")
+	for tick in 90:
+		if tick == 5:
+			player.call("playerGetHit", 1, player.global_position + Vector2(10, 0))
+		elif tick == 30:
+			player.set("health", 1.0)
+		await physics_frames(1)
+		var seen: Array[Node] = [figure]
+		seen.append_array(figure.get_children())
+		for each in seen:
+			check_eq(hues(each.get("drawing") as Drawing), [] as Array[Color], "colours with a hue, tick %d" % tick)
+			var item := each as CanvasItem
+			while item != null:
+				check(isGrey(item.modulate) && isGrey(item.self_modulate), "%s tints her, tick %d" % [item.name, tick])
+				item = item.get_parent() as CanvasItem
+	check_gt(Stats.deaths, 0, "she died of it")
+
+func test_her_picture_is_pure_grey() -> void:
+	var picture := (load(PICTURE) as Texture2D).get_image()
+	picture.convert(Image.FORMAT_RGBA8)
+	var bytes := picture.get_data()
+	var tinted := 0
+	for i in range(0, bytes.size(), 4):
+		var most := maxi(bytes[i], maxi(bytes[i + 1], bytes[i + 2]))
+		var least := mini(bytes[i], mini(bytes[i + 1], bytes[i + 2]))
+		tinted += int(bytes[i + 3] > 0 && most - least > 1)
+	check_eq(tinted, 0, "pixels with a hue")
