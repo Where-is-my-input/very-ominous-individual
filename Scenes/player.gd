@@ -1,5 +1,10 @@
 extends CharacterBody2D
 
+# For what shows on the player (hurt_fx.gd).
+signal bitten(from: Vector2)
+signal died # where the player still stands
+signal cameBack # to a checkpoint
+
 @onready var sfx_burning = $sfxBurning
 @onready var sfx_dash = $sfxDash
 @onready var a_2d_grab = $a2dGrab
@@ -113,6 +118,8 @@ func getHurt(value):
 func playerGetHit(d, eV = Vector2(0,0)):
 	sfx_hit.play()
 	health -= d
+	Stats.healthChanged.emit(health)
+	bitten.emit(eV)
 	knockback(eV)
 	if health <= 0:
 		die()
@@ -127,6 +134,7 @@ func die():
 	health = maxHealth
 	sfx_burning.stop()
 	Stats.healthChanged.emit(health)
+	died.emit()
 	Stats.death.emit()
 	#queue_free()
 
@@ -167,6 +175,7 @@ func _physics_process(delta):
 		health -= 25
 		if health <= 0:
 			health = 1
+		Stats.healthChanged.emit(health)
 		sfx_dash.play()
 		isDashing = true
 		dashDirection = Vector2(direction, signf(Input.get_axis("up", "down")))
@@ -292,3 +301,4 @@ func respawn(v):
 	isDashing = false
 	isLit = false
 	luminance = 0.0
+	cameBack.emit()

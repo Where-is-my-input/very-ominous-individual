@@ -63,6 +63,8 @@ The Credits screen says "Code and some art: Ikkisoad", without saying which art.
 
 The modules in `addons/wimi_*` are Where Is My Input's own.
 
+The flames, smoke and strokes on a hurt player are drawn as the game runs, by `Scenes/hurt_fx.gd`: no files.
+
 ## Godot Wild Jam
 
 `Art/GWJ/69-All-Cards.png` (a red cross was drawn over one card), `69-Void.png` and
