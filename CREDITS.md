@@ -38,9 +38,9 @@ of the same names. None of these is used.
 | File | Title | Author | Source | Licence | Changes made |
 |---|---|---|---|---|---|
 | `Art/tileset/tiles_spritesheet_BW.png`, `tiles_spritesheet_BW32x32.png`, `tiles_spritesheetBW16x16.png` (used: tiles) | Platformer Art Complete Pack (often updated) | Kenney (kenney.nl) | [OpenGameArt](https://opengameart.org/content/platformer-art-complete-pack-often-updated) | CC0 (listing) | black and white, two of them resized |
-| `Art/box.png`, `platform.png`, `switchLeft.png`, `switchRight.png` (used) | the same pack, by their look | Kenney | the same | CC0 (listing) | black and white |
-| `Art/dashUpgrade.png`, `jumppowerup.png` (used) | the box looks like the same pack's; the symbols look drawn for this game | Kenney; Ikkisoad? | the same | CC0 for Kenney's part (listing) | black and white, symbols added |
-| `Art/spider/spider1.png` to `spider3.png` (used) | Platformer Bugs from Last Escape | Stephen Challener (Redshrike) and Poss (death animations) | [OpenGameArt](https://opengameart.org/content/platformer-bugs-from-last-escape) | CC BY 3.0, the one this game uses; CC BY-SA 3.0 and OGA-BY 3.0 also offered (listing) | black and white, cut into frames |
+| `Art/box.png`, `platform.png`, `switchLeft.png`, `switchRight.png` (not used any more: N18 redrew them) | the same pack, by their look | Kenney | the same | CC0 (listing) | black and white |
+| `Art/dashUpgrade.png`, `jumppowerup.png` (not used any more: N18) | the box looks like the same pack's; the symbols look drawn for this game | Kenney; Ikkisoad? | the same | CC0 for Kenney's part (listing) | black and white, symbols added |
+| `Art/spider/spider1.png` to `spider3.png` (not used any more: N18 drew a new one, after them) | Platformer Bugs from Last Escape | Stephen Challener (Redshrike) and Poss (death animations) | [OpenGameArt](https://opengameart.org/content/platformer-bugs-from-last-escape) | CC BY 3.0, the one this game uses; CC BY-SA 3.0 and OGA-BY 3.0 also offered (listing) | black and white, cut into frames |
 
 `Art/tileset/tiles_spritesheet.png` is the coloured sheet the black and white ones come from. It is
 not used.
@@ -49,8 +49,8 @@ not used.
 
 The Credits screen says "Code and some art: Ikkisoad", without saying which art. These look like it:
 
-- `Art/Player.png`, `playerGameOver.png` (also the game's icon), `title.png`, `void.png`,
-  `button.png`, `buttonPressed.png`, `light.png` (all used).
+- `Art/Player.png`, `playerGameOver.png` (also the game's icon), `title.png`, `light.png` (all used).
+- `Art/void.png`, `button.png`, `buttonPressed.png`: not used any more (N18 redrew them).
 - `Art/Player.psd`, `playerGameOver.psd`, `title.psd`, `void.psd` and `button.psd` (their sources)
   and `player.png` (an earlier player drawing). Not used.
 
@@ -61,6 +61,12 @@ The Credits screen says "Code and some art: Ikkisoad", without saying which art.
 - `Art/ink/edges.png` (the outlines of the walls), `hatch.png` (what fills them), `shapes.png` (what
   stands far off), `watcher.png` (one who stands in the level), `mist.png` and `clouds.exr` (the fog) and
   `lamp.png` (all used, in every area).
+
+`tools/objects_art.gd` draws these, the same way (N18). The spider is a new drawing of the same creature as
+Redshrike's, which it takes the place of: a round body in rings, four pale dots, small legs.
+
+- `Art/objects/box.png`, `button.png`, `lever.png`, `platform.png` and `platform_short.png`, `jump.png` and
+  `dash.png` (the power-ups), `spider.png` and `void_hair.png` (the hair around the void) (all used).
 
 The modules in `addons/wimi_*` are Where Is My Input's own.
 

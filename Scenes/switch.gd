@@ -1,7 +1,11 @@
 extends Node2D
 
-@onready var animated_sprite_2d = $AnimatedSprite2D
+@onready var picture = $Picture
 @onready var audio_stream_player_2d = $AudioStreamPlayer2D
+
+# Which drawings of Art/objects/lever.png.
+const PULLING = 3
+const PULLED = 6
 
 @export var light = 1
 var state = false
@@ -18,6 +22,7 @@ func _on_area_2d_area_entered(area):
 		Stats.collected += 1
 		audio_stream_player_2d.play()
 		setState(true)
+		picture.playOnce(PULLING, 3, 4)
 		match light:
 			1: Stats.light1 = false
 			2: Stats.light2 = false
@@ -26,5 +31,5 @@ func _on_area_2d_area_entered(area):
 
 func setState(v):
 	if v:
-		animated_sprite_2d.animation = "active"
+		picture.loop(PULLED, 3)
 		state = true
