@@ -58,7 +58,7 @@ The queue at a glance, in its order.
 
 **Tier E**
 
-- N27 (S) - version 1.0.0, ready for its itch.io page (last)
+- N27 (S) - version 1.0.0, ready for its itch.io page (being built: Claude; the version and the builds wait for N26)
 
 #### Added, by date
 
