@@ -53,7 +53,7 @@ The queue at a glance, in its order.
 - N11 (S) - credits and licences in a file (built; what is left goes with N23)
 - N23 (M) - our own sounds, and nothing by third parties (being built: Claude)
 - N24 (M) - settings: louder, a volume for the ambience, Erase progress (after N23)
-- N25 (S) - the main character in pure grey
+- N25 (S) - the main character in pure grey (being built: Claude)
 
 **Tier C**
 - N13 (M) - a UI that is easier to use and looks better (built; waiting for you to look at each screen)
