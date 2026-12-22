@@ -276,7 +276,8 @@ A held stick steps a row once per push; held keys repeat as usual (inside a
   `sound_requested(&"ui_back")`. Back = `ui_cancel` or the mouse's back
   button; Start focuses the primary button; held pad directions repeat.
 - `WimiMenuScreen` (VBoxContainer): `screen_id`, `title`, `primary`,
-  `focus_first`, `remember_focus`, `hint_jobs`, `preferred`, `can_back`;
+  `focus_first`, `remember_focus`, `hint_jobs`, `compact_footer` (the footer keeps no empty
+  lines: more room for a long text), `preferred`, `can_back`;
   `rows()`, `chain_focus()` (one column, no wrap), `default_focus()`,
   `display_title()`, `path_id()`; signals `entered(args)`, `left`,
   `back_requested`, `chained`. Meta `WimiMenuNav.ROW_META` on a container

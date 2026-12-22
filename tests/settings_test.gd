@@ -167,6 +167,8 @@ func useTheRows() -> void:
 	Settings.followWindow(Window.MODE_WINDOWED)
 	check(!(focused() as Button).button_pressed, "left from outside, the switch goes off")
 	await tap(JOY_BUTTON_DPAD_DOWN)
+	check_eq(focusedText(), "Language", "the language, in languages_test.gd")
+	await tap(JOY_BUTTON_DPAD_DOWN)
 	check_eq(focusedText(), "Back", "the way out")
 
 func test_from_the_main_menu() -> void:

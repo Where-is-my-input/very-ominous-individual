@@ -1,0 +1,212 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Very Ominous InDividual\n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8-bit\n"
+"X-Checked-By: nobody yet, first pass by Claude\n"
+
+#. The main menu, and the title of the screen it opens: which key does what.
+msgid "Controls"
+msgstr "Sterowanie"
+
+#. The Controls screen, a list: movement, jump, dash, grab, pause.
+msgid "Movement"
+msgstr "Ruch"
+
+#. The Controls screen, a list: movement, jump, dash, grab, pause.
+msgid "Jump"
+msgstr "Skok"
+
+#. The Controls screen, a list: movement, jump, dash, grab, pause. A very fast rush sideways, also in the air. The same word as in the notices.
+msgid "Dash"
+msgstr "Zryw"
+
+#. The Controls screen, a list: movement, jump, dash, grab, pause. Holds a box, pulls a lever.
+msgid "Grab/Interact"
+msgstr "Chwytanie/Użycie"
+
+#. The Controls screen, a list: movement, jump, dash, grab, pause.
+msgid "Pause"
+msgstr "Pauza"
+
+#. A button that goes back to the main menu: under Controls, Credits and the ending, and in the pause menu.
+msgid "Main Menu"
+msgstr "Menu główne"
+
+#. The main menu, and the title of the screen it opens: who made what.
+msgid "Credits"
+msgstr "Twórcy"
+
+#. The ending screen, over a number. How long the run took.
+msgid "Final time"
+msgstr "Czas końcowy"
+
+#. The ending screen, over a number.
+msgid "Deaths"
+msgstr "Zgony"
+
+#. The ending screen, over a number. How much of what there is to find was found, in %.
+msgid "Completion"
+msgstr "Ukończono"
+
+#. Settings, before the name of the language; and the title of the list it opens.
+msgid "Language"
+msgstr "Język"
+
+#. The last row of the settings and of the languages.
+msgid "Back"
+msgstr "Wstecz"
+
+#. The main menu. Always from the beginning: a run is not saved.
+msgid "Start Game"
+msgstr "Zacznij grę"
+
+#. The main menu and the pause menu, and the title of the screen it opens.
+msgid "Settings"
+msgstr "Ustawienia"
+
+#. The main menu. A switch, on or off: the time of the run shows in play.
+msgid "In Game Timer"
+msgstr "Licznik czasu"
+
+#. The title of the pause menu.
+msgid "Paused"
+msgstr "Pauza"
+
+#. The pause menu: closes it, and the run goes on.
+msgid "Continue"
+msgstr "Wznów"
+
+#. The pause menu: the player goes back to the last checkpoint.
+msgid "Return to checkpoint"
+msgstr "Wróć do punktu kontrolnego"
+
+#. Settings, before a line with a handle and a percentage.
+msgid "Music volume"
+msgstr "Muzyka"
+
+#. Settings, before a line with a handle and a percentage. All sounds but the music.
+msgid "Effects volume"
+msgstr "Efekty"
+
+#. Settings, a switch.
+msgid "Fullscreen"
+msgstr "Pełny ekran"
+
+#. Settings, in a browser only, under the switch: the browser waits for a press.
+msgid "Press a key or click to go fullscreen"
+msgstr "Naciśnij klawisz lub kliknij, aby przejść na pełny ekran"
+
+#. A key, as it is printed on the keyboard. Drawn as a key, on the Controls screen and in the notices.
+msgid "Space"
+msgstr "Spacja"
+
+#. A key, as it is printed on the keyboard. Drawn as a key, on the Controls screen and in the notices.
+msgid "Enter"
+msgstr "Enter"
+
+#. A key, as it is printed on the keyboard. Drawn as a key, on the Controls screen and in the notices.
+msgid "Escape"
+msgstr "Esc"
+
+#. A key, as it is printed on the keyboard. Drawn as a key, on the Controls screen and in the notices.
+msgid "Shift"
+msgstr "Shift"
+
+#. A key, as it is printed on the keyboard. Drawn as a key, on the Controls screen and in the notices.
+msgid "Ctrl"
+msgstr "Ctrl"
+
+#. A PlayStation button, in the same places as the keys.
+msgid "Cross"
+msgstr "Krzyżyk"
+
+#. A PlayStation button, in the same places as the keys.
+msgid "Circle"
+msgstr "Kółko"
+
+#. A PlayStation button, in the same places as the keys.
+msgid "Square"
+msgstr "Kwadrat"
+
+#. Part of a gamepad, on the Controls screen.
+msgid "Left stick"
+msgstr "Lewa gałka"
+
+#. Part of a gamepad, on the Controls screen: the cross of four directions.
+msgid "D-pad"
+msgstr "Krzyżak"
+
+#. A key, as it is printed on the keyboard. Drawn as a key, on the Controls screen and in the notices. The four together.
+msgid "Arrow Keys"
+msgstr "Strzałki"
+
+#. A key, as it is printed on the keyboard. Drawn as a key, on the Controls screen and in the notices. %s is a number.
+msgid "KeyPad %s"
+msgstr "Num %s"
+
+#. The Credits screen, a heading. Under it are names of works and people, which stay as they are.
+msgid "Code and some art"
+msgstr "Kod i część grafiki"
+
+#. The Credits screen. Godot Wild Jam is an event where games are made in some days.
+msgid "Made for Godot Wild Jam #69"
+msgstr "Gra powstała na Godot Wild Jam #69"
+
+#. The Credits screen, a heading. Under it are names of works and people, which stay as they are.
+msgid "Music"
+msgstr "Muzyka"
+
+#. The Credits screen, a heading. Under it are names of works and people, which stay as they are.
+msgid "Sounds"
+msgstr "Dźwięki"
+
+#. The Credits screen, a heading. Under it are names of works and people, which stay as they are.
+msgid "Art, edited for this game"
+msgstr "Grafika, zmieniona na potrzeby gry"
+
+#. The Credits screen, a heading. Under it are names of works and people, which stay as they are. This one is the drawing that the game's own spiders come from.
+msgid "The spiders are drawn after"
+msgstr "Pająki narysowano na podstawie"
+
+#. The Credits screen, a heading. Under it are names of works and people, which stay as they are. This one is the site the sounds and the art are from.
+msgid "Where they come from"
+msgstr "Źródło"
+
+#. The Credits screen, a heading. Under it are names of works and people, which stay as they are. This one is a font.
+msgid "Chinese, Japanese and Korean letters"
+msgstr "Znaki chińskie, japońskie i koreańskie"
+
+#. The Credits screen, a heading. Under it are names of works and people, which stay as they are.
+msgid "Made with Godot Engine (MIT License)"
+msgstr "Stworzono w Godot Engine (licencja MIT)"
+
+#. The ending screen, from the second time on: which New Game+ this was.
+msgid "New Game+ %d"
+msgstr "Nowa gra+ %d"
+
+#. A percentage: the volumes, and the ending. %% is the sign.
+msgid "%s%%"
+msgstr "%s%%"
+
+#. In play, at the top of the screen, for 5 seconds. Short: there is a game going on. The player just took the power to jump again in the air.
+msgid "You got double jump"
+msgstr "Zdobyto podwójny skok"
+
+#. In play, at the top of the screen, for 5 seconds. Short: there is a game going on. %s is where the keys are drawn, one to three of them side by side.
+msgid "Press %s to jump or double jump"
+msgstr "Aby skoczyć lub wykonać podwójny skok, naciśnij %s"
+
+#. In play, at the top of the screen, for 5 seconds. Short: there is a game going on. The player just took the power to dash.
+msgid "You got dash"
+msgstr "Zdobyto zryw"
+
+#. In play, at the top of the screen, for 5 seconds. Short: there is a game going on. %s is where the keys are drawn, one to three of them side by side.
+msgid "Press %s to dash"
+msgstr "Aby wykonać zryw, naciśnij %s"
+
+#. In play, at the top of the screen, for 5 seconds. Short: there is a game going on. %s is where the keys are drawn, one to three of them side by side.
+msgid "Press %s to grab boxes or interact with levers"
+msgstr "Aby chwycić skrzynię lub użyć dźwigni, naciśnij %s"

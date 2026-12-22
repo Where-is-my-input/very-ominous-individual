@@ -1,0 +1,212 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Very Ominous InDividual\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8-bit\n"
+"X-Checked-By: nobody yet, first pass by Claude\n"
+
+#. The main menu, and the title of the screen it opens: which key does what.
+msgid "Controls"
+msgstr "조작법"
+
+#. The Controls screen, a list: movement, jump, dash, grab, pause.
+msgid "Movement"
+msgstr "이동"
+
+#. The Controls screen, a list: movement, jump, dash, grab, pause.
+msgid "Jump"
+msgstr "점프"
+
+#. The Controls screen, a list: movement, jump, dash, grab, pause. A very fast rush sideways, also in the air. The same word as in the notices.
+msgid "Dash"
+msgstr "대시"
+
+#. The Controls screen, a list: movement, jump, dash, grab, pause. Holds a box, pulls a lever.
+msgid "Grab/Interact"
+msgstr "잡기/상호작용"
+
+#. The Controls screen, a list: movement, jump, dash, grab, pause.
+msgid "Pause"
+msgstr "일시정지"
+
+#. A button that goes back to the main menu: under Controls, Credits and the ending, and in the pause menu.
+msgid "Main Menu"
+msgstr "메인 메뉴"
+
+#. The main menu, and the title of the screen it opens: who made what.
+msgid "Credits"
+msgstr "크레딧"
+
+#. The ending screen, over a number. How long the run took.
+msgid "Final time"
+msgstr "클리어 타임"
+
+#. The ending screen, over a number.
+msgid "Deaths"
+msgstr "사망 횟수"
+
+#. The ending screen, over a number. How much of what there is to find was found, in %.
+msgid "Completion"
+msgstr "달성률"
+
+#. Settings, before the name of the language; and the title of the list it opens.
+msgid "Language"
+msgstr "언어"
+
+#. The last row of the settings and of the languages.
+msgid "Back"
+msgstr "뒤로"
+
+#. The main menu. Always from the beginning: a run is not saved.
+msgid "Start Game"
+msgstr "게임 시작"
+
+#. The main menu and the pause menu, and the title of the screen it opens.
+msgid "Settings"
+msgstr "설정"
+
+#. The main menu. A switch, on or off: the time of the run shows in play.
+msgid "In Game Timer"
+msgstr "타이머 표시"
+
+#. The title of the pause menu.
+msgid "Paused"
+msgstr "일시정지"
+
+#. The pause menu: closes it, and the run goes on.
+msgid "Continue"
+msgstr "계속하기"
+
+#. The pause menu: the player goes back to the last checkpoint.
+msgid "Return to checkpoint"
+msgstr "체크포인트로 돌아가기"
+
+#. Settings, before a line with a handle and a percentage.
+msgid "Music volume"
+msgstr "배경음"
+
+#. Settings, before a line with a handle and a percentage. All sounds but the music.
+msgid "Effects volume"
+msgstr "효과음"
+
+#. Settings, a switch.
+msgid "Fullscreen"
+msgstr "전체 화면"
+
+#. Settings, in a browser only, under the switch: the browser waits for a press.
+msgid "Press a key or click to go fullscreen"
+msgstr "아무 키나 누르거나 클릭하면 전체 화면으로 바뀝니다"
+
+#. A key, as it is printed on the keyboard. Drawn as a key, on the Controls screen and in the notices.
+msgid "Space"
+msgstr "스페이스바"
+
+#. A key, as it is printed on the keyboard. Drawn as a key, on the Controls screen and in the notices.
+msgid "Enter"
+msgstr "Enter"
+
+#. A key, as it is printed on the keyboard. Drawn as a key, on the Controls screen and in the notices.
+msgid "Escape"
+msgstr "Esc"
+
+#. A key, as it is printed on the keyboard. Drawn as a key, on the Controls screen and in the notices.
+msgid "Shift"
+msgstr "Shift"
+
+#. A key, as it is printed on the keyboard. Drawn as a key, on the Controls screen and in the notices.
+msgid "Ctrl"
+msgstr "Ctrl"
+
+#. A PlayStation button, in the same places as the keys.
+msgid "Cross"
+msgstr "×"
+
+#. A PlayStation button, in the same places as the keys.
+msgid "Circle"
+msgstr "○"
+
+#. A PlayStation button, in the same places as the keys.
+msgid "Square"
+msgstr "□"
+
+#. Part of a gamepad, on the Controls screen.
+msgid "Left stick"
+msgstr "왼쪽 스틱"
+
+#. Part of a gamepad, on the Controls screen: the cross of four directions.
+msgid "D-pad"
+msgstr "십자키"
+
+#. A key, as it is printed on the keyboard. Drawn as a key, on the Controls screen and in the notices. The four together.
+msgid "Arrow Keys"
+msgstr "방향키"
+
+#. A key, as it is printed on the keyboard. Drawn as a key, on the Controls screen and in the notices. %s is a number.
+msgid "KeyPad %s"
+msgstr "숫자패드 %s"
+
+#. The Credits screen, a heading. Under it are names of works and people, which stay as they are.
+msgid "Code and some art"
+msgstr "코드와 일부 아트"
+
+#. The Credits screen. Godot Wild Jam is an event where games are made in some days.
+msgid "Made for Godot Wild Jam #69"
+msgstr "Godot Wild Jam #69 출품작"
+
+#. The Credits screen, a heading. Under it are names of works and people, which stay as they are.
+msgid "Music"
+msgstr "음악"
+
+#. The Credits screen, a heading. Under it are names of works and people, which stay as they are.
+msgid "Sounds"
+msgstr "효과음"
+
+#. The Credits screen, a heading. Under it are names of works and people, which stay as they are.
+msgid "Art, edited for this game"
+msgstr "아트 (이 게임에 맞게 수정)"
+
+#. The Credits screen, a heading. Under it are names of works and people, which stay as they are. This one is the drawing that the game's own spiders come from.
+msgid "The spiders are drawn after"
+msgstr "거미의 원안"
+
+#. The Credits screen, a heading. Under it are names of works and people, which stay as they are. This one is the site the sounds and the art are from.
+msgid "Where they come from"
+msgstr "소재 출처"
+
+#. The Credits screen, a heading. Under it are names of works and people, which stay as they are. This one is a font.
+msgid "Chinese, Japanese and Korean letters"
+msgstr "한중일 글꼴"
+
+#. The Credits screen, a heading. Under it are names of works and people, which stay as they are.
+msgid "Made with Godot Engine (MIT License)"
+msgstr "Godot Engine으로 제작 (MIT 라이선스)"
+
+#. The ending screen, from the second time on: which New Game+ this was.
+msgid "New Game+ %d"
+msgstr "새 게임+ %d"
+
+#. A percentage: the volumes, and the ending. %% is the sign.
+msgid "%s%%"
+msgstr "%s%%"
+
+#. In play, at the top of the screen, for 5 seconds. Short: there is a game going on. The player just took the power to jump again in the air.
+msgid "You got double jump"
+msgstr "2단 점프를 얻었다"
+
+#. In play, at the top of the screen, for 5 seconds. Short: there is a game going on. %s is where the keys are drawn, one to three of them side by side.
+msgid "Press %s to jump or double jump"
+msgstr "%s 눌러 점프 또는 2단 점프"
+
+#. In play, at the top of the screen, for 5 seconds. Short: there is a game going on. The player just took the power to dash.
+msgid "You got dash"
+msgstr "대시를 얻었다"
+
+#. In play, at the top of the screen, for 5 seconds. Short: there is a game going on. %s is where the keys are drawn, one to three of them side by side.
+msgid "Press %s to dash"
+msgstr "%s 눌러 대시"
+
+#. In play, at the top of the screen, for 5 seconds. Short: there is a game going on. %s is where the keys are drawn, one to three of them side by side.
+msgid "Press %s to grab boxes or interact with levers"
+msgstr "%s 눌러 상자를 잡거나 레버를 당기기"

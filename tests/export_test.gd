@@ -4,7 +4,7 @@ extends WimiTestCase
 const PRESETS := "res://export_presets.cfg"
 # Godot loads these by itself: no file of the game names them.
 const BY_THE_ENGINE: Array[String] = ["res://default_bus_layout.tres"]
-const KINDS: Array[String] = ["gd", "tscn", "tres", "png", "svg", "wav", "ogg"]
+const KINDS: Array[String] = ["gd", "tscn", "tres", "png", "svg", "wav", "ogg", "otf", "po"]
 
 func test_no_test_code_ships() -> void:
 	var shipped := WimiExportPaths.test_code_shipped()
@@ -21,6 +21,13 @@ func test_nothing_shipped_loads_what_stays_out() -> void:
 	for preset: String in filters:
 		for path: String in needed:
 			check(!WimiExportPaths.leaves_out(path, filters[preset] as PackedStringArray), "%s needs %s" % [preset, path])
+
+func test_the_licence_of_the_letters_ships() -> void:
+	var presets := ConfigFile.new()
+	presets.load(PRESETS)
+	for section in presets.get_sections():
+		if presets.has_section_key(section, "include_filter"):
+			check((presets.get_value(section, "include_filter") as String).contains("Fonts/OFL.txt"), section)
 
 func test_everything_shipped_is_loaded() -> void:
 	var needed := loadedByTheGame()

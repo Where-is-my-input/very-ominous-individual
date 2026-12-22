@@ -1,0 +1,212 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Very Ominous InDividual\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8-bit\n"
+"X-Checked-By: nobody yet, first pass by Claude\n"
+
+#. The main menu, and the title of the screen it opens: which key does what.
+msgid "Controls"
+msgstr "Commandes"
+
+#. The Controls screen, a list: movement, jump, dash, grab, pause.
+msgid "Movement"
+msgstr "Se déplacer"
+
+#. The Controls screen, a list: movement, jump, dash, grab, pause.
+msgid "Jump"
+msgstr "Sauter"
+
+#. The Controls screen, a list: movement, jump, dash, grab, pause. A very fast rush sideways, also in the air. The same word as in the notices.
+msgid "Dash"
+msgstr "S'élancer"
+
+#. The Controls screen, a list: movement, jump, dash, grab, pause. Holds a box, pulls a lever.
+msgid "Grab/Interact"
+msgstr "Saisir/Utiliser"
+
+#. The Controls screen, a list: movement, jump, dash, grab, pause.
+msgid "Pause"
+msgstr "Pause"
+
+#. A button that goes back to the main menu: under Controls, Credits and the ending, and in the pause menu.
+msgid "Main Menu"
+msgstr "Menu principal"
+
+#. The main menu, and the title of the screen it opens: who made what.
+msgid "Credits"
+msgstr "Crédits"
+
+#. The ending screen, over a number. How long the run took.
+msgid "Final time"
+msgstr "Temps final"
+
+#. The ending screen, over a number.
+msgid "Deaths"
+msgstr "Morts"
+
+#. The ending screen, over a number. How much of what there is to find was found, in %.
+msgid "Completion"
+msgstr "Progression"
+
+#. Settings, before the name of the language; and the title of the list it opens.
+msgid "Language"
+msgstr "Langue"
+
+#. The last row of the settings and of the languages.
+msgid "Back"
+msgstr "Retour"
+
+#. The main menu. Always from the beginning: a run is not saved.
+msgid "Start Game"
+msgstr "Commencer"
+
+#. The main menu and the pause menu, and the title of the screen it opens.
+msgid "Settings"
+msgstr "Paramètres"
+
+#. The main menu. A switch, on or off: the time of the run shows in play.
+msgid "In Game Timer"
+msgstr "Chronomètre"
+
+#. The title of the pause menu.
+msgid "Paused"
+msgstr "Pause"
+
+#. The pause menu: closes it, and the run goes on.
+msgid "Continue"
+msgstr "Reprendre"
+
+#. The pause menu: the player goes back to the last checkpoint.
+msgid "Return to checkpoint"
+msgstr "Revenir au point de contrôle"
+
+#. Settings, before a line with a handle and a percentage.
+msgid "Music volume"
+msgstr "Musique"
+
+#. Settings, before a line with a handle and a percentage. All sounds but the music.
+msgid "Effects volume"
+msgstr "Effets sonores"
+
+#. Settings, a switch.
+msgid "Fullscreen"
+msgstr "Plein écran"
+
+#. Settings, in a browser only, under the switch: the browser waits for a press.
+msgid "Press a key or click to go fullscreen"
+msgstr "Appuyez sur une touche ou cliquez pour passer en plein écran"
+
+#. A key, as it is printed on the keyboard. Drawn as a key, on the Controls screen and in the notices.
+msgid "Space"
+msgstr "Espace"
+
+#. A key, as it is printed on the keyboard. Drawn as a key, on the Controls screen and in the notices.
+msgid "Enter"
+msgstr "Entrée"
+
+#. A key, as it is printed on the keyboard. Drawn as a key, on the Controls screen and in the notices.
+msgid "Escape"
+msgstr "Échap"
+
+#. A key, as it is printed on the keyboard. Drawn as a key, on the Controls screen and in the notices.
+msgid "Shift"
+msgstr "Maj"
+
+#. A key, as it is printed on the keyboard. Drawn as a key, on the Controls screen and in the notices.
+msgid "Ctrl"
+msgstr "Ctrl"
+
+#. A PlayStation button, in the same places as the keys.
+msgid "Cross"
+msgstr "Croix"
+
+#. A PlayStation button, in the same places as the keys.
+msgid "Circle"
+msgstr "Rond"
+
+#. A PlayStation button, in the same places as the keys.
+msgid "Square"
+msgstr "Carré"
+
+#. Part of a gamepad, on the Controls screen.
+msgid "Left stick"
+msgstr "Stick gauche"
+
+#. Part of a gamepad, on the Controls screen: the cross of four directions.
+msgid "D-pad"
+msgstr "Croix directionnelle"
+
+#. A key, as it is printed on the keyboard. Drawn as a key, on the Controls screen and in the notices. The four together.
+msgid "Arrow Keys"
+msgstr "Flèches"
+
+#. A key, as it is printed on the keyboard. Drawn as a key, on the Controls screen and in the notices. %s is a number.
+msgid "KeyPad %s"
+msgstr "Pavé num. %s"
+
+#. The Credits screen, a heading. Under it are names of works and people, which stay as they are.
+msgid "Code and some art"
+msgstr "Code et une partie des graphismes"
+
+#. The Credits screen. Godot Wild Jam is an event where games are made in some days.
+msgid "Made for Godot Wild Jam #69"
+msgstr "Créé pour la Godot Wild Jam #69"
+
+#. The Credits screen, a heading. Under it are names of works and people, which stay as they are.
+msgid "Music"
+msgstr "Musique"
+
+#. The Credits screen, a heading. Under it are names of works and people, which stay as they are.
+msgid "Sounds"
+msgstr "Effets sonores"
+
+#. The Credits screen, a heading. Under it are names of works and people, which stay as they are.
+msgid "Art, edited for this game"
+msgstr "Graphismes, modifiés pour ce jeu"
+
+#. The Credits screen, a heading. Under it are names of works and people, which stay as they are. This one is the drawing that the game's own spiders come from.
+msgid "The spiders are drawn after"
+msgstr "Les araignées sont dessinées d'après"
+
+#. The Credits screen, a heading. Under it are names of works and people, which stay as they are. This one is the site the sounds and the art are from.
+msgid "Where they come from"
+msgstr "Provenance"
+
+#. The Credits screen, a heading. Under it are names of works and people, which stay as they are. This one is a font.
+msgid "Chinese, Japanese and Korean letters"
+msgstr "Caractères chinois, japonais et coréens"
+
+#. The Credits screen, a heading. Under it are names of works and people, which stay as they are.
+msgid "Made with Godot Engine (MIT License)"
+msgstr "Créé avec Godot Engine (licence MIT)"
+
+#. The ending screen, from the second time on: which New Game+ this was.
+msgid "New Game+ %d"
+msgstr "Nouvelle partie+ %d"
+
+#. A percentage: the volumes, and the ending. %% is the sign.
+msgid "%s%%"
+msgstr "%s %%"
+
+#. In play, at the top of the screen, for 5 seconds. Short: there is a game going on. The player just took the power to jump again in the air.
+msgid "You got double jump"
+msgstr "Vous pouvez faire un double saut"
+
+#. In play, at the top of the screen, for 5 seconds. Short: there is a game going on. %s is where the keys are drawn, one to three of them side by side.
+msgid "Press %s to jump or double jump"
+msgstr "Appuyez sur %s pour sauter ou faire un double saut"
+
+#. In play, at the top of the screen, for 5 seconds. Short: there is a game going on. The player just took the power to dash.
+msgid "You got dash"
+msgstr "Vous pouvez vous élancer"
+
+#. In play, at the top of the screen, for 5 seconds. Short: there is a game going on. %s is where the keys are drawn, one to three of them side by side.
+msgid "Press %s to dash"
+msgstr "Appuyez sur %s pour vous élancer"
+
+#. In play, at the top of the screen, for 5 seconds. Short: there is a game going on. %s is where the keys are drawn, one to three of them side by side.
+msgid "Press %s to grab boxes or interact with levers"
+msgstr "Appuyez sur %s pour saisir une caisse ou tirer un levier"

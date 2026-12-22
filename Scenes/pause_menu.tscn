@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://Scenes/settings_rows.tscn" id="4_settings"]
 [ext_resource type="Script" path="res://Scenes/ink_focus.gd" id="5_focus"]
 [ext_resource type="PackedScene" path="res://Scenes/heading.tscn" id="6_heading"]
+[ext_resource type="PackedScene" path="res://Scenes/language_rows.tscn" id="7_language"]
 
 [node name="pauseMenu" type="CanvasLayer"]
 process_mode = 3
@@ -80,6 +81,10 @@ alignment = 0
 
 [node name="SettingsRows" parent="CenterContainer/Panel/Column/Screens" instance=ExtResource("4_settings")]
 unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="LanguageRows" parent="CenterContainer/Panel/Column/Screens" instance=ExtResource("7_language")]
 visible = false
 layout_mode = 2
 

@@ -1,9 +1,10 @@
 extends WimiSettings
-## Autoload "Settings": music and effects volume, and fullscreen. A change is
+## Autoload "Settings": music and effects volume, fullscreen and the language. A change is
 ## applied and saved at once (user://settings.cfg), and the file is read before
 ## the first scene, so before the first sound.
 ## 100% is the level default_bus_layout.tres gives the bus.
 
+const Languages := preload("res://languages.gd")
 ## A press as short as this may still be answered by the browser: say nothing.
 const HINT_DELAY_MSEC := 500
 
@@ -13,9 +14,12 @@ var onWeb := OS.has_feature("web")
 ## Whether the window was fullscreen when last looked at.
 var wasFullscreen := false
 var waitingSince := 0
+## What the system or the browser speaks: the game does too until the player chooses.
+var systemLocale := OS.get_locale()
 
 func _init() -> void:
-	audio_buses = ["Music", "Sfx"]
+	audio_buses = ["Music", "Sfx"] # l10n-skip: buses
+	language_codes = Languages.NAMES.keys()
 	# No rebinding: the Input Map stays as the project has it.
 	bindable_groups = [{"title": "", "actions": []}]
 	save_on_change = true
@@ -26,6 +30,13 @@ func _ready() -> void:
 	super()
 	if DisplayServer.get_name() != "headless":
 		get_tree().process_frame.connect(func() -> void: followWindow(get_window().mode))
+
+## The language of the game now: the chosen one, or the nearest to the system's.
+func spoken() -> String:
+	return language if language != "" else Languages.nearest(systemLocale)
+
+func _set_locale(_code: String) -> void:
+	Languages.speak(spoken())
 
 func isFullscreen() -> bool:
 	return window_mode != WindowMode.WINDOWED

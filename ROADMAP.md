@@ -52,12 +52,12 @@ The queue at a glance, in its order.
 - N11 (S) - credits and licences in a file (built; the licences need you to open their pages)
 
 **Tier C**
-- N13 (M) - a UI that is easier to use and looks better (being built: Claude)
+- N13 (M) - a UI that is easier to use and looks better (built; waiting for you to look at each screen)
 - N18 (L) - the whole visuals reworked (all built; waiting for you to see every area and accept it)
 - N22 (M) - the main character redrawn and animated (built on branch `n22`, waiting on your answer in QUESTIONS.md)
 
 **Tier D**
-- N16 (M) - the game in more than one language (after N13)
+- N16 (M) - the game in more than one language (being built: Claude)
 
 **Tier E**
 - N17 (M) - a release build, checked and ready to upload (last, after everything above)
@@ -166,6 +166,18 @@ run, and R no longer does it); N18 has its look, its style and who makes it.
   - One look for all screens, readable bars, controller focus, text through `tr()`. `wimi_ui`,
     `wimi_scene` (fades) and `wimi_input` (prompts).
   - **Done when:** you've looked at each screen and accepted it.
+  - 🔶 **Built (22 December 2026), waiting for you to look at each screen.** Every screen and bar is in the
+    game's pen strokes.
+    - **Menus:** one scene behind them all (the lamp, the trees, the fog); a white brush stroke marks the row
+      in use. Your title lettering is unchanged, and can be read now. The jam's logo and cards are gone; the
+      Credits still name the jam. Credits is the last row.
+    - **In play:** a heart and a bar for health, in the top left corner; the heart breaks when health is low.
+      The winged eye and the comet fill up as jump and dash come back.
+    - **Notices and Controls** draw the keys, or the pad's buttons, of the device in use.
+    - Back leaves the ending too. The In Game Timer row no longer vanishes when it is on.
+    - **Tests:** all 161 of the game's pass, and the modules' 410. Every screen fits from 640x360 to
+      1920x1080, and with texts 40% longer. Built by an Opus agent at high effort.
+    - **Not verified:** a real pad, a browser, a phone or a weaker PC.
 
 - N14. Volume and fullscreen settings that are kept. ✅ Built 22 December 2026
   ([notes](docs/roadmap-built.md#n14-volume-and-fullscreen-settings-that-are-kept)).
@@ -251,6 +263,10 @@ run, and R no longer does it); N18 has its look, its style and who makes it.
   the goal ("Small full release").
   - **Your answer (21 December 2026):** which languages: "the most important ones based on steam". Take
     them from Steam's own language figures when the item starts, and check the font has their letters.
+  - Steam's figures for November 2026 ([survey](https://store.steampowered.com/hwsurvey/)), all above 1%: English
+    39.5, Simplified Chinese 21.9, Russian 10.2, Spanish 4.7, Brazilian Portuguese 4.3, German 2.9, French 2.4,
+    Japanese 2.3, Polish 1.8, Korean 1.3, Turkish 1.3, Traditional Chinese 1.3. These 12 are picked: 94% of
+    Steam's users.
   - N13 already puts the text through `tr()`.
   - **Done when:** every text shows in each language you pick, chosen in the settings (N14).
 
@@ -270,9 +286,6 @@ Bugs and gaps found while building something else, not fixed on the way.
 - The movement row on the Controls screen says WASD on every keyboard layout (from N1).
 - The music is an uncompressed WAV: 59 MB of the 63 MB build, which a browser has to download before
   playing (from N12; for N17).
-
-- "In Game Timer" on the main menu probably turns black on black when it is on and not selected (from N14,
-  not checked; for N13).
 
 ## Later
 Ideas outside the queue, not to be started until you say so.

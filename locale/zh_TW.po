@@ -1,0 +1,212 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Very Ominous InDividual\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8-bit\n"
+"X-Checked-By: nobody yet, first pass by Claude\n"
+
+#. The main menu, and the title of the screen it opens: which key does what.
+msgid "Controls"
+msgstr "操作說明"
+
+#. The Controls screen, a list: movement, jump, dash, grab, pause.
+msgid "Movement"
+msgstr "移動"
+
+#. The Controls screen, a list: movement, jump, dash, grab, pause.
+msgid "Jump"
+msgstr "跳躍"
+
+#. The Controls screen, a list: movement, jump, dash, grab, pause. A very fast rush sideways, also in the air. The same word as in the notices.
+msgid "Dash"
+msgstr "衝刺"
+
+#. The Controls screen, a list: movement, jump, dash, grab, pause. Holds a box, pulls a lever.
+msgid "Grab/Interact"
+msgstr "抓取/互動"
+
+#. The Controls screen, a list: movement, jump, dash, grab, pause.
+msgid "Pause"
+msgstr "暫停"
+
+#. A button that goes back to the main menu: under Controls, Credits and the ending, and in the pause menu.
+msgid "Main Menu"
+msgstr "主選單"
+
+#. The main menu, and the title of the screen it opens: who made what.
+msgid "Credits"
+msgstr "製作名單"
+
+#. The ending screen, over a number. How long the run took.
+msgid "Final time"
+msgstr "最終時間"
+
+#. The ending screen, over a number.
+msgid "Deaths"
+msgstr "死亡次數"
+
+#. The ending screen, over a number. How much of what there is to find was found, in %.
+msgid "Completion"
+msgstr "完成度"
+
+#. Settings, before the name of the language; and the title of the list it opens.
+msgid "Language"
+msgstr "語言"
+
+#. The last row of the settings and of the languages.
+msgid "Back"
+msgstr "返回"
+
+#. The main menu. Always from the beginning: a run is not saved.
+msgid "Start Game"
+msgstr "開始遊戲"
+
+#. The main menu and the pause menu, and the title of the screen it opens.
+msgid "Settings"
+msgstr "設定"
+
+#. The main menu. A switch, on or off: the time of the run shows in play.
+msgid "In Game Timer"
+msgstr "顯示計時器"
+
+#. The title of the pause menu.
+msgid "Paused"
+msgstr "已暫停"
+
+#. The pause menu: closes it, and the run goes on.
+msgid "Continue"
+msgstr "繼續遊戲"
+
+#. The pause menu: the player goes back to the last checkpoint.
+msgid "Return to checkpoint"
+msgstr "返回檢查點"
+
+#. Settings, before a line with a handle and a percentage.
+msgid "Music volume"
+msgstr "音樂音量"
+
+#. Settings, before a line with a handle and a percentage. All sounds but the music.
+msgid "Effects volume"
+msgstr "音效音量"
+
+#. Settings, a switch.
+msgid "Fullscreen"
+msgstr "全螢幕"
+
+#. Settings, in a browser only, under the switch: the browser waits for a press.
+msgid "Press a key or click to go fullscreen"
+msgstr "按任意鍵或點擊以進入全螢幕"
+
+#. A key, as it is printed on the keyboard. Drawn as a key, on the Controls screen and in the notices.
+msgid "Space"
+msgstr "空白鍵"
+
+#. A key, as it is printed on the keyboard. Drawn as a key, on the Controls screen and in the notices.
+msgid "Enter"
+msgstr "Enter"
+
+#. A key, as it is printed on the keyboard. Drawn as a key, on the Controls screen and in the notices.
+msgid "Escape"
+msgstr "Esc"
+
+#. A key, as it is printed on the keyboard. Drawn as a key, on the Controls screen and in the notices.
+msgid "Shift"
+msgstr "Shift"
+
+#. A key, as it is printed on the keyboard. Drawn as a key, on the Controls screen and in the notices.
+msgid "Ctrl"
+msgstr "Ctrl"
+
+#. A PlayStation button, in the same places as the keys.
+msgid "Cross"
+msgstr "×"
+
+#. A PlayStation button, in the same places as the keys.
+msgid "Circle"
+msgstr "○"
+
+#. A PlayStation button, in the same places as the keys.
+msgid "Square"
+msgstr "□"
+
+#. Part of a gamepad, on the Controls screen.
+msgid "Left stick"
+msgstr "左搖桿"
+
+#. Part of a gamepad, on the Controls screen: the cross of four directions.
+msgid "D-pad"
+msgstr "十字鍵"
+
+#. A key, as it is printed on the keyboard. Drawn as a key, on the Controls screen and in the notices. The four together.
+msgid "Arrow Keys"
+msgstr "方向鍵"
+
+#. A key, as it is printed on the keyboard. Drawn as a key, on the Controls screen and in the notices. %s is a number.
+msgid "KeyPad %s"
+msgstr "數字鍵盤 %s"
+
+#. The Credits screen, a heading. Under it are names of works and people, which stay as they are.
+msgid "Code and some art"
+msgstr "程式與部分美術"
+
+#. The Credits screen. Godot Wild Jam is an event where games are made in some days.
+msgid "Made for Godot Wild Jam #69"
+msgstr "為 Godot Wild Jam #69 製作"
+
+#. The Credits screen, a heading. Under it are names of works and people, which stay as they are.
+msgid "Music"
+msgstr "音樂"
+
+#. The Credits screen, a heading. Under it are names of works and people, which stay as they are.
+msgid "Sounds"
+msgstr "音效"
+
+#. The Credits screen, a heading. Under it are names of works and people, which stay as they are.
+msgid "Art, edited for this game"
+msgstr "美術素材（為本遊戲修改）"
+
+#. The Credits screen, a heading. Under it are names of works and people, which stay as they are. This one is the drawing that the game's own spiders come from.
+msgid "The spiders are drawn after"
+msgstr "蜘蛛的原型"
+
+#. The Credits screen, a heading. Under it are names of works and people, which stay as they are. This one is the site the sounds and the art are from.
+msgid "Where they come from"
+msgstr "素材來源"
+
+#. The Credits screen, a heading. Under it are names of works and people, which stay as they are. This one is a font.
+msgid "Chinese, Japanese and Korean letters"
+msgstr "中日韓字型"
+
+#. The Credits screen, a heading. Under it are names of works and people, which stay as they are.
+msgid "Made with Godot Engine (MIT License)"
+msgstr "使用 Godot Engine 製作（MIT 授權）"
+
+#. The ending screen, from the second time on: which New Game+ this was.
+msgid "New Game+ %d"
+msgstr "新遊戲+ %d"
+
+#. A percentage: the volumes, and the ending. %% is the sign.
+msgid "%s%%"
+msgstr "%s%%"
+
+#. In play, at the top of the screen, for 5 seconds. Short: there is a game going on. The player just took the power to jump again in the air.
+msgid "You got double jump"
+msgstr "獲得二段跳"
+
+#. In play, at the top of the screen, for 5 seconds. Short: there is a game going on. %s is where the keys are drawn, one to three of them side by side.
+msgid "Press %s to jump or double jump"
+msgstr "按 %s 跳躍或二段跳"
+
+#. In play, at the top of the screen, for 5 seconds. Short: there is a game going on. The player just took the power to dash.
+msgid "You got dash"
+msgstr "獲得衝刺"
+
+#. In play, at the top of the screen, for 5 seconds. Short: there is a game going on. %s is where the keys are drawn, one to three of them side by side.
+msgid "Press %s to dash"
+msgstr "按 %s 衝刺"
+
+#. In play, at the top of the screen, for 5 seconds. Short: there is a game going on. %s is where the keys are drawn, one to three of them side by side.
+msgid "Press %s to grab boxes or interact with levers"
+msgstr "按 %s 抓住箱子或拉動拉桿"

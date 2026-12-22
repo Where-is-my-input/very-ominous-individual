@@ -9,6 +9,8 @@ const WORLD := "res://Scenes/world.tscn"
 const ENDING := "res://Scenes/game_over.tscn"
 const InkGauge := preload("res://Scenes/ink_gauge.gd")
 const InkSymbol := preload("res://Scenes/ink_symbol.gd")
+const InkSlider := preload("res://Scenes/ink_slider.gd")
+const Languages := preload("res://languages.gd")
 const LONGER := 0.4 # of each text, on top of it
 const LOCALE := "eo" # one the game has no text in
 
@@ -172,6 +174,29 @@ func test_nothing_is_cut_off_or_on_top_of_something() -> void:
 	check_gt(tr("Controls").length(), "Controls".length() + 2, "longer texts")
 	await everyScreen("with longer text")
 
+func test_nothing_is_cut_off_in_any_language() -> void:
+	for code in Languages.NAMES:
+		Settings.set_language(code)
+		await everyScreen("in " + code)
+		await open(MENU)
+		(scene().get_node("%Settings") as Button).pressed.emit()
+		await settle()
+		fitsItsRow(code)
+
+## The names of the settings are drawn as large as the others, and in Chinese, Japanese
+## and Korean what may take two lines takes one: a browser build can't tell where to cut it.
+func fitsItsRow(code: String) -> void:
+	var rows := scene().get_node("%SettingsRows")
+	var font := rows.get_node("%Music").get_theme_font(&"font", &"Button") as Font
+	for row: InkSlider in [rows.get_node("%Music"), rows.get_node("%Effects")]:
+		var wide := font.get_string_size(tr(row.title), HORIZONTAL_ALIGNMENT_LEFT, -1, 27).x
+		check_le(wide, row.size.x * InkSlider.NAME_PART - 8.0, "%s: %s" % [code, tr(row.title)])
+		check_le(font.get_string_size(tr("%s%%") % 100, HORIZONTAL_ALIGNMENT_LEFT, -1, 27).x, InkSlider.VALUE_ROOM, code)
+	check_eq((rows.get_node("%Fullscreen") as Control).get_theme_font_size(&"font_size"), 27, "%s: the switch" % code)
+	if Languages.LETTERS.has(code):
+		var hint := rows.get_node("%Hint") as Label
+		check_le(font.get_string_size(tr(hint.text), HORIZONTAL_ALIGNMENT_LEFT, -1, 19).x, 580.0, "%s: the hint" % code)
+
 func everyScreen(how: String) -> void:
 	Stats.newGame = 1
 	Stats.showTimer = true
@@ -180,9 +205,14 @@ func everyScreen(how: String) -> void:
 	(scene().get_node("%Settings") as Button).pressed.emit()
 	await settle()
 	laidOut("the settings " + how)
+	(scene().get_node("%SettingsRows/%Language") as Button).pressed.emit()
+	await settle()
+	laidOut("the languages " + how)
 	for path: String in [CONTROLS, CREDITS, ENDING]:
 		await open(path)
 		laidOut("%s on keys %s" % [path, how])
+		if path == CREDITS:
+			creditsFit(how)
 		if path == CONTROLS:
 			await tap(JOY_BUTTON_X)
 			laidOut("%s on a pad %s" % [path, how])
@@ -202,6 +232,9 @@ func everyScreen(how: String) -> void:
 	pauseRow("Settings").pressed.emit()
 	await settle()
 	laidOut("its settings " + how, scene().get_node("pauseMenu"))
+	(scene().get_node("pauseMenu/%SettingsRows/%Language") as Button).pressed.emit()
+	await settle()
+	laidOut("its languages " + how, scene().get_node("pauseMenu"))
 	get_tree().paused = false
 
 ## All that says or shows something is on the screen, as large as it needs to be, and
@@ -221,6 +254,15 @@ func laidOut(where: String, root: Node = scene()) -> void:
 		check(rect.size.x >= needs.x - 0.5 && rect.size.y >= needs.y - 0.5, "%s: %s has its room" % [where, named(parts[i])])
 		for j in range(i + 1, parts.size()):
 			check(!rect.grow(-1.0).intersects(parts[j].get_global_rect()), "%s: %s is clear of %s" % [where, named(parts[i]), named(parts[j])])
+
+## Each line of the credits is no wider than their room.
+func creditsFit(how: String) -> void:
+	var room := (scene().get_node("%Text") as Control).get_global_rect()
+	for label: Label in scene().get_node("%Text").find_children("*", "Label", true, false):
+		if label.is_visible_in_tree():
+			check_le(label.get_global_rect().end.x, room.end.x + 0.5, "the credits %s: %s" % [how, label.text])
+			if Languages.LETTERS.has(Settings.spoken()) && label.get_theme_font_size(&"font_size") == 27:
+				check_eq(label.get_line_count(), 1, "%s: %s" % [how, label.text])
 
 func inScroll(part: Node) -> bool:
 	return part.find_parent("Text") is ScrollContainer

@@ -3,6 +3,7 @@ extends Node
 
 const MainMenu := preload("res://Scenes/main_menu.gd")
 ## Titles and names stay as their authors write them; the rest is translated.
+# l10n-skip-begin: names
 const SOUNDS: Array[Array] = [
 	["Zippo click sound", "dawith", "CC0"],
 	["Wind", "IgnasD", "CC0"],
@@ -15,6 +16,9 @@ const SOUNDS: Array[Array] = [
 const TILES := ["Platformer Art Complete Pack", "Kenney", "CC0"]
 ## The spiders of today are a new drawing of theirs.
 const SPIDERS := ["Platformer Bugs from Last Escape", "Stephen Challener (Redshrike), Poss", "CC BY 3.0"]
+## Fonts/*.otf are made from it.
+const LETTERS := ["Noto Sans CJK", "Adobe", "SIL OFL 1.1"]
+# l10n-skip-end
 
 @onready var button: Button = %Back
 @onready var text: WimiTextScroll = %Text
@@ -34,24 +38,26 @@ func _ready() -> void:
 
 func fill() -> void:
 	section(tr("Code and some art"))
-	line("Ikkisoad")
-	line(tr("Made for Godot Wild Jam #69") + "  -  godotwildjam.com", &"Quiet")
+	line("Ikkisoad") # l10n-skip: a name
+	line("%s  -  %s" % [tr("Made for Godot Wild Jam #69"), "godotwildjam.com"], &"Quiet")
 	section(tr("Music"))
-	entry("Endless Void", "Tsorthan Grove")
+	entry("Endless Void", "Tsorthan Grove") # l10n-skip: names
 	section(tr("Sounds"))
 	for sound in SOUNDS:
 		entry(sound[0] as String, "%s, %s" % [sound[1], sound[2]])
-	line("(c) copyright Blender Foundation | apricot.blender.org", &"Quiet")
+	line("(c) copyright Blender Foundation | apricot.blender.org", &"Quiet") # l10n-skip: as they ask for it
 	section(tr("Art, edited for this game"))
 	entry(TILES[0] as String, "%s, %s" % [TILES[1], TILES[2]])
 	section(tr("The spiders are drawn after"))
 	entry(SPIDERS[0] as String, "%s, %s" % [SPIDERS[1], SPIDERS[2]])
 	section(tr("Where they come from"))
 	line("opengameart.org")
-	line("CC BY 3.0: creativecommons.org/licenses/by/3.0", &"Quiet")
+	line("CC BY 3.0: creativecommons.org/licenses/by/3.0", &"Quiet") # l10n-skip: a licence
+	section(tr("Chinese, Japanese and Korean letters"))
+	entry(LETTERS[0] as String, "%s, %s" % [LETTERS[1], LETTERS[2]])
 	section(tr("Made with Godot Engine (MIT License)"))
 	line("godotengine.org/license")
-	line("Copyright (c) 2014-present Godot Engine contributors.\nCopyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.", &"Quiet")
+	line("Copyright (c) 2014-present Godot Engine contributors.\nCopyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.", &"Quiet") # l10n-skip: as its licence has it
 
 func section(title: String) -> void:
 	if column.get_child_count() > 0:

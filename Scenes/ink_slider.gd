@@ -8,7 +8,7 @@ const InkSymbol := preload("res://Scenes/ink_symbol.gd")
 @export var title := ""
 
 const NAME_PART := 0.44 # of the row, for its name
-const VALUE_ROOM := 76.0
+const VALUE_ROOM := 86.0 # "100 %" in French
 const HANDLE := 30.0
 const SMALLEST := 14
 
@@ -21,6 +21,10 @@ func _ready() -> void:
 	focus_exited.connect(queue_redraw)
 	# Set from outside too, without a signal.
 	value_changed.connect(queue_redraw.unbind(1))
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSLATION_CHANGED || what == NOTIFICATION_THEME_CHANGED:
+		queue_redraw()
 
 func margin(side: Side) -> float:
 	return get_theme_stylebox(&"normal", &"Button").get_margin(side)
@@ -61,7 +65,7 @@ func _draw() -> void:
 	if ratio > 0.0:
 		draw_texture_rect(LINE, Rect2(line.position.x, line.position.y - 13.0, middle - line.position.x, 26.0), false, tone)
 	InkSymbol.put(self, InkSymbol.Symbol.DOT, Rect2(middle - HANDLE / 2.0, line.position.y - HANDLE / 2.0, HANDLE, HANDLE), 1.0, tone, Color.TRANSPARENT)
-	draw_string(font, Vector2(size.x - margin(SIDE_RIGHT) - VALUE_ROOM, baseline(font, biggest)), "%d%%" % int(value), HORIZONTAL_ALIGNMENT_RIGHT, VALUE_ROOM, biggest, tone)
+	draw_string(font, Vector2(size.x - margin(SIDE_RIGHT) - VALUE_ROOM, baseline(font, biggest)), tr("%s%%") % int(value), HORIZONTAL_ALIGNMENT_RIGHT, VALUE_ROOM, biggest, tone)
 
 func baseline(font: Font, fontSize: int) -> float:
 	return (size.y + font.get_ascent(fontSize) - font.get_descent(fontSize)) / 2.0
