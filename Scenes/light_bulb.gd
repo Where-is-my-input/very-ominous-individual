@@ -1,5 +1,4 @@
 extends Node2D
-@onready var light_with_shadow = $LightWithShadow
 @onready var light = $Light
 
 var lightEnabled = true
@@ -14,4 +13,3 @@ func switch():
 func setLightState(v):
 	lightEnabled = v
 	light.enabled = v
-	light_with_shadow.enabled = v

@@ -1,28 +1,10 @@
-[gd_scene load_steps=7 format=3 uid="uid://b6rvxoasak8lk"]
+[gd_scene format=3 uid="uid://b6rvxoasak8lk"]
 
 [ext_resource type="Script" uid="uid://b2m0a0jbc2e58" path="res://Scenes/switch.gd" id="1_k0x2f"]
-[ext_resource type="Texture2D" uid="uid://4ebjb7sp27m6" path="res://Art/switchRight.png" id="1_x4tjw"]
-[ext_resource type="Texture2D" uid="uid://clk5h5ulfni6c" path="res://Art/switchLeft.png" id="2_c7a18"]
+[ext_resource type="Material" path="res://Scenes/drawn.tres" id="2_drawn"]
+[ext_resource type="Texture2D" path="res://Art/objects/lever.png" id="3_art"]
 [ext_resource type="AudioStream" uid="uid://c13j2yox7nrkm" path="res://SFX/switch_strength_stove_01.wav" id="4_54cii"]
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_0qbpg"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_x4tjw")
-}],
-"loop": true,
-"name": &"active",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("2_c7a18")
-}],
-"loop": true,
-"name": &"default",
-"speed": 5.0
-}]
+[ext_resource type="Script" path="res://Scenes/drawn.gd" id="5_drawn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2f5nb"]
 size = Vector2(64, 48)
@@ -30,8 +12,15 @@ size = Vector2(64, 48)
 [node name="switch" type="Node2D"]
 script = ExtResource("1_k0x2f")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-sprite_frames = SubResource("SpriteFrames_0qbpg")
+[node name="Picture" type="Sprite2D" parent="."]
+z_index = -2
+texture_filter = 4
+material = ExtResource("2_drawn")
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("3_art")
+hframes = 3
+vframes = 3
+script = ExtResource("5_drawn")
 
 [node name="Area2D" type="Area2D" parent="."]
 
