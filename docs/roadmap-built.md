@@ -171,6 +171,21 @@ open in these notes are gathered in [QUESTIONS.md](../QUESTIONS.md).
     - **Not verified:** a run on foot, a browser, how the camera looks gliding back from far away.
     - **Try by hand:** in area 7, dash down and left into the gap in the floor; die far from a checkpoint.
 
+### N20. Return to checkpoint in every run, and only in the pause menu
+
+- N20. **Return to checkpoint in every run, and only in the pause menu (S).** Added 21
+  December 2026, from your answers to N4: also in the first run, "Yes"; the R key, "only on the pause
+  menu".
+  - The row shows in every run. R does nothing, and its line leaves the Controls screen.
+  - A second return within 15 s still puts the boxes back.
+  - **Done when:** a player stuck in the first run gets back to the checkpoint with the menu.
+  - ✅ **Built (22 December 2026).** Return to checkpoint is a row of the pause menu in every run. R does
+    nothing now, and its line is gone from the Controls screen.
+    - A second return within 15 s of play still puts the boxes back.
+    - **Tests:** the pause, checkpoint, controls and key suites follow the new rule; all 108 pass. Built
+      by Opus 5.6 in the main session.
+    - **Try by hand:** in a first run, open the pause menu and go back to the checkpoint.
+
 ## B. Small improvements
 
 ### N12. Leftover files out of the repo and the build

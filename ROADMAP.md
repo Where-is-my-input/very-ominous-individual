@@ -49,10 +49,9 @@ The queue at a glance, in its order.
 - N6 (S) - a second thing on a button doesn't undo it (waiting on your answer in QUESTIONS.md)
 
 
-- N20 (S) - Return to checkpoint in every run, and only in the pause menu (after N19) (being built: Claude)
 
 **Tier B**
-- N8 (M) - automated tests
+- N8 (M) - automated tests (being built: Claude)
 - N9 (S) - clearer effects when the player is getting hurt
 - N10 (S) - the project moves to Godot 4.8
 - N11 (S) - credits and licences in a file (built; the licences need you to open their pages)
@@ -119,12 +118,8 @@ run, and R no longer does it); N18 has its look, its style and who makes it.
 - N19. No hanging on walls, and no returning to a checkpoint that isn't there. ✅ Built 22 December 2026
   ([notes](docs/roadmap-built.md#n19-no-hanging-on-walls-and-no-returning-to-a-checkpoint-that-isnt-there)).
 
-- <a id="n20"></a>N20. **Return to checkpoint in every run, and only in the pause menu (S).** Added 21
-  December 2026, from your answers to N4: also in the first run, "Yes"; the R key, "only on the pause
-  menu".
-  - The row shows in every run. R does nothing, and its line leaves the Controls screen.
-  - A second return within 15 s still puts the boxes back.
-  - **Done when:** a player stuck in the first run gets back to the checkpoint with the menu.
+- N20. Return to checkpoint in every run, and only in the pause menu. ✅ Built 22 December 2026
+  ([notes](docs/roadmap-built.md#n20-return-to-checkpoint-in-every-run-and-only-in-the-pause-menu)).
 
 #### B. Small improvements
 
