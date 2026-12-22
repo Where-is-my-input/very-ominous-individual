@@ -8,6 +8,9 @@ uniform sampler2D hair : repeat_enable, filter_linear;
 uniform float clock; // seconds of play
 uniform float near : hint_range(0.0, 1.0); // 1: someone is about to walk into it
 uniform vec2 someone; // where they are, px from its middle
+// As many as EYES. A loop that ends at a constant is written out turn by turn: a browser
+// then takes a second to make the shader, not a fifth of one.
+uniform int eyes_there = 12;
 
 const vec2 MIDDLE = vec2(-4.0, -14.0);
 const float WIDE = 140.0;
@@ -46,7 +49,7 @@ float hole(vec2 spot, float off) {
 // Tone and how much it covers. Two lids in chalk, and a white that shines, as all eyes here.
 vec2 eyes(vec2 spot) {
 	vec2 found = vec2(0.0);
-	for (int i = 0; i < EYES; i++) {
+	for (int i = 0; i < eyes_there; i++) {
 		float size = SOCKETS[i].z;
 		vec2 middle = SOCKETS[i].xy + vec2(sin(clock * 0.23 + float(i) * 1.7), cos(clock * 0.19 + float(i) * 2.3)) * 3.0;
 		vec2 from = spot - middle;

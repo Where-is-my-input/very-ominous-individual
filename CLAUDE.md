@@ -23,6 +23,9 @@ full release (saves, settings, translations), not new areas; the queue is in
 ## Where things are
 
 - `stats.gd` (autoload `Stats`): run state, what is kept of it, and every global signal.
+- `loading.gd` (autoload `Loading`): how a run starts without freezing a browser (N26). `prepare()`, from the menu: the shaders and the music
+  behind the page's loading bar, the rest a little a frame. `start()`: the black into the run, which stands still until it is seen.
+  **A shader new to the levels goes in `Scenes/shaders.tscn`,** or a browser freezes when it is first seen; loops in it: see `void.gdshader`.
 - `prompts.gd` (autoload `Prompts`): the device used last (keyboard or pad) and the names of its
   buttons, read from the Input Map (`list(action)`). `Scenes/key_line.gd` draws a sentence with them as keys;
   what shows one listens to `changed`.
@@ -94,7 +97,7 @@ full release (saves, settings, translations), not new areas; the queue is in
 - The sounds (N23): `tools/sounds.gd` makes them all into `SFX/` (its header has the command, then `--import`), with their lengths and
   levels in its `SOUNDS`. What goes round (`burning.wav`, `drone.wav`) says so in its `.import`; `edit/loop_begin=2` avoids a tick in
   browsers. Nothing by others: a new sound is made there too. `tests/sounds_test.gd` covers them.
-- **To change the music, put a track in `SoundTracks/` as `ominous.mp3`, `.ogg` or `.wav`,** then `--import`: `world.gd` (`MUSIC`) plays
+- **To change the music, put a track in `SoundTracks/` as `ominous.mp3`, `.ogg` or `.wav`,** then `--import`: `Scenes/music.gd` (`MUSIC`) picks
   the first there is, and loops it. Until then it is `drone.wav`, which can be deleted once there is a track. An `.mp3` leaves a short gap where
   it goes round; the other two don't. Its level: `volume_db` of `background/AudioStreamPlayer` in `world.tscn`. Name it in `CREDITS.md`.
 
@@ -123,7 +126,7 @@ The English text is the key; the others are in `locale/<code>.po`. To add or cha
 ## Tests
 
 `tests/*_test.gd`, run by `wimi_test`. They cover playing on a controller (N1), crossing between
-areas (N2), timing (N3), the pause menu (N4), the light (N7), the settings (N14), New Game+ kept (N15) and erased (N24), how loud it all is together (`mix`, N24),
+areas (N2), starting a run (N26), timing (N3), the pause menu (N4), the light (N7), the settings (N14), New Game+ kept (N15) and erased (N24), how loud it all is together (`mix`, N24),
 the look and the liquid fog (N18), the sounds and the music (N23), the screens and bars (N13), the main character's animations (N22) and that a jump, a dash and a run stay as
 long, hanging on walls and returning to a checkpoint (N19), the languages (N16), what the build ships (N12: a file nothing loads
 goes in `exclude_filter`, in `export_presets.cfg`), and the game itself (N8): the levers and the way to the
@@ -173,6 +176,7 @@ timeout 120 "<godot>" --path . --fixed-fps 60 --audio-driver Dummy --log-file bu
 ## Shared modules
 
 `wimi_input` (device in use, button names), `wimi_ui` (the menus' stack, screens and rows),
+`wimi_scene` (only its fade),
 `wimi_settings` (the settings, saved through `wimi_storage`),
 `wimi_audio` (the synthesizer of `tools/sounds.gd`, never shipped),
 `wimi_l10n` (finds the texts and checks the translations, never shipped),

@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://Scenes/backdrop.gdshader" id="1_backdrop"]
+[ext_resource type="Shader" path="res://Scenes/void.gdshader" id="2_void"]
+[ext_resource type="Material" path="res://Scenes/drawn.tres" id="3_drawn"]
+
+[sub_resource type="ShaderMaterial" id="Backdrop"]
+shader = ExtResource("1_backdrop")
+
+[sub_resource type="ShaderMaterial" id="Void"]
+shader = ExtResource("2_void")
+
+[sub_resource type="CanvasItemMaterial" id="Unlit"]
+light_mode = 1
+
+[node name="Shaders" type="SubViewport"]
+disable_3d = true
+size = Vector2i(16, 16)
+render_target_update_mode = 1
+
+[node name="Light" type="DirectionalLight2D" parent="."]
+blend_mode = 1
+
+[node name="Backdrop" type="ColorRect" parent="."]
+material = SubResource("Backdrop")
+offset_right = 16.0
+offset_bottom = 16.0
+
+[node name="Void" type="Polygon2D" parent="."]
+material = SubResource("Void")
+polygon = PackedVector2Array(0, 0, 16, 0, 16, 16)
+
+[node name="Drawn" type="ColorRect" parent="."]
+material = ExtResource("3_drawn")
+offset_right = 16.0
+offset_bottom = 16.0
+
+[node name="Lit" type="ColorRect" parent="."]
+offset_right = 16.0
+offset_bottom = 16.0
+
+[node name="LitShape" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 16, 0, 16, 16)
+
+[node name="Unlit" type="ColorRect" parent="."]
+material = SubResource("Unlit")
+offset_right = 16.0
+offset_bottom = 16.0
+
+[node name="UnlitShape" type="Polygon2D" parent="."]
+material = SubResource("Unlit")
+polygon = PackedVector2Array(0, 0, 16, 0, 16, 16)

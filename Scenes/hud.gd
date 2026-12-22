@@ -3,7 +3,6 @@ extends CanvasLayer
 
 const InkSymbol := preload("res://Scenes/ink_symbol.gd")
 const KeyLine := preload("res://Scenes/key_line.gd")
-const FADE := 0.4 # seconds
 
 @onready var timer: Label = $timer
 @onready var notice: Control = $notice
@@ -31,11 +30,6 @@ func _ready() -> void:
 	Stats.grabTutorial.connect(grabTutorial)
 	# Its buttons are named again when the device changes.
 	Prompts.changed.connect(showNotice)
-	var cover: ColorRect = $cover
-	cover.visible = true
-	var fade := create_tween()
-	fade.tween_property(cover, "color:a", 0.0, FADE)
-	fade.tween_callback(cover.hide)
 
 func _process(_delta: float) -> void:
 	updateTimer()

@@ -5,9 +5,9 @@ extends WimiTestCase
 
 const Sounds := preload("res://tools/sounds.gd")
 const Game := preload("res://tests/export_test.gd")
-const World := preload("res://Scenes/world.gd")
+const Music := preload("res://Scenes/music.gd")
 const AUDIO: Array[String] = ["wav", "ogg", "mp3", "flac", "m4a"]
-## The owner's own track, once there is one (world.gd).
+## The owner's own track, once there is one (music.gd).
 const OWNERS := "res://SoundTracks/ominous."
 ## Files by others that were in the game, and the folders they came in.
 const GONE: Array[String] = ["zipclick", "wind.", "wind2.", "wind3.", "short wind sound", "switch_strength_stove", "qubodup", "spider chattering",
@@ -91,13 +91,13 @@ func test_the_tool_makes_the_same_sounds_again() -> void:
 
 func test_a_new_track_only_has_to_be_put_there() -> void:
 	for kind: String in ["mp3", "ogg", "wav"]:
-		check_has(World.MUSIC, OWNERS + kind)
-	check_eq(World.MUSIC[-1], Sounds.SOUNDS["drone"]["file"], "until then, the drone")
-	check(World.song() != null, "something plays")
+		check_has(Music.MUSIC, OWNERS + kind)
+	check_eq(Music.MUSIC[-1], Sounds.SOUNDS["drone"]["file"], "until then, the drone")
+	check(Music.song() != null, "something plays")
 	for track: AudioStream in [AudioStreamMP3.new(), AudioStreamOggVorbis.new()]:
-		check_eq(World.goingRound(track).get("loop"), true, "%s goes round, whatever its import says" % track.get_class())
+		check_eq(Music.goingRound(track).get("loop"), true, "%s goes round, whatever its import says" % track.get_class())
 	var track := WimiSynth.to_wav(WimiSynth.oscillator(0.5, 220.0), WimiSynth.DEFAULT_RATE)
-	World.goingRound(track)
+	Music.goingRound(track)
 	check_eq([track.loop_mode, track.loop_begin, track.loop_end], [AudioStreamWAV.LOOP_FORWARD, 2, 15999], "so does a .wav")
 
 func test_the_music_and_the_sounds_are_small() -> void:
