@@ -63,19 +63,24 @@ full release (saves, settings, translations), not new areas; the queue is in
 
 ## Tests
 
-`tests/*_test.gd`, run by `wimi_test`. So far they cover playing on a controller (N1), crossing between
+`tests/*_test.gd`, run by `wimi_test`. They cover playing on a controller (N1), crossing between
 areas (N2), timing (N3), the pause menu (N4), the light (N7), the settings (N14), New Game+ kept (N15),
-hanging on walls and returning to a checkpoint (N19), and what the build ships (N12: a file nothing loads
-goes in `exclude_filter`, in `export_presets.cfg`); N8 adds the rest. Run them on a copy
+hanging on walls and returning to a checkpoint (N19), what the build ships (N12: a file nothing loads
+goes in `exclude_filter`, in `export_presets.cfg`), and the game itself (N8): the levers and the way to the
+void, floor buttons with one thing on them (two wait for N6), moving platforms, power-ups, spiders and
+boxes, and a run from the menu to the ending and New Game+, without the platforming in between. Run them on a copy
 (`WIMI_TEST_COPY=1`, made in `build/`) until N10: the import step rewrites the `.import` files.
 
 ```
 WIMI_TEST_COPY=1 bash addons/wimi_test/run_tests.sh  # import + compile check + every suite
 WIMI_TEST_COPY=1 bash addons/wimi_test/run_tests.sh --test=<name>  # one suite
-WIMI_TEST_COPY=1 bash addons/wimi_test/run_tests.sh --test=res://tests  # only the game's own (20 s; all: 2-4 min)
+WIMI_TEST_COPY=1 bash addons/wimi_test/run_tests.sh --test=res://tests  # only the game's own (about 1 min; all: 2-4 min)
 ```
 
 `tests/pad_case.gd` is the base with the simulated pad and keys.
+`tests/run_case.gd`, on top of it, is the base for a run in the real world: every frame is one tick, and it has
+helpers to load areas, put the player somewhere, pull a lever, pick up a power-up and walk to the void. Wait
+with its `soon()` (ticks), not `wait_until()` (this PC's clock).
 
 After changing a lamp, what gives shade, the player's sprite or `light_meter.gd`, check that the light that
 burns is the light on screen, everywhere. It draws, so it needs a window (1 min; on a copy, imported).
