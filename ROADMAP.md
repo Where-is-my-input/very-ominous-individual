@@ -55,7 +55,8 @@ The queue at a glance, in its order.
 
 **Tier C**
 - N13 (M) - a UI that is easier to use and looks better (after N1, N4)
-- N18 (L) - the whole visuals reworked (the look tried in area 1, waiting on your answer in QUESTIONS.md)
+- N18 (L) - the whole visuals reworked (area 1 done; the other areas next, after N10)
+- N22 (M) - the main character redrawn and animated (after N9)
 
 **Tier D**
 - N16 (M) - the game in more than one language (after N13)
@@ -85,6 +86,8 @@ with. It needs your direction before it starts.
 run, and R no longer does it); N18 has its look, its style and who makes it.
 
 **Added 22 December 2026, found by N8's tests:** N21, in tier A.
+
+**Added 22 December 2026, from the dashboard:** N22 (the main character), beside N18 in tier C.
 
 #### A. Top priority: performance, bugs and broken controls
 
@@ -195,14 +198,28 @@ run, and R no longer does it); N18 has its look, its style and who makes it.
     are constants in `light_meter.gd` (N7), and `tests/light_picture.tscn` checks them.
   - The UI (N13) and the hurt effects (N9) should share the look.
   - **Done when:** you've seen every area in the new look and accepted it.
-  - 🔶 **First phase built (22 December 2026), on the branch `n18-look`, not in the game yet.** Area 1 in pen
+  - 🔶 **First phase built (22 December 2026).** Area 1 in pen
     strokes: walls, lamps, bare trees and watchers behind, and a liquid fog that parts around the player,
     piles up when they run or land, and flows back.
     - Drawn by `tools/ink_art.gd`. The levels' shapes, the shadows and what burns are unchanged.
     - Frame times: about the same as before on this PC and in Chrome.
     - All 131 tests pass with `main` merged in; the light that burns is still the light on screen.
     - Still in the old style: boxes, spiders, buttons, the player. Area 2 still starts with the old tiles.
-    - The other seven areas would be an M item, then the objects and spiders.
+    - **Your answer (22 December 2026):** is this the look for the whole game? "Yes, use it". So the
+      watchers, the amount of fog, its outline and the brighter step where burning starts stay as shown.
+    - Next: the other seven areas (M), then the boxes, spiders, buttons, platforms and power-ups. The
+      main character is N22.
+
+- <a id="n22"></a>N22. **The main character redrawn and animated (M).** Added 22 December 2026, from the
+  dashboard: "Don't forget to fully redraw and animate the main character".
+  - Today it is one still picture, `Art/Player.png`, flipped to face the other way.
+  - Redrawn in the pen strokes of N18, from the same character: the scribbled hair and the thin legs.
+    Drawn by a script, like the rest.
+  - Animated: standing, running, jumping, falling, landing, dashing, carrying a box, pulling a lever,
+    being hurt and dying. The hurt effects (N9) go with it.
+  - What burns must not change: the brightness of the picture is `SKIN` in `light_meter.gd`. Its size and
+    collision stay. The ending's picture and the icon follow the new drawing.
+  - **Done when:** you've seen it move in the game and accepted it.
 
 #### D. New features (last)
 
