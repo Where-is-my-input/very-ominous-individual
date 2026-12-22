@@ -59,6 +59,11 @@ const STICK_REARM = 0.3
 var stickDevice = 0
 var stickIsDown = false
 
+# Just back from the pause menu: a press from this very moment was for the menu.
+var backThisTick = false
+# Moved to a checkpoint: the light last drawn is that of the place left behind.
+var drawnElsewhere = false
+
 func _ready():
 	sub_viewport.debug_draw = 2
 	sub_viewport.world_2d = get_tree().root.world_2d
@@ -75,6 +80,9 @@ func readLight():
 	light_detection.global_position = global_position
 	var texture = sub_viewport.get_texture()
 	texture_rect.texture = texture
+	if drawnElsewhere:
+		drawnElsewhere = false
+		return
 	var color = get_average_color(texture)
 	luminance = color.get_luminance()
 	isLit = luminance > 0.5
@@ -139,6 +147,8 @@ func get_average_color(texture):
 	return image.get_pixel(0,0)
 
 func _physics_process(delta):
+	var takesPresses = !backThisTick
+	backThisTick = false
 	if stickPushedDown() && is_on_floor():
 		fallThrough()
 
@@ -150,7 +160,7 @@ func _physics_process(delta):
 		jumps = maxJumps
 
 	# Handle jump.
-	if Input.is_action_just_pressed("jump") && jumps > 0 && jumpCD >= JUMP_READY:
+	if takesPresses && Input.is_action_just_pressed("jump") && jumps > 0 && jumpCD >= JUMP_READY:
 		jumpCD = 0
 		jumps -= 1
 		velocity.y = JUMP_VELOCITY
@@ -167,7 +177,7 @@ func _physics_process(delta):
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		
 	# Handle dash.
-	if Input.is_action_just_pressed("dash") && !isDashing && dashes > 0 && direction != 0 && dashCD >= DASH_READY:
+	if takesPresses && Input.is_action_just_pressed("dash") && !isDashing && dashes > 0 && direction != 0 && dashCD >= DASH_READY:
 		dashCD = 0
 		dashes -= 1
 		health -= 25
@@ -223,10 +233,29 @@ func _input(event):
 		cs_grab.set_deferred("disabled", false)
 	# A trigger brushed while another grab button is held lets go of nothing.
 	if event.is_action_released("grab") && !(event is InputEventJoypadMotion && Input.is_action_pressed("grab")):
-		cs_grab.set_deferred("disabled", true)
-		isGrabbing = false
-		if grabbedObject != null: grabbedObject.released()
-		grabbedObject = null
+		letGo()
+
+func letGo() -> void:
+	cs_grab.set_deferred("disabled", true)
+	isGrabbing = false
+	if grabbedObject != null: grabbedObject.released()
+	grabbedObject = null
+
+func _notification(what):
+	if what == NOTIFICATION_UNPAUSED && is_node_ready():
+		backFromPause()
+
+# No input reached the player while the game was paused, and what was pressed
+# then was for the menu: it must not jump, dash, grab or drop through a platform.
+func backFromPause() -> void:
+	backThisTick = true
+	# Let go of in the menu; or pressed just now, B closing it.
+	if !Input.is_action_pressed("grab") || Input.is_action_just_pressed("grab"):
+		letGo()
+	# A stick still down from choosing a row has to come back up first.
+	if Prompts.padId >= 0:
+		stickDevice = Prompts.padId
+	stickIsDown = true
 
 func endDash():
 	if !is_on_floor(): velocity = Vector2(0,0)
@@ -260,3 +289,6 @@ func jumpPowerUp():
 
 func respawn(v):
 	global_position = v
+	isLit = false
+	luminance = 0.0
+	drawnElsewhere = true

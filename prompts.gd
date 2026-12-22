@@ -6,6 +6,8 @@ extends Node
 
 ## The prompts on screen are out of date: another device is in use.
 signal changed
+## The pad in use was unplugged or ran out of battery.
+signal padLost
 
 var device := WimiInputDevice.new()
 ## The pad used last, or -1.
@@ -65,7 +67,10 @@ func _namesInUse(action: StringName) -> PackedStringArray:
 func _onJoyConnectionChanged(id: int, connected: bool) -> void:
 	if id != padId:
 		return
+	var lost := !connected && onPad()
 	if !connected:
 		padId = -1
 		device.use_pad(false)
 	changed.emit()
+	if lost:
+		padLost.emit()

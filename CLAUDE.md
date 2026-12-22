@@ -16,8 +16,8 @@ full release (saves, settings, translations), not new areas; the queue is in
 - Double jump and dash are picked up on the way. Jump and dash have cooldowns; dash costs health.
 - Four levers turn off the four lamps of the starting corridor, which opens the way left to the
   void: the ending.
-- Finishing once starts New Game+ (one more jump and dash, a key to return to the checkpoint, an
-  in-game timer toggle). It lasts until the game is closed: nothing is saved.
+- Finishing once starts New Game+ (one more jump and dash, a return to the checkpoint: R or a row of the
+  pause menu, an in-game timer toggle). It lasts until the game is closed: nothing is saved.
 
 ## Where things are
 
@@ -25,10 +25,13 @@ full release (saves, settings, translations), not new areas; the queue is in
 - `prompts.gd` (autoload `Prompts`): the device used last (keyboard or pad) and the names of its
   buttons, read from the Input Map. Text that names a button asks it and listens to `changed`.
 - The bindings, keyboard and pad, are in the Input Map (`project.godot`). A stick counts as a d-pad
-  (`player.gd`): never a fraction of the speed. Start is kept free for the pause menu (N4).
+  (`player.gd`): never a fraction of the speed. Esc and Start are `pause`; the pad's Y and Back are free.
 - `Scenes/world.tscn` + `world.gd`: the game. The map is eight chunks (`world_1.tscn` to
   `world_8.tscn`), loaded and freed by `loadder.tscn` triggers at positions fixed in `world.gd`.
   `world_1` is the start hub and the ending.
+- `Scenes/pause_menu.tscn` (in the world): pauses the tree, so everything in a run stops but the music.
+  Also opened by losing the window or the pad in use. On `wimi_ui`'s menu stack: a new row is a button in
+  `Rows`. What is pressed in it must not reach the game: `backFromPause()` in `player.gd`.
 - `Scenes/player.gd`: movement, and light detection (a SubViewport read back every frame).
 - `Scenes/main_menu.tscn` is the main scene; `controls.gd` (root) is the Controls screen's script.
 - `Scenes/debug_room.tscn`: a test room, not reachable from the menu.
@@ -46,9 +49,9 @@ full release (saves, settings, translations), not new areas; the queue is in
 
 ## Tests
 
-`tests/*_test.gd`, run by `wimi_test`. So far they cover playing on a controller (N1); N8 adds the
-rest. Run them on a copy (`WIMI_TEST_COPY=1`, made in `build/`) until N10: the import step rewrites
-the `.import` files.
+`tests/*_test.gd`, run by `wimi_test`. So far they cover playing on a controller (N1), crossing between
+areas (N2), timing (N3) and the pause menu (N4); N8 adds the rest. Run them on a copy
+(`WIMI_TEST_COPY=1`, made in `build/`) until N10: the import step rewrites the `.import` files.
 
 ```
 WIMI_TEST_COPY=1 bash addons/wimi_test/run_tests.sh  # import + compile check + every suite
@@ -61,8 +64,8 @@ A headless run draws nothing, so the player's light detection fails there: turn 
 
 ## Shared modules
 
-`wimi_input` (device in use, button names) and `wimi_test`. They come from
-`J:\GitHub Repositories\wimi-components`:
+`wimi_input` (device in use, button names), `wimi_ui` (the pause menu's stack and screen) and
+`wimi_test`. They come from `J:\GitHub Repositories\wimi-components`:
 
 ```
 bash ../wimi-components/tools/wimi.sh status .

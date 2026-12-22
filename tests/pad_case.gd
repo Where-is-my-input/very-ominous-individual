@@ -8,6 +8,7 @@ const MENU := "res://Scenes/main_menu.tscn"
 func after_each() -> void:
 	for axis: JoyAxis in [JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y, JOY_AXIS_TRIGGER_RIGHT]:
 		push(axis, 0.0)
+	get_tree().paused = false
 	if get_tree().current_scene != null:
 		get_tree().unload_current_scene()
 	await frames(2)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://dk7yjymhbno4u"]
+[gd_scene load_steps=14 format=3 uid="uid://dk7yjymhbno4u"]
 
 [ext_resource type="PackedScene" uid="uid://doineqxlcug27" path="res://Scenes/world_1.tscn" id="1_bp1sd"]
 [ext_resource type="Script" uid="uid://cbudgc46tekof" path="res://Scenes/world.gd" id="1_o3qst"]
@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://dw7ykr2obnmx" path="res://Scenes/world_7.tscn" id="8_7qhmq"]
 [ext_resource type="PackedScene" uid="uid://dowq06fu427m3" path="res://Scenes/hud.tscn" id="11_kg7ch"]
 [ext_resource type="PackedScene" uid="uid://bbjhehcmvk8ru" path="res://Scenes/world_8.tscn" id="12_jxaaj"]
+[ext_resource type="PackedScene" path="res://Scenes/pause_menu.tscn" id="13_pause"]
 
 [node name="World" type="Node2D"]
 script = ExtResource("1_o3qst")
@@ -58,6 +59,8 @@ position_smoothing_enabled = true
 
 [node name="hud" parent="." instance=ExtResource("11_kg7ch")]
 
+[node name="pauseMenu" parent="." instance=ExtResource("13_pause")]
+
 [node name="background" type="CanvasLayer" parent="."]
 layer = -1
 
@@ -71,6 +74,7 @@ scale = Vector2(1.33618, 1.07632)
 color = Color(0.205118, 0.205117, 0.205117, 1)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="background"]
+process_mode = 3
 volume_db = -15.0
 
 [node name="tmrCheckpoint" type="Timer" parent="."]

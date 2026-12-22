@@ -70,15 +70,18 @@ func test_from_the_menu_to_the_ending_and_back() -> void:
 	await tap(JOY_BUTTON_A)
 	check(Stats.showTimer, "the New Game+ timer switch is reached and flipped")
 
-func test_y_returns_to_the_checkpoint_in_new_game_plus() -> void:
-	for newGame: int in [0, 1]:
-		Stats.newGame = newGame
-		await open(WORLD)
-		var world := get_tree().current_scene
-		var player := world.get_node("Player") as Node2D
-		player.set_physics_process(false)
-		# The run starts inside a checkpoint: let it notice before moving away.
-		await physics_frames(5)
-		player.global_position = world.checkPoint + Vector2(60, -40)
-		await tap(JOY_BUTTON_Y)
-		check_eq(player.global_position == world.checkPoint, newGame > 0, "Y with New Game+ at %d" % newGame)
+func test_y_and_back_leave_the_player_alone() -> void:
+	Stats.newGame = 1
+	await open(WORLD)
+	var world := get_tree().current_scene
+	var player := world.get_node("Player") as Node2D
+	player.set_physics_process(false)
+	# The run starts inside a checkpoint: let it notice before moving away.
+	await physics_frames(5)
+	var away: Vector2 = world.checkPoint + Vector2(60, -40)
+	player.global_position = away
+	for index: JoyButton in [JOY_BUTTON_Y, JOY_BUTTON_BACK]:
+		await tap(index)
+		check_eq(player.global_position, away, "button %d" % index)
+	await tapKey(KEY_R)
+	check_eq(player.global_position, world.checkPoint, "R still returns to the checkpoint")

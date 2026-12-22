@@ -53,6 +53,7 @@ func _ready():
 	Stats.connect("death", death)
 	# Once: a second one in the same frame is not another New Game+.
 	Stats.connect("gameOver", gameOver, CONNECT_DEFERRED | CONNECT_ONE_SHOT)
+	$pauseMenu.checkpointAsked.connect(returnToCheckpoint)
 	playST(ENDLESS_VOID_LOOP)
 	setCameraBoundaries(1)
 	unloadWorlds()
@@ -75,12 +76,19 @@ func setCheckPoint(v, w):
 	checkPoint = v
 
 func _input(event):
-	if(event.is_action_pressed("respawn") && Stats.newGame > 0):
-		tmr_checkpoint.start(15)
-		checkpointCount += 1
-		if checkpointCount > 1:
-			Stats.respawn.emit()
-		player.respawn(checkPoint)
+	if event.is_action_pressed("respawn"):
+		returnToCheckpoint()
+
+# By the key or the pause menu, in New Game+ only. Asked for again within 15 s
+# of play, it also puts the boxes back.
+func returnToCheckpoint() -> void:
+	if Stats.newGame <= 0:
+		return
+	tmr_checkpoint.start(15)
+	checkpointCount += 1
+	if checkpointCount > 1:
+		Stats.respawn.emit()
+	player.respawn(checkPoint)
 
 func death():
 	Stats.deaths += 1
