@@ -73,6 +73,7 @@ open in these notes are gathered in [QUESTIONS.md](../QUESTIONS.md).
     - **Try by hand:** stand in a light, dash and double jump on your usual monitor.
     - **For you to decide:** on a fast monitor the light is now gentler and the cooldowns longer
       than they were there. The rates are at the top of `player.gd`.
+    - **Your answer (21 December 2026):** "Fine."
 
 ### N4. A pause menu, so a run can be left
 
@@ -100,6 +101,7 @@ open in these notes are gathered in [QUESTIONS.md](../QUESTIONS.md).
     - **Try by hand:** pause in mid-air, in a light and holding a box; leave for the menu and start
       again.
     - **For you to decide:** whether the checkpoint row also shows in the first run; whether R stays.
+    - **Your answers (21 December 2026):** the row in the first run: "Yes"; R: "only on the pause menu" (N20).
 
 ### N5. The final time is right
 

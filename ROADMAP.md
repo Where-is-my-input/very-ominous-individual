@@ -50,6 +50,8 @@ The queue at a glance, in its order.
 
 - N19 (S) - no hanging on walls, and no returning to a checkpoint that isn't there (being built: Claude)
 
+- N20 (S) - Return to checkpoint in every run, and only in the pause menu (after N19)
+
 **Tier B**
 - N8 (M) - automated tests
 - N9 (S) - clearer effects when the player is getting hurt
@@ -60,7 +62,7 @@ The queue at a glance, in its order.
 **Tier C**
 - N13 (M) - a UI that is easier to use and looks better (after N1, N4)
 - N14 (M) - volume and fullscreen settings that are kept (after N4)
-- N18 (L) - the whole visuals reworked (waiting on your answer in QUESTIONS.md)
+- N18 (L) - the whole visuals reworked (after N19)
 
 **Tier D**
 - N15 (S) - New Game+ is still there after closing the game
@@ -86,6 +88,9 @@ Steam's (N16).
 with. It needs your direction before it starts.
 
 **Added 21 December 2026, from the Loose ends:** N19, two bugs found while building N2, in tier A.
+
+**Your answers, 21 December 2026:** N3's timing stays; N20 comes from N4 (Return to checkpoint in every
+run, and R no longer does it); N18 has its look, its style and who makes it.
 
 #### A. Top priority: performance, bugs and broken controls
 
@@ -122,6 +127,13 @@ with. It needs your direction before it starts.
   - Dying, or returning to a checkpoint, moves the player but loads no area and sets no camera limits. If
     the checkpoint's area was freed, the player may drop into nothing. Read in the code, not reproduced.
   - **Done when:** both are reproduced in a test, and fixed.
+
+- <a id="n20"></a>N20. **Return to checkpoint in every run, and only in the pause menu (S).** Added 21
+  December 2026, from your answers to N4: also in the first run, "Yes"; the R key, "only on the pause
+  menu".
+  - The row shows in every run. R does nothing, and its line leaves the Controls screen.
+  - A second return within 15 s still puts the boxes back.
+  - **Done when:** a player stuck in the first run gets back to the checkpoint with the menu.
 
 #### B. Small improvements
 
@@ -184,8 +196,13 @@ with. It needs your direction before it starts.
   - What is there now: Kenney's tiles in near-black greys, a hand-drawn player with no animation, three
     spider frames, flat grey light cones, a plain dark background, and large areas that read as one
     black mass.
-  - Which style, and who makes the art, is yours to say (QUESTIONS.md). Split into phases then: a look
-    tried in one area first, then the tiles and backgrounds, the player and spiders, the lights.
+  - **Your answers (21 December 2026):**
+    - The look: "Keep the color scheme, make the vibe of the game very eeary and mysterious, with a lot of
+      fog and a kind of "liquid fog" that retracts when the player moves through the stage".
+    - The style: "Something with the hand drawn vibe of the main character".
+    - Who makes it: "Just like Winged Worlds, generate it".
+  - In phases, the first shown to you before the rest: the look and the liquid fog tried in area 1; then
+    the tiles and backgrounds everywhere; the player, spiders and objects; the lights.
   - The light must stay readable: what burns is what looks lit. The player's brightness and the darkness
     are constants in `light_meter.gd` (N7), and `tests/light_picture.tscn` checks them.
   - The UI (N13) and the hurt effects (N9) should share the look.
