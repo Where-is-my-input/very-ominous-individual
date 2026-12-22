@@ -353,4 +353,27 @@ open in these notes are gathered in [QUESTIONS.md](../QUESTIONS.md).
 
 ## E. Lower priority for now
 
+### N17. A release build, checked and ready to upload
+
+- N17. **A release build, checked and ready to upload (M).** Added 21 December 2026, from your
+  answer on the goal ("Small full release"). Last in the queue because it needs the rest.
+  - **Your answers (21 December 2026):** where: "itch". Free or paid: "paid".
+  - The only export preset is Web, never tried since the move to 4.8, and it writes outside the
+    repo. Add a downloadable Windows build; check the pack with `wimi_release`.
+  - Every asset's licence must allow a paid release (N11 comes first).
+  - Store pages, prices and uploads are yours: this item leaves a checklist and drafts.
+  - **Done when:** each build runs from the menu to the ending.
+- **Built (22 December 2026):** `bash tools/release.sh` makes a Windows and a browser build, checks what is in them
+  and packs both for itch.io in `build/release/<version>/`. It uploads nothing.
+  - **For you:** [the checklist](release/checklist.md) of what is left to publish, and [a draft of the page](release/page-draft.md)
+    in English and Brazilian Portuguese. Seven screenshots are in `build/release/screenshots/`.
+  - **itch.io doesn't sell browser games:** those take donations only. A paid page sells the Windows build.
+  - The music went from 59 to 12 MB (Quite OK Audio) with no difference that could be heard in the numbers, and
+    loops without a tick. The browser download went from about 92 to 53 MB, 28 MB zipped; Windows is 56 MB zipped.
+  - A **Licences** screen, from Credits, has the whole texts that Godot, the letters and the CC BY works ask for.
+  - **Tests:** the game's own pass. Both builds were played by a script from the menu through the ending to New
+    Game+, put at each spot, so without the platforming in between. Built by an Opus agent at medium effort.
+  - **Not verified:** the sound by ear, a real pad on the builds, another PC or browser, Windows' warning about
+    unsigned programs.
+
 ## Loose ends

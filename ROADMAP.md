@@ -59,7 +59,6 @@ The queue at a glance, in its order.
 **Tier D**
 
 **Tier E**
-- N17 (M) - a release build, checked and ready to upload (last, after everything above) (being built: Claude)
 
 #### Added, by date
 
@@ -263,19 +262,12 @@ run, and R no longer does it); N18 has its look, its style and who makes it.
 
 #### E. Lower priority for now
 
-- <a id="n17"></a>N17. **A release build, checked and ready to upload (M).** Added 21 December 2026, from your
-  answer on the goal ("Small full release"). Last in the queue because it needs the rest.
-  - **Your answers (21 December 2026):** where: "itch". Free or paid: "paid".
-  - The only export preset is Web, never tried since the move to 4.8, and it writes outside the
-    repo. Add a downloadable Windows build; check the pack with `wimi_release`.
-  - Every asset's licence must allow a paid release (N11 comes first).
-  - Store pages, prices and uploads are yours: this item leaves a checklist and drafts.
-  - **Done when:** each build runs from the menu to the ending.
+- N17. A release build, checked and ready to upload. ✅ Built 22 December 2026
+  ([notes](docs/roadmap-built.md#n17-a-release-build-checked-and-ready-to-upload)).
 
 ### Loose ends
 Bugs and gaps found while building something else, not fixed on the way.
-- The music is an uncompressed WAV: 59 MB of the 63 MB build, which a browser has to download before
-  playing (from N12; for N17).
+- In a browser, starting a run freezes for 1 to 1.5 s, partly while Godot unpacks the music (from N17).
 
 ## Later
 Ideas outside the queue, not to be started until you say so.
