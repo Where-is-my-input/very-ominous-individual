@@ -6,6 +6,12 @@ extends Node
 @onready var lbl_time = $MarginContainer/CenterContainer/HBoxContainer/VBoxContainer/lblTime
 @onready var new_game_count = $MarginContainer/CenterContainer/HBoxContainer/VBoxContainer/HBoxContainer/newGameCount
 
+@onready var button: Button = $MarginContainer/CenterContainer/HBoxContainer/VBoxContainer/Button
+
+# Jump is also the button that accepts: one still being mashed on reaching the
+# void would leave this screen before it is read, so the button waits.
+const FOCUS_DELAY = 1.0
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	if Stats.newGame > 1:
@@ -26,6 +32,7 @@ func _ready():
 		lbl_percent.text = str("%02d" % ((Stats.collected / Stats.maxCollectibles) * 100), "%")
 	
 	lbl_time.text = time
+	get_tree().create_timer(FOCUS_DELAY).timeout.connect(button.grab_focus)
 
 
 func _on_button_pressed():

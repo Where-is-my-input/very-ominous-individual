@@ -8,13 +8,16 @@ extends CanvasLayer
 @onready var lbl_notice = $notices/ColorRect/lblNotice
 
 var noticeBox = 0
-var noticeExplanation = ""
+# What the notice says, now and after it: asked again when the device changes.
+var noticeText: Callable
+var noticeExplanation: Callable
 
 func _ready():
 	notices.visible = false
 	Stats.connect("jumpCollected", jumpCollected)
 	Stats.connect("dashCollected", dashCollected)
 	Stats.connect("grabTutorial", grabTutorial)
+	Prompts.changed.connect(showNotice)
 	hours.visible = Stats.showTimer
 	minutes.visible = Stats.showTimer
 	seconds.visible = Stats.showTimer
@@ -30,30 +33,47 @@ func updateTimer():
 	seconds.text = "%02d." % Stats.seconds
 	miliseconds.text = "%03d" % Stats.msec
 
+func showNotice() -> void:
+	if noticeText.is_valid():
+		lbl_notice.text = noticeText.call()
+
+func jumpHelp() -> String:
+	return tr("Press %s to jump or double jump") % Prompts.spoken("jump")
+
+func dashHelp() -> String:
+	return tr("Press %s to dash") % Prompts.spoken("dash")
+
+func grabHelp() -> String:
+	return tr("Press %s to grab boxes or interact with levers") % Prompts.spoken("grab")
+
 func jumpCollected():
-	lbl_notice.text = "You got double jump"
-	noticeExplanation = "Press Z or Space or Enter to jump or double jump"
+	noticeText = func() -> String: return tr("You got double jump")
+	noticeExplanation = jumpHelp
+	showNotice()
 	notices.visible = true
 	noticeBox = 0
 	tmr_notice.start(5)
 #you got double jump
 
 func dashCollected():
-	lbl_notice.text = "You got dash"
-	noticeExplanation = "Press X or KeyPad 4 or Shift to dash"
+	noticeText = func() -> String: return tr("You got dash")
+	noticeExplanation = dashHelp
+	showNotice()
 	notices.visible = true
 	noticeBox = 0
 	tmr_notice.start(5)
 	
 func grabTutorial():
-	lbl_notice.text = "Press C or KeyPad 1 or Ctrl to grab boxes or interact with levers"
+	noticeText = grabHelp
+	showNotice()
 	notices.visible = true
 	noticeBox = 1
 	tmr_notice.start(5)
 
 func _on_tmr_notice_timeout():
 	if noticeBox == 0:
-		lbl_notice.text = noticeExplanation
+		noticeText = noticeExplanation
+		showNotice()
 		noticeBox += 1
 		tmr_notice.start(5)
 	else:

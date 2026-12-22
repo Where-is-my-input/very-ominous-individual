@@ -21,7 +21,11 @@ full release (saves, settings, translations), not new areas; the queue is in
 
 ## Where things are
 
-- `stats.gd`: the only autoload (`Stats`): run state and every global signal.
+- `stats.gd` (autoload `Stats`): run state and every global signal.
+- `prompts.gd` (autoload `Prompts`): the device used last (keyboard or pad) and the names of its
+  buttons, read from the Input Map. Text that names a button asks it and listens to `changed`.
+- The bindings, keyboard and pad, are in the Input Map (`project.godot`). A stick counts as a d-pad
+  (`player.gd`): never a fraction of the speed. Start is kept free for the pause menu (N4).
 - `Scenes/world.tscn` + `world.gd`: the game. The map is eight chunks (`world_1.tscn` to
   `world_8.tscn`), loaded and freed by `loadder.tscn` triggers at positions fixed in `world.gd`.
   `world_1` is the start hub and the ending.
@@ -42,16 +46,23 @@ full release (saves, settings, translations), not new areas; the queue is in
 
 ## Tests
 
-None yet (N8 adds them, with `wimi_test`). Then:
+`tests/*_test.gd`, run by `wimi_test`. So far they cover playing on a controller (N1); N8 adds the
+rest. Run them on a copy (`WIMI_TEST_COPY=1`, made in `build/`) until N10: the import step rewrites
+the `.import` files.
 
 ```
-bash addons/wimi_test/run_tests.sh                 # import + compile check + every suite
-bash addons/wimi_test/run_tests.sh --test=<name>   # one suite
+WIMI_TEST_COPY=1 bash addons/wimi_test/run_tests.sh  # import + compile check + every suite
+WIMI_TEST_COPY=1 bash addons/wimi_test/run_tests.sh --test=<name>  # one suite
+WIMI_TEST_COPY=1 bash addons/wimi_test/run_tests.sh --test=res://tests  # only the game's own (20 s; all: 2-4 min)
 ```
+
+A headless run draws nothing, so the player's light detection fails there: turn its `_process` off
+(`withoutLight()` in `tests/pad_case.gd`, the base with the simulated pad and keys).
 
 ## Shared modules
 
-None installed. They come from `J:\GitHub Repositories\wimi-components`:
+`wimi_input` (device in use, button names) and `wimi_test`. They come from
+`J:\GitHub Repositories\wimi-components`:
 
 ```
 bash ../wimi-components/tools/wimi.sh status .

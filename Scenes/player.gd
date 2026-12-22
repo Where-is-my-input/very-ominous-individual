@@ -42,6 +42,12 @@ var knockbackPower = 1600
 
 var facing = 1
 
+# The left stick leaned down: how far, and how far back before it counts again.
+const STICK_DOWN = 0.5
+const STICK_REARM = 0.3
+var stickDevice = 0
+var stickIsDown = false
+
 func _ready():
 	sub_viewport.debug_draw = 2
 	sub_viewport.world_2d = get_tree().root.world_2d
@@ -111,6 +117,9 @@ func get_average_color(texture):
 	return image.get_pixel(0,0)
 
 func _physics_process(delta):
+	if stickPushedDown() && is_on_floor():
+		fallThrough()
+
 	# Add the gravity.
 	if not is_on_floor() && !isDashing:
 		velocity.y += gravity * delta
@@ -126,7 +135,9 @@ func _physics_process(delta):
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
-	var direction = Input.get_axis("left", "right")
+	# A stick counts as a d-pad: full speed, never a fraction, so jumps and dashes
+	# reach as far as on the keyboard (whose axis is already -1, 0 or 1).
+	var direction = signf(Input.get_axis("left", "right"))
 	if direction && !isDashing:
 		flip(direction)
 		velocity.x = direction * SPEED
@@ -142,7 +153,7 @@ func _physics_process(delta):
 			health = 1
 		sfx_dash.play()
 		isDashing = true
-		dashDirection = Vector2(direction, Input.get_axis("up", "down"))
+		dashDirection = Vector2(direction, signf(Input.get_axis("up", "down")))
 		tm_dash.start(0.1)
 
 	if isDashing && !tm_dash.is_stopped():
@@ -157,12 +168,32 @@ func _physics_process(delta):
 			c.get_collider().apply_central_impulse(-c.get_normal() * push_force)
 
 #Fall through one way platform
+func fallThrough() -> void:
+	position.y += 1
+
+# Whether the stick has just been pushed down, more down than sideways: once
+# per push. Its events come one per axis and keep coming while it is held, so
+# acting on them (as _input does for keys and the d-pad) would drop a player
+# who walks with the stick a little low, again and again.
+func stickPushedDown() -> bool:
+	var stick := Vector2(Input.get_joy_axis(stickDevice, JOY_AXIS_LEFT_X), Input.get_joy_axis(stickDevice, JOY_AXIS_LEFT_Y))
+	if stickIsDown:
+		stickIsDown = stick.y > STICK_REARM
+		return false
+	stickIsDown = stick.y > STICK_DOWN && stick.y > absf(stick.x)
+	return stickIsDown
+
 func _input(event):
-	if(event.is_action_pressed("down") && is_on_floor()):
-		position.y += 1
+	if event is InputEventJoypadMotion:
+		# A push, not the drift of another pad lying on the desk.
+		if (event.axis == JOY_AXIS_LEFT_X || event.axis == JOY_AXIS_LEFT_Y) && absf(event.axis_value) > STICK_DOWN:
+			stickDevice = event.device
+	elif(event.is_action_pressed("down") && is_on_floor()):
+		fallThrough()
 	if event.is_action_pressed("grab"):
 		cs_grab.set_deferred("disabled", false)
-	if event.is_action_released("grab"):
+	# A trigger brushed while another grab button is held lets go of nothing.
+	if event.is_action_released("grab") && !(event is InputEventJoypadMotion && Input.is_action_pressed("grab")):
 		cs_grab.set_deferred("disabled", true)
 		isGrabbing = false
 		if grabbedObject != null: grabbedObject.released()
