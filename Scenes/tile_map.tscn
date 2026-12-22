@@ -1,6 +1,7 @@
-[gd_scene load_steps=19 format=3 uid="uid://36l7m8enl1ik"]
+[gd_scene load_steps=20 format=3 uid="uid://36l7m8enl1ik"]
 
 [ext_resource type="Texture2D" path="res://Art/ink/tiles.png" id="1_2014g"]
+[ext_resource type="Script" path="res://Scenes/tile_map.gd" id="2_shade"]
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_syelw"]
 polygon = PackedVector2Array(-34.5, -34.5, 34.5, -34.5, 34.5, 34.5, -34.5, 34.5)
@@ -421,3 +422,5 @@ sources/0 = SubResource("TileSetAtlasSource_b51ik")
 [node name="TileMap" type="TileMapLayer" groups=["walls"]]
 z_index = -5
 tile_set = SubResource("TileSet_d40da")
+occlusion_enabled = false
+script = ExtResource("2_shade")

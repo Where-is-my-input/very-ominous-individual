@@ -55,6 +55,9 @@ full release (saves, settings, translations), not new areas; the queue is in
 - `Scenes/light_meter.gd`: how bright a spot is, worked out from the lamps and what gives shade; nothing
   is drawn or read back. It finds them by group: `lamps` (the light in `light_bulb.tscn`), `shades`
   (`LightOccluder2D`s) and `walls` (the `TileMapLayer`s). Something new that shines or gives shade joins its group.
+- `Scenes/tile_map.gd` (on `tile_map.tscn`): the shade the walls give, drawn as a few long lines instead of tile by tile (N28), so the tiles' own is
+  off (`occlusion_enabled`; the meter still reads the tiles, and the editor shows no shade from walls). Each lamp on screen draws each occluder near one four times, in every frame: that,
+  and `draw_polyline(..., true)` many times in one `_draw()` (each line is a buffer of its own: use `pen_strokes.gd`), is what slows a browser.
   The darkness (`AMBIENT`) and the player's brightness (`SKIN`) are constants there. `AMBIENT` goes with the
   world's DirectionalLight2D. `SKIN` is the game's rule for what burns, not how the player looks: leave it.
 - `Scenes/figure.tscn` + `figure.gd` (in the player): the main character, a girl of long pale hair, animated
@@ -79,7 +82,7 @@ full release (saves, settings, translations), not new areas; the queue is in
   the light. What can be used is white with a black outline; walls are black with white lines. An eye is open while its
   object is on: a lever not pulled, a platform that moves. Each scene's `Picture` only looks; z_index keeps them behind
   the player, boxes in front. `spider_look.gd` follows `spider.gd`, `spider_remains.gd` is a dead one, `button_threads.gd`
-  the threads to what a button switched, `void.gdshader` the void. `tests/objects_test.gd` covers them.
+  the threads to what a button switched (drawn again only as they change), `void.gdshader` the void. `tests/objects_test.gd` covers them.
 - `Scenes/hurt_fx.tscn` (in the player): all that shows on a hurt player, drawn in physics ticks from the player's signals
   and light; its numbers are at the top of the script. No lights in it. `tests/hurt_test.gd` covers it.
 - The UI (N13): `Default.tres` is the look of every control (variations: `Heading`, `Quiet`, `Key`, `Notice`, `LitButton`; `HeadingLabel` and `MutedLabel` are `WimiMenuConfirm`'s).
@@ -126,7 +129,7 @@ The English text is the key; the others are in `locale/<code>.po`. To add or cha
 ## Tests
 
 `tests/*_test.gd`, run by `wimi_test`. They cover playing on a controller (N1), crossing between
-areas (N2), starting a run (N26), timing (N3), the pause menu (N4), the light (N7), the settings (N14), New Game+ kept (N15) and erased (N24), how loud it all is together (`mix`, N24),
+areas (N2), starting a run (N26), what is drawn and when (N28, `drawing_cost`), timing (N3), the pause menu (N4), the light (N7), the settings (N14), New Game+ kept (N15) and erased (N24), how loud it all is together (`mix`, N24),
 the look and the liquid fog (N18), the sounds and the music (N23), the screens and bars (N13), the main character's animations (N22) and that a jump, a dash and a run stay as
 long, hanging on walls and returning to a checkpoint (N19), the languages (N16), what the build ships (N12: a file nothing loads
 goes in `exclude_filter`, in `export_presets.cfg`), and the game itself (N8): the levers and the way to the
