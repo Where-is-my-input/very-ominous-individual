@@ -55,7 +55,8 @@ full release (saves, settings, translations), not new areas; the queue is in
 ## Tests
 
 `tests/*_test.gd`, run by `wimi_test`. So far they cover playing on a controller (N1), crossing between
-areas (N2), timing (N3), the pause menu (N4) and the light (N7); N8 adds the rest. Run them on a copy
+areas (N2), timing (N3), the pause menu (N4), the light (N7) and what the build ships (N12: a file nothing
+loads goes in `exclude_filter`, in `export_presets.cfg`); N8 adds the rest. Run them on a copy
 (`WIMI_TEST_COPY=1`, made in `build/`) until N10: the import step rewrites the `.import` files.
 
 ```
@@ -76,7 +77,8 @@ timeout 300 "<godot>" --path . --log-file build/light.log res://tests/light_pict
 
 ## Shared modules
 
-`wimi_input` (device in use, button names), `wimi_ui` (the pause menu's stack and screen) and
+`wimi_input` (device in use, button names), `wimi_ui` (the pause menu's stack and screen),
+`wimi_release` (checks on the build, never shipped) and
 `wimi_test`. They come from `J:\GitHub Repositories\wimi-components`:
 
 ```
