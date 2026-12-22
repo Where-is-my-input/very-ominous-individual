@@ -87,7 +87,7 @@ bash ../wimi-components/tools/wimi.sh install . wimi_x
 ## Rules
 
 - No Python. Use GDScript, bash, awk, sed or PowerShell.
-- Every third-party asset or addon is listed with its licence in `CREDITS.md` (N11 creates it).
-  The in-game Credits screen names the authors today.
+- Every third-party asset or addon is listed with its licence in `CREDITS.md`;
+  the in-game Credits screen carries the short version (change both together).
 - Git: commit and push finished, tested work to `main` without asking; ask first for experimental
   changes.

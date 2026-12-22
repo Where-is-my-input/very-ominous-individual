@@ -40,6 +40,15 @@ Ikkisoad"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Engine" type="Label" parent="MarginContainer/CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Made with Godot Engine (MIT License)
+godotengine.org/license
+Copyright (c) 2014-present Godot Engine contributors.
+Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur."
+horizontal_alignment = 1
+
 [node name="Label" type="Label" parent="MarginContainer/CenterContainer/VBoxContainer/HBoxContainer"]
 layout_mode = 2
 text = "|"
@@ -53,24 +62,28 @@ text = "Open Game Art:"
 
 [node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer2"]
 layout_mode = 2
-text = "SFX: 
-	Short wind sound - by remaxim
-	Zippo click sound - by dawith
-	Fire Loop - by qubodup
-	Wind - by IgnasD
-	Jump Sound Effect (Yo Frankie!) - by Blender Foundation
-	Spider Chattering - by spookymodem
-	stove switch - by TinyWorlds
-	Fire Whip Hit (Yo Frankie!) - by Blender Foundation
+text = "SFX:
+	Zippo click sound - by dawith (CC0)
+	Wind - by IgnasD (CC0)
+	stove switch - by TinyWorlds (CC0)
+	Fire Loop - by qubodup (CC BY 3.0)
+	Spider Chattering - by spookymodem (CC BY 3.0)
+	Jump Sound Effect (Yo Frankie!) - by Blender Foundation (CC BY 3.0)
+	Fire Whip Hit (Yo Frankie!) - by Blender Foundation (CC BY 3.0)
+	(c) copyright Blender Foundation | apricot.blender.org
 
 Art:
-	Platformer Art Complete Pack (often updated) - by Kenney
-	Platformer Bugs from Last Escape - by Stephen Challener (Redshrike) and Poss (death animations)
-	
+	Platformer Art Complete Pack - by Kenney (CC0), edited
+	Platformer Bugs from Last Escape - by Stephen Challener (Redshrike)
+	and Poss (death animations) (CC BY 3.0), edited
+
 Song:
 	Endless Void - by Tsorthan Grove
-	"
+
+Sources: opengameart.org
+CC BY 3.0: creativecommons.org/licenses/by/3.0"
 fit_content = true
+autowrap_mode = 0
 
 [node name="TextureRect" type="TextureRect" parent="."]
 modulate = Color(1, 1, 1, 0.294118)
