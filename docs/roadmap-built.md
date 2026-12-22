@@ -243,6 +243,24 @@ open in these notes are gathered in [QUESTIONS.md](../QUESTIONS.md).
     - **Try by hand:** in a private window, Start Game and mash jump and Esc during the black.
     - **Not verified:** Firefox, Safari, a weaker graphics card, a real pad in the browser, a long song.
 
+### N28. Area 6 runs smoothly in the browser
+
+- N28. **Area 6 runs smoothly in the browser (S).** Added 22 December 2026, found while building N26.
+  - In Chrome on this PC, area 6 takes 40 to 55 ms a frame (about 20 frames a second); the others take 20 to 33 ms
+    or less. Holding its one floor button still brought the average from 30 to 22 ms.
+  - The browser game is the release (N27), so this comes before 1.0.0.
+  - **Done when:** area 6 is as smooth in a browser as the others, looks the same, and burns the same.
+  - ✅ **Built (22 December 2026).** Every area is lighter on a browser, area 6 most of all.
+    - The browser drew the shadow of each wall tile by itself, for every lit lamp: up to 16,000 pieces a frame. Tiles that
+      touch now share one outline. A floor button's threads were about 180 separate lines; they are now two drawings.
+    - **The numbers** (Chrome, this PC, the median frame at each area's slowest place): area 6 from 43.1 to 5.1 ms, area 1
+      from 26.6 to 4.5, the others from 4 to 13 down to 3 to 5. On Windows, area 1 from about 10 to 1.9 ms.
+    - It looks the same: area 6's pictures match pixel for pixel, and elsewhere at most 86 pixels of a picture differ.
+    - **Tests:** five new ones; all 230 pass, and the light that burns is still the light on screen. Built by an Opus
+      agent. `wimi_ui` is updated to 1.17.2.
+    - **Try by hand:** in the browser, stand near area 6's button while the spider crosses it.
+    - **Not verified:** other browsers, weaker PCs, a run on foot.
+
 ## B. Small improvements
 
 ### N12. Leftover files out of the repo and the build

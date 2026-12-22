@@ -22,7 +22,7 @@ Size: **S** is up to a day, **M** a few days, **L** a week or more.
 The questions for you are in [QUESTIONS.md](QUESTIONS.md). Answer there.
 
 ### Work queue (order approved 21 December 2026)
-Work goes **top to bottom, up to two tasks at once** (your rule, 21 December 2026), each in its own
+Work goes **top to bottom, up to five tasks at once** (your rule, 22 December 2026), each in its own
 worktree and landed one at a time. Claude's agents and Codex's tasks count
 together. An item that touches the same systems as one in flight, or builds on one, waits for it.
 Fixes and improvements come first; new features come last.
@@ -46,7 +46,6 @@ change raises the last. Docs-only and test-only changes don't bump.
 The queue at a glance, in its order.
 
 **Tier A**
-- N28 (S) - area 6 runs smoothly in the browser (being built: Claude)
 
 **Tier B**
 
@@ -129,11 +128,8 @@ goes on itch.io; N27 (1.0.0 and its page) last.
 - N26. Starting a run in the browser doesn't freeze. ✅ Built 22 December 2026
   ([notes](docs/roadmap-built.md#n26-starting-a-run-in-the-browser-doesnt-freeze)).
 
-- <a id="n28"></a>N28. **Area 6 runs smoothly in the browser (S).** Added 22 December 2026, found while building N26.
-  - In Chrome on this PC, area 6 takes 40 to 55 ms a frame (about 20 frames a second); the others take 20 to 33 ms
-    or less. Holding its one floor button still brought the average from 30 to 22 ms.
-  - The browser game is the release (N27), so this comes before 1.0.0.
-  - **Done when:** area 6 is as smooth in a browser as the others, looks the same, and burns the same.
+- N28. Area 6 runs smoothly in the browser. ✅ Built 22 December 2026
+  ([notes](docs/roadmap-built.md#n28-area-6-runs-smoothly-in-the-browser)).
 
 #### B. Small improvements
 
