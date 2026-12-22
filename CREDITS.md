@@ -11,8 +11,8 @@ each page still has to be opened once by a person before the release. "Not verif
 that. The files were not compared with the originals: they are matched by name, and by the tags
 inside them where it says so.
 
-"Used" means a scene or script loads the file. The export preset packs every resource, so unused
-files ship too until N12.
+"Used" means a scene or script loads the file. Files marked as not used stay in the repo and out of the
+build (`exclude_filter` in `export_presets.cfg`; `tests/export_test.gd` checks it).
 
 ## Sounds and music
 
@@ -29,7 +29,7 @@ files ship too until N12.
 | `SFX/short wind sound.wav` (not used) | Short wind sound | remaxim | [OpenGameArt](https://opengameart.org/content/short-wind-sound) | CC0 (listing) | none known |
 | `SFX/fall.wav` (not used) | unknown | unknown | unknown | **not verified** | unknown |
 
-Copies: `SFX/zipclick.flac` and `Art/zipclick.flac` hold the same audio as `zipclick.wav`, and
+Copies: `SFX/zipclick.flac` holds the same audio as `zipclick.wav`, and
 `TailWhip.flac` the same as `TailWhip.wav`. `Wind.m4a` and `Wind2.m4a` go with the two `.wav` files
 of the same names. None of these is used.
 
@@ -102,6 +102,6 @@ the cards.
 - **`sfx_dash.wav`:** is it "Jump Sound Effect (Yo Frankie!)"? Jumping plays no sound, but the
   credit was there, and the file carries the same "Processed by SoX" tag as the other Yo Frankie!
   sound. The credit stays because of that.
-- **`fall.wav`:** where is it from? Nothing uses it: if nobody knows, delete it (N12).
+- **`fall.wav`:** where is it from? Nothing uses it, and it stays out of the build.
 - **The art listed under "Made for this game":** is all of it Ikkisoad's own? Which font is
   `title.png` lettered in, and may it be used in a logo?
