@@ -119,7 +119,7 @@ areas (N2), timing (N3), the pause menu (N4), the light (N7), the settings (N14)
 the look and the liquid fog (N18), the screens and bars (N13), the main character's animations (N22) and that a jump, a dash and a run stay as
 long, hanging on walls and returning to a checkpoint (N19), the languages (N16), what the build ships (N12: a file nothing loads
 goes in `exclude_filter`, in `export_presets.cfg`), and the game itself (N8): the levers and the way to the
-void, floor buttons with one thing on them (two wait for N6), moving platforms, power-ups, spiders and
+void, floor buttons with one thing on them or two (N6), moving platforms, power-ups, spiders and
 boxes, and a run from the menu to the ending and New Game+, without the platforming in between. While the
 editor has the project open, run them on a copy: `WIMI_TEST_COPY=1` before the command (made in `build/`).
 

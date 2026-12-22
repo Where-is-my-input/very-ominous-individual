@@ -3,7 +3,9 @@ extends Node2D
 
 @export var state = false
 var defaultState = state
+# Down while at least one thing is on it: the player, a box or a spider.
 var isPressed := false
+var thingsOn := 0
 @onready var lights = $lights
 @onready var picture = $Picture
 @onready var threads = $Threads
@@ -11,13 +13,20 @@ var isPressed := false
 
 func _on_area_2d_body_entered(body):
 	if body.is_in_group("switch"):
-		switch()
-		switchPlatforms()
+		count(1)
 
 func _on_area_2d_body_exited(body):
 	if body.is_in_group("switch"):
-		switch()
-		switchPlatforms()
+		count(-1)
+
+# Switches as the first arrives and as the last leaves, not for those in between.
+func count(change: int) -> void:
+	thingsOn += change
+	# An area being freed takes these out first, then tells of all that was on it.
+	if isPressed == (thingsOn > 0) || !platforms.is_inside_tree():
+		return
+	switch()
+	switchPlatforms()
 
 func switch():
 	isPressed = !isPressed
