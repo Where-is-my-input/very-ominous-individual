@@ -15,7 +15,9 @@ func after_each() -> void:
 
 
 func test_sees_the_running_game() -> void:
-	check(tree.current_scene != null and tree.current_scene.name == &"Game", "the game's scene is running")
+	# By its file: beside an autoload called Game, the scene is renamed.
+	check(tree.current_scene != null and tree.current_scene.scene_file_path == "res://addons/wimi_test/tests/_in_game/game.tscn",
+			"the game's scene is running")
 
 
 func test_leaves_things_behind() -> void:
