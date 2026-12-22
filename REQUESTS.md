@@ -9,3 +9,4 @@ its link in the roadmap item, and the file.
 Don't edit this file while it has changes not committed: the dashboard may be
 writing it.
 
+- **Sent 21 December 2026:** Rework the whole visuals
