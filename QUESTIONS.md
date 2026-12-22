@@ -12,7 +12,6 @@ taken in. So save, then say so.
 - [N17](ROADMAP.md#n17) (the small full release you chose). Two choices:
   - Where: itch.io, Steam, or both?
   - Free or paid? A paid one needs every asset licence checked for it (N11).
-- [Roadmap](ROADMAP.md) (is the ranking right?). Reorder, drop or add items.
 
 **Tier A**
 - [N6](ROADMAP.md#n6) (buttons flip once per body). Is any puzzle meant to use that, or is it a

@@ -19,10 +19,9 @@ order: each leaves a one-line stub here that links to them.
 Size: **S** is up to a day, **M** a few days, **L** a week or more.
 
 ### Waiting on you
-The questions for you are in [QUESTIONS.md](QUESTIONS.md). Answer there. **The ranking below is a
-first draft: nothing is started until you've ranked it.**
+The questions for you are in [QUESTIONS.md](QUESTIONS.md). Answer there.
 
-### Work queue (drafted 21 December 2026, not yet ranked by you)
+### Work queue (order approved 21 December 2026)
 Work goes **top to bottom, one task at a time**. Claude's agents and Codex's tasks count
 together. An item that touches the same systems as one in flight, or builds on one, waits for it.
 Fixes and improvements come first; new features come last.
@@ -46,7 +45,7 @@ change raises the last. Docs-only and test-only changes don't bump.
 The queue at a glance, in its order.
 
 **Tier A**
-- N1 (M) - the whole game is playable on a controller
+- N1 (M) - the whole game is playable on a controller (being built: Claude)
 - N2 (S) - walking between areas stops filling the log with physics errors
 - N3 (M) - the same cooldowns and light damage on every monitor
 - N4 (S) - a pause menu, so a run can be left
