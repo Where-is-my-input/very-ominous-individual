@@ -57,7 +57,7 @@ The queue at a glance, in its order.
 - N22 (M) - the main character redrawn and animated (built on branch `n22`, waiting on your answer in QUESTIONS.md)
 
 **Tier D**
-- N16 (M) - the game in more than one language (after N13)
+- N16 (M) - the game in more than one language (being built: Claude)
 
 **Tier E**
 - N17 (M) - a release build, checked and ready to upload (last, after everything above)
@@ -263,6 +263,10 @@ run, and R no longer does it); N18 has its look, its style and who makes it.
   the goal ("Small full release").
   - **Your answer (21 December 2026):** which languages: "the most important ones based on steam". Take
     them from Steam's own language figures when the item starts, and check the font has their letters.
+  - Steam's figures for November 2026 ([survey](https://store.steampowered.com/hwsurvey/)), all above 1%: English
+    39.5, Simplified Chinese 21.9, Russian 10.2, Spanish 4.7, Brazilian Portuguese 4.3, German 2.9, French 2.4,
+    Japanese 2.3, Polish 1.8, Korean 1.3, Turkish 1.3, Traditional Chinese 1.3. These 12 are picked: 94% of
+    Steam's users.
   - N13 already puts the text through `tr()`.
   - **Done when:** every text shows in each language you pick, chosen in the settings (N14).
 
