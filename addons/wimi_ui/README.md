@@ -62,7 +62,8 @@ A held stick steps a row once per push; held keys repeat as usual (inside a
   focusable controls (`collect()`), sets every `focus_neighbor_*` to the
   nearest control that way (left / right only within a row; none = stay) and
   `focus_next / previous` in tree order (`wire_controls()`, `neighbor()`),
-  re-wires when the page changes (`wire_later()` after enable/disable), and
+  re-wires when the page changes (`wire_later()` after enable/disable; a page freed
+  in the frame it would be wired in leaves no error), and
   focuses the page when nothing is focused (`focus_first()`, `preferred`).
   LB / RB (or `previous_action` / `next_action`) walk the page, or switch
   `tabs` (TabContainer / TabBar; `tab_switched`), focusing the tab's first control.
@@ -308,6 +309,14 @@ A held stick steps a row once per push; held keys repeat as usual (inside a
   End, and Up / Down (a step, on while held) where the focus has nowhere to go
   that way. `step`, `speed`, `variation`, `top_when_shown`, `scope`;
   `overflows()`, `can_scroll(direction)`.
+- `WimiLicences` (static): the notices a released game must show, as data:
+  sections `{title, paragraphs}` for a screen to lay out. `engine(title)` is
+  Godot's licence, `components(title)` what Godot is made with, `licences()` the
+  text of each licence those cite (`cited()`), all read from the engine, and
+  `section(title, text)` a text of the game's (a plugin's licence; a `.md` or
+  `.txt` must be in the export's `include_filter`). `paragraphs_of(text)` joins
+  the lines a file breaks at 80 columns and keeps lists and short lines.
+  About 90,000 characters in all: lay them out in pieces, not in one label.
 - `WimiHoldButton` (Button): `confirmed` after holding `hold_seconds`.
 - `WimiIconFactory` (static): `icon(key, color, size, stroke)` cached,
   `register(key, svg_drawing)`, `from_svg()`, `has_icon()`; built-ins close,
