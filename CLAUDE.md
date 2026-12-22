@@ -59,8 +59,8 @@ full release (saves, settings, translations), not new areas; the queue is in
 ## Tests
 
 `tests/*_test.gd`, run by `wimi_test`. So far they cover playing on a controller (N1), crossing between
-areas (N2), timing (N3), the pause menu (N4), the light (N7), the settings (N14) and what the build ships (N12: a file nothing
-loads goes in `exclude_filter`, in `export_presets.cfg`); N8 adds the rest. Run them on a copy
+areas (N2), timing (N3), the pause menu (N4), the light (N7), the settings (N14) and what the build ships
+(N12: a file nothing loads goes in `exclude_filter`, in `export_presets.cfg`); N8 adds the rest. Run them on a copy
 (`WIMI_TEST_COPY=1`, made in `build/`) until N10: the import step rewrites the `.import` files.
 
 ```

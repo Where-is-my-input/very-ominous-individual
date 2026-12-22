@@ -60,7 +60,6 @@ The queue at a glance, in its order.
 
 **Tier C**
 - N13 (M) - a UI that is easier to use and looks better (after N1, N4)
-- N14 (M) - volume and fullscreen settings that are kept (being built: Claude)
 - N18 (L) - the whole visuals reworked (after N19)
 
 **Tier D**
@@ -189,11 +188,8 @@ run, and R no longer does it); N18 has its look, its style and who makes it.
     `wimi_scene` (fades) and `wimi_input` (prompts).
   - **Done when:** you've looked at each screen and accepted it.
 
-- <a id="n14"></a>N14. **Volume and fullscreen settings that are kept (M).** Added 21 December 2026,
-  from the survey.
-  - There are no settings, and the game sets the Master volume to -15 dB every time the song
-    loops. `wimi_settings`.
-  - **Done when:** music and effects volume and fullscreen survive a restart.
+- N14. Volume and fullscreen settings that are kept. ✅ Built 22 December 2026
+  ([notes](docs/roadmap-built.md#n14-volume-and-fullscreen-settings-that-are-kept)).
 
 - <a id="n18"></a>N18. **The whole visuals reworked (L).** Added 21 December 2026, from the dashboard:
   "Rework the whole visuals".
@@ -247,6 +243,8 @@ Bugs and gaps found while building something else, not fixed on the way.
 - A spider hit or a dash takes health without telling the bar, which catches up a moment later (from
   N3).
 
+- "In Game Timer" on the main menu probably turns black on black when it is on and not selected (from N14,
+  not checked; for N13).
 - `LightWithShadow` in `light_bulb.tscn` is hidden, so it lights nothing, though it looks meant to
   cast the player's shadow (from N7; for N18).
 

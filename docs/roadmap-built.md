@@ -169,6 +169,29 @@ open in these notes are gathered in [QUESTIONS.md](../QUESTIONS.md).
 
 ## C. Bigger improvements
 
+### N14. Volume and fullscreen settings that are kept
+
+- N14. **Volume and fullscreen settings that are kept (M).** Added 21 December 2026,
+  from the survey.
+  - There are no settings, and the game sets the Master volume to -15 dB every time the song
+    loops. `wimi_settings`.
+  - **Done when:** music and effects volume and fullscreen survive a restart.
+  - ✅ **Built (22 December 2026).** A Settings screen, on the main menu and in the pause menu: music
+    volume, effects volume and fullscreen, saved at each change.
+    - 100% is how loud the game was before. The song and the effects each have their own bus, and the
+      song starting over no longer resets the volume.
+    - In a browser, fullscreen can only start right after a key or a click. If it was left on, it comes
+      back at the first one, and the screen says so.
+    - On `wimi_settings` 1.7.2 and `wimi_storage` 1.8.0, installed from the library.
+    - **Tests:** `settings_test.gd`; all 91 pass. Checked in a browser too: both volumes and the switch
+      are still there after a reload, and fullscreen is asked for only when the browser allows it.
+      Built by an Opus agent at medium effort.
+    - **Not verified:** the screen really going fullscreen (it would have covered your screen), the
+      loudness by ear, a real controller.
+    - **Try by hand:** both volumes during a run, fullscreen from both menus, then close the game and
+      open it again.
+    - **For you to decide:** whether 100% should be louder, and whether the wind counts as an effect.
+
 ## D. New features (last)
 
 ## E. Lower priority for now
