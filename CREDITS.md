@@ -64,6 +64,5 @@ flames, smoke and strokes on a hurt player are too, by `Scenes/hurt_fx.gd`. Neit
 ## Open questions
 
 - Are all the pictures just above drawn by Ikkisoad? Which font is `title.png` lettered in, and may it be used in a logo?
-- **`SFX/fall.wav`:** where is it from? Nothing uses it, and it stays out of the build.
 
 The modules in `addons/wimi_*` are Where Is My Input's own.

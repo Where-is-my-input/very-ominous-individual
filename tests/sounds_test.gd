@@ -12,7 +12,7 @@ const OWNERS := "res://SoundTracks/ominous."
 ## Files by others that were in the game, and the folders they came in.
 const GONE: Array[String] = ["zipclick", "wind.", "wind2.", "wind3.", "short wind sound", "switch_strength_stove", "qubodup", "spider chattering",
 	"tailwhip", "sfx_dash", "endless_void", "tiles_spritesheet", "art/tileset", "art/spider/", "art/gwj", "art/box.", "art/platform.", "switchleft",
-	"switchright", "dashupgrade", "jumppowerup", "icon.svg"]
+	"switchright", "dashupgrade", "jumppowerup", "icon.svg", "fall."]
 const AUTHORS: Array[String] = ["Kenney", "Redshrike", "Challener", "qubodup", "spookymodem", "dawith", "IgnasD", "TinyWorlds", "Blender Foundation",
 	"Tsorthan", "opengameart", "CC BY 3.0"]
 
