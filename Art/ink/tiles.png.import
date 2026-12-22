@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cylv42ib4c0k4"
-path="res://.godot/imported/box.png-02310badb7b69d96071081f846830b6a.ctex"
+uid="uid://c1e1fna2uspav"
+path="res://.godot/imported/tiles.png-a0154ee17842fbc5f4c7f12399031dff.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/box.png"
-dest_files=["res://.godot/imported/box.png-02310badb7b69d96071081f846830b6a.ctex"]
+source_file="res://Art/ink/tiles.png"
+dest_files=["res://.godot/imported/tiles.png-a0154ee17842fbc5f4c7f12399031dff.ctex"]
 
 [params]
 

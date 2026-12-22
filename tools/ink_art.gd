@@ -57,6 +57,7 @@ func _initialize() -> void:
 	mist()
 	lamp()
 	standingWatcher() # after the others: they stay as they are
+	tiles()
 	quit()
 
 func save(image: Image, named: String) -> void:
@@ -349,3 +350,24 @@ func grey(pages: Array[Page]) -> Image:
 			var tone := first.ink[at]
 			image.set_pixel(x, y, Color(tone, tone, tone) if pages.size() == 1 else Color(tone, pages[1].ink[at], 0.0))
 	return image
+
+# --- The tiles ---------------------------------------------------------------
+
+const Land := preload("res://Scenes/land.gd")
+const TILES := Vector2i(12, 13)
+const APART := 3 # px between two tiles
+
+## What tile_map.tscn lays the levels out with, for the editor only: the game doesn't show
+## it (ink_walls.gd draws the walls). A plain box as large as each kind of tile is: a wall,
+## a slab one can jump through, and, hollow, one that isn't solid.
+func tiles() -> void:
+	var side := int(Land.TILE)
+	var sheet := Image.create_empty(914, 936, false, Image.FORMAT_LA8)
+	for y in TILES.y:
+		for x in TILES.x:
+			var tile := Vector2i(x, y)
+			var box := Rect2i(tile * (side + APART), Vector2i(side, 40 if tile in Land.SLABS else side))
+			sheet.fill_rect(box, Color.WHITE)
+			var inside := box.grow(-2)
+			sheet.fill_rect(inside, Color(0, 0, 0, 0) if tile in Land.HOLLOWS else Color(0.16, 0.16, 0.16))
+	save(sheet, "tiles")

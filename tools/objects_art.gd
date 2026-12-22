@@ -483,38 +483,42 @@ class Pose:
 	var stride := 0.0 # px a foot goes to and fro
 	var lift := 0.0 # px its body is up
 	var lean := 0.0 # radians, nose down below 0
-	var reach := 0.0 # px its head is out in front
-	var jaw := 0.0 # 0 shut to 1 wide
-	var open := 1.0 # its eyes
+	var reach := 0.0 # px its body is out in front
+	var jaw := 0.0 # 0 hidden to 1 wide
+	var open := 1.0 # its eye
 	var glance := Vector2(-0.6, 0.1)
+	var sway := 0.0 # its hair, to and fro, -1 to 1
+	var stream := 0.0 # its hair blown back, 0 to 1
 	var bristle := 0.0 # its hair on end
+	var pool := 0.0 # its hair spread on the ground, when that is over its head
 	var curl := 0.0 # its legs drawn in, 0 to 1
 	var splay := 0.0 # or thrown out
 	var front := 0.0 # px its front legs are raised
 	var squash := 0.0
 	var isStruck := false
 
+## A head of long hair on eight legs like pen lines, with one pale eye in it.
 ## Rows: walking, running at someone, then on one row standing (3), biting (4) and
 ## struck (1), then dying.
 func spider() -> void:
 	sheet("spider", SPIDER, STEPS, 4, func(row: int, column: int) -> void:
 		var pose := Pose.new()
 		pose.phase = float(column) / STEPS
+		pose.sway = sin(pose.phase * TAU)
 		match row:
 			WALK:
 				pose.stride = 7.5
-				pose.lift = 0.9 * sin(pose.phase * TAU * 2.0)
-				pose.jaw = 0.12
-				pose.lean = 0.02 * sin(pose.phase * TAU)
+				pose.lift = 1.0 * sin(pose.phase * TAU * 2.0)
+				pose.lean = 0.03 * sin(pose.phase * TAU)
 				pose.open = 0.0 if column == 5 else 0.85
 			CHASE:
 				pose.stride = 10.0
-				pose.lift = -1.0 + 1.2 * sin(pose.phase * TAU * 2.0)
-				pose.lean = -0.16
+				pose.lift = -1.0 + 1.3 * sin(pose.phase * TAU * 2.0)
+				pose.lean = -0.14
 				pose.reach = 3.0
-				pose.jaw = 0.75 + 0.25 * sin(pose.phase * TAU * 2.0)
-				pose.open = 1.15
-				pose.bristle = 1.0
+				pose.jaw = 0.65 + 0.2 * sin(pose.phase * TAU * 2.0)
+				pose.open = 1.1
+				pose.stream = 1.0
 				pose.front = 4.0
 			REST:
 				rest(pose, column)
@@ -525,159 +529,180 @@ func spider() -> void:
 func rest(pose: Pose, column: int) -> void:
 	pose.phase = 0.0
 	if column < 3:
-		pose.lift = [0.0, 0.5, 0.2][column]
-		pose.jaw = 0.1
+		pose.sway = [-0.3, 0.1, 0.4][column]
+		pose.lift = [0.0, 0.6, 0.3][column]
 	elif column < 7:
 		var beat := column - 3
-		pose.bristle = 1.0
-		pose.jaw = [1.0, 0.0, 0.15, 0.5][beat]
-		pose.reach = [-2.0, 9.0, 7.0, 3.0][beat]
-		pose.lean = [0.2, -0.24, -0.18, -0.08][beat]
-		pose.lift = [2.0, -1.0, -1.0, 0.0][beat]
-		pose.front = [13.0, 3.0, 1.0, 0.0][beat]
+		pose.bristle = [1.0, 0.3, 0.2, 0.1][beat]
+		pose.stream = [0.0, 1.0, 0.8, 0.4][beat]
+		pose.jaw = [1.0, 0.45, 0.35, 0.5][beat]
+		pose.reach = [-3.0, 9.0, 7.0, 3.0][beat]
+		pose.lean = [0.22, -0.22, -0.16, -0.06][beat]
+		pose.lift = [3.0, -2.0, -2.0, 0.0][beat]
+		pose.front = [14.0, 3.0, 1.0, 0.0][beat]
 		pose.open = [1.2, 0.5, 0.7, 1.0][beat]
 	else:
 		struck(pose)
 
 func struck(pose: Pose) -> void:
 	pose.isStruck = true
-	pose.squash = 0.2
+	pose.squash = 0.22
 	pose.splay = 1.0
-	pose.bristle = 1.3
-	pose.jaw = 0.8
-	pose.lift = -3.0
+	pose.bristle = 1.0
+	pose.lift = -5.0
+	pose.sway = 0.0
 
-## Thrown on its back, it draws its legs in.
+## Thrown on its back, it draws its legs in, and its hair settles round it.
 func die(pose: Pose, column: int) -> void:
 	struck(pose)
 	if column == 0:
 		return
-	pose.squash = [0.0, 0.0, 0.0, 0.1, 0.02, 0.0, 0.0, 0.0][column]
+	pose.squash = [0.0, 0.0, 0.0, 0.14, 0.04, 0.0, 0.0, 0.0][column]
 	pose.lift = 0.0
-	pose.bristle = 0.4
-	pose.jaw = 0.35
+	pose.bristle = [1.0, 0.8, 0.5, 0.2, 0.0, 0.0, 0.0, 0.0][column]
+	pose.pool = [0.0, 0.0, 0.3, 0.7, 0.9, 1.0, 1.0, 1.0][column]
 	pose.splay = [1.0, 0.9, 0.7, 0.3, 0.0, 0.0, 0.0, 0.0][column]
 	pose.curl = [0.0, 0.0, 0.1, 0.2, 0.45, 0.75, 0.95, 1.0][column]
 	var turn: float = [0.0, 0.9, 2.0, 3.0, 3.24, 3.10, 3.16, 3.14][column]
 	var up: float = [0.0, -7.0, -8.0, -1.0, 0.6, 0.0, 0.0, 0.0][column]
 	page.at = Transform2D(turn, Vector2(3.0 + column * 0.5, up)) # round the middle of its body
-	page.at = page.at.translated_local(Vector2(-5.0, 1.0))
+	page.at = page.at.translated_local(Vector2(0.0, 0.5))
+
+const CROWN := Vector2(1.5, -14.0)
+const FACE := Vector2(-7.4, -1.6)
 
 func drawSpider(pose: Pose) -> void:
-	var lean := Transform2D(pose.lean, Vector2(5, -1.5 - pose.lift))
+	var lean := Transform2D(pose.lean, Vector2(-pose.reach, -4.0 - pose.lift))
 	var body := func(spot: Vector2) -> Vector2:
 		return lean * (spot * Vector2(1.0 + pose.squash, 1.0 - pose.squash))
-	# The legs of the far side, greyer.
+	# The legs of the far side, greyer. All come from under the hair.
 	for i in 4:
 		leg(pose, i, true, body)
-	if pose.bristle > 0.0:
-		bristles(pose, body)
-	# The body: a ball in stripes.
-	var ball: PackedVector2Array = []
-	for spot in oval(Vector2.ZERO, Vector2(19.6, 18.4), 14):
-		ball.append(body.call(spot))
-	ball = drawn(ball, true, 0.25)
-	page.edge(closed(ball), PEN * 1.3, PEN * 1.3)
-	page.fill(ball, PAPER)
-	page.keepTo(ball)
-	stripes(body)
-	page.keepTo([])
-	page.line(closed(ball), PEN * 1.3, PEN * 1.3, INK)
+	for tip: Vector2 in [Vector2(11.0, 16.5), Vector2(-5.0, 15.5), Vector2(19.0, 12.0)]:
+		lock(pose, body, tip, 7.0, SHADE * 0.7)
 	for i in 4:
 		leg(pose, i, false, body)
-	head(pose, body)
+	# What the hair hides: small and black, as the walls are.
+	var head: PackedVector2Array = []
+	for spot in oval(Vector2(-0.5, -1.0), Vector2(13.6, 11.8), 14):
+		head.append(body.call(spot))
+	head = drawn(head, true, 0.3)
+	page.edge(closed(head), 1.2, 1.2)
+	page.fill(head, INK)
+	page.line(closed(head), 1.0, 1.0, PAPER)
+	face(pose, body)
+	# Over it: down its back, before its face, and one astray across the eye's edge.
+	for tip: Vector2 in [Vector2(22.0, 8.5), Vector2(16.5, 15.0), Vector2(8.5, 17.0), Vector2(-19.0, 11.5), Vector2(1.5, 14.5)]:
+		lock(pose, body, tip, 7.6)
+	lock(pose, body, Vector2(-14.5, -3.5), 5.4)
+	# It never lies down whole.
+	for tuft: Vector2 in [Vector2(9.0, -8.0), Vector2(-4.5, -7.5)]:
+		var from := CROWN + Vector2(signf(tuft.x) * 1.5, 0.6)
+		var end := from + tuft * (0.55 + 0.6 * maxf(pose.bristle, pose.stream * 0.4)) + Vector2(pose.sway * 1.2, 0)
+		limb(drawn([body.call(from), body.call(from.lerp(end, 0.55) + Vector2(-tuft.x * 0.18, -1.2)), body.call(end)], false, 0.15), 2.4, 0.3, PAPER, 0.9)
 
-## Rings round a pole on its back, as on a ball, with the four pale dots it always had.
-func stripes(body: Callable) -> void:
-	var pole := Vector3(0.62, -0.48, 0.62).normalized()
-	var across := pole.cross(Vector3.UP).normalized()
-	var other := pole.cross(across)
-	for ring: Vector2 in [Vector2(0.10, 5.6), Vector2(0.62, 4.0), Vector2(1.13, 4.9), Vector2(1.70, 3.8)]:
-		var seen: PackedVector2Array = []
-		var start := 0
-		while start < 36 and (pole * cos(ring.x) + (across * cos(start * TAU / 36.0) + other * sin(start * TAU / 36.0)) * sin(ring.x)).z > -0.06:
-			start += 1
-		for i in 38: # from where it comes round the edge to where it goes
-			var turn := (start + i) * TAU / 36.0
-			var spot := pole * cos(ring.x) + (across * cos(turn) + other * sin(turn)) * sin(ring.x)
-			if spot.z > -0.06:
-				seen.append(body.call(Vector2(spot.x * 19.6, spot.y * 18.4)))
-			elif seen.size() > 1:
-				break
-			else:
-				seen.clear()
-		if seen.size() > 1:
-			page.line(drawn(seen, false, 0.15), ring.y * 0.7, ring.y * 0.7, INK, 1.45)
-	for dot: Vector2 in [Vector2(-1.0, -9.0), Vector2(-3.4, 0.0), Vector2(0.0, 8.2), Vector2(8.6, 9.4)]:
-		page.fill(drawn(oval(body.call(dot) as Vector2, Vector2(1.2, 1.3), 8), true, 0.1), PAPER)
-	# The side away from the light.
-	for i in 7:
-		var from: Vector2 = Vector2.from_angle(0.35 + i * 0.2) * Vector2(18.4, 17.4)
-		page.line(straight(body.call(from) as Vector2, body.call(from + Vector2(-4.5, -2.6)) as Vector2), FINE, 0.3, SHADE * 0.55)
+## A lock of hair from the crown, `wide` px at its widest, waving, to a point at `tip`.
+func lock(pose: Pose, body: Callable, tip: Vector2, wide: float, tone := PAPER) -> void:
+	var side := clampf(tip.x / 14.0, -1.0, 1.0)
+	var end := tip + Vector2(pose.sway * 2.0 + near(0.4), near(0.4))
+	end += Vector2(13.0, -4.0 - 0.45 * maxf(tip.y, 0.0)) * pose.stream * lerpf(0.4, 1.0, clampf((tip.x + 6.0) / 24.0, 0.0, 1.0))
+	var onEnd := CROWN + Vector2(0, 8) + Vector2.from_angle(-PI / 2.0 + side * 1.35 + near(0.1)) * 27.0
+	end = end.lerp(onEnd, pose.bristle * 0.75)
+	end = end.lerp(Vector2(tip.x * 1.35 + signf(tip.x) * 6.0, -16.0 + absf(sin(tip.x * 3.0)) * 6.0), pose.pool)
+	var root := CROWN + Vector2(side * 3.0, 0.5 * absf(side))
+	var over := root + Vector2(side * 15.0, 1.5 + 5.0 * (1.0 - absf(side)))
+	over = over.lerp(root.lerp(end, 0.5) + Vector2(0, -3.0), maxf(pose.bristle * 0.8, pose.pool))
+	var wave := 1.5 * (1.0 if sin(tip.x * 7.0) > 0.0 else -1.0) + pose.sway * 0.9
+	const PARTS := 6
+	var spine: PackedVector2Array = []
+	for i in PARTS + 1:
+		var t := float(i) / PARTS
+		var spot := root.lerp(over, t).lerp(over.lerp(end, t), t)
+		spine.append(spot + (end - root).normalized().orthogonal() * sin(t * TAU * 0.9) * wave * t)
+	var left: PackedVector2Array = []
+	var right: PackedVector2Array = []
+	for i in PARTS:
+		var t := float(i) / PARTS
+		var half := wide * 0.5 * [0.45, 0.85, 1.0, 0.95, 0.75, 0.42][i] as float
+		var across := (spine[i + 1] - spine[i]).normalized().orthogonal() * half * (1.0 - 0.25 * pose.pool * t)
+		left.append(body.call(spine[i] - across))
+		right.append(body.call(spine[i] + across))
+	left.append(body.call(end))
+	right.reverse()
+	left.append_array(right)
+	piece(drawn(left, true, 0.15), tone, PEN)
+	if tone == PAPER: # a strand in it, grey
+		var strand: PackedVector2Array = []
+		for i in range(1, PARTS):
+			strand.append(body.call(spine[i] + Vector2(0.5, 0.0)))
+		page.line(drawn(strand, false, 0.12), FINE, 0.35, SHADE * 0.75)
 
-func bristles(pose: Pose, body: Callable) -> void:
-	for i in 9:
-		var turn := -2.65 + i * 0.31
-		var from := Vector2.from_angle(turn) * Vector2(18, 17)
-		var to := from + Vector2.from_angle(turn + 0.35 + near(0.12)) * (4.0 + 5.0 * pose.bristle * (0.6 + 0.4 * absf(sin(i * 2.1))))
-		limb(drawn([body.call(from), body.call(from.lerp(to, 0.6) + Vector2(-0.4, -0.4)), body.call(to)], false, 0.15), 2.3, 0.2, PAPER, 0.8)
-
-func head(pose: Pose, body: Callable) -> void:
-	var middle: Vector2 = body.call(Vector2(-19.5, 7.5)) + Vector2(-pose.reach, 0)
-	# Two fangs, and what it bites with between them.
-	var gape := pose.jaw * 5.0
-	var mouth := middle + Vector2(-5.4, 5.0)
-	if pose.jaw > 0.3:
-		var maw := drawn([mouth + Vector2(-4.4, -3.6), mouth + Vector2(4.6, -1.0), mouth + Vector2(4.0, 3.0 + gape), mouth + Vector2(-1.6, 3.6 + gape), mouth + Vector2(-5.4, 0.6)], true, 0.15)
-		piece(maw, INK, PEN)
-	piece(drawn(oval(middle, Vector2(10.0, 9.0), 10), true, 0.22), PAPER, PEN * 1.15)
-	for i in 2:
-		var root := mouth + Vector2(-2.6 + i * 5.2, -0.6)
-		var tip := root + Vector2(-1.4 - gape * 0.5 + i * 0.6, 5.6 + gape * 0.35)
-		var fang := drawn([root + Vector2(-1.7, 0), root + Vector2(1.7, 0.4), tip + Vector2(0.5, 0), tip], true, 0.08)
-		page.edge(closed(fang), 0.6, 0.6)
-		page.fill(fang, PAPER)
-		page.line(closed(fang), FINE, FINE, INK)
+## The dark between its hair, with an eye in it, and what is under the eye.
+func face(pose: Pose, body: Callable) -> void:
+	var middle: Vector2 = body.call(FACE)
+	var hollow: PackedVector2Array = []
+	for spot in oval(FACE + Vector2(0, 0.6), Vector2(8.6, 9.6), 12):
+		hollow.append(body.call(spot))
+	page.fill(drawn(hollow, true, 0.2), INK)
+	if pose.jaw > 0.2:
+		mouth(pose, body)
 	if pose.isStruck:
-		for spot: Vector2 in [Vector2(-3.0, -1.6), Vector2(4.2, -2.6)]:
-			for side: float in [-1.0, 1.0]:
-				page.line(straight(middle + spot + Vector2(-2.3 * side, -2.3), middle + spot + Vector2(2.3 * side, 2.3), 0.1), PEN, PEN, INK)
+		for side: float in [-1.0, 1.0]:
+			page.line(straight(middle + Vector2(-3.2 * side, -3.6), middle + Vector2(3.2 * side, 2.8), 0.1), PEN * 1.5, PEN * 1.2, PAPER)
 		return
-	eye(middle + Vector2(-3.6, -0.8), 4.4, pose.open * 0.95, pose.glance)
-	eye(middle + Vector2(4.6, -3.0), 2.7, pose.open, pose.glance)
-	if pose.bristle > 0.0: # a frown
-		page.line(straight(middle + Vector2(-9.4, -6.8), middle + Vector2(1.0, -4.6), 0.1), PEN * 1.4, PEN, INK)
-	else:
-		page.fill(oval(middle + Vector2(0.8, -6.4), Vector2(1.0, 1.0), 8), INK)
+	if pose.open <= 0.15:
+		page.line(drawn([middle + Vector2(-5.2, -1.0), middle + Vector2(-2.0, 1.4), middle + Vector2(2.0, 1.4), middle + Vector2(5.2, -1.0)], false, 0.1), PEN * 1.2, PEN * 0.8, PAPER)
+		return
+	var size := Vector2(5.9, 5.9 * minf(pose.open, 1.12))
+	page.fill(drawn(oval(middle, size, 12), true, 0.12), SHADE * 0.85)
+	page.fill(drawn(oval(middle + pose.glance * 2.0, Vector2(4.1, 4.1 * minf(pose.open * 1.15, 1.1)), 12), true, 0.1), EYE)
+	page.line(closed(drawn(oval(middle, size, 12), true, 0.1)), FINE, FINE, INK)
 
-const FEET: Array[float] = [-29.0, -14.0, 11.0, 26.0]
-const HIPS: Array[float] = [-13.0, -5.0, 5.0, 12.0]
+## Wide, with teeth like needles. Shut, there is nothing to see of it.
+func mouth(pose: Pose, body: Callable) -> void:
+	var gape := pose.jaw * 7.0
+	var middle := FACE + Vector2(-0.6, 9.0)
+	var maw: PackedVector2Array = []
+	for spot: Vector2 in [Vector2(-7.4, -2.6), Vector2(0, -4.0), Vector2(7.0, -2.2), Vector2(5.4, gape * 0.7), Vector2(-0.4, gape), Vector2(-6.2, gape * 0.6)]:
+		maw.append(body.call(middle + spot))
+	piece(drawn(maw, true, 0.15), INK, PEN)
+	for i in 5:
+		var x := -5.2 + i * 2.5
+		page.line([body.call(middle + Vector2(x, -2.4)), body.call(middle + Vector2(x + near(0.4), -0.6 + gape * 0.42))], 1.5, 0.3, PAPER)
+		if i < 4:
+			page.line([body.call(middle + Vector2(x + 1.3, gape * 0.86 - 0.4)), body.call(middle + Vector2(x + 1.2, gape * 0.3))], 1.2, 0.3, PAPER)
 
-## A leg: up to a knee and down to a point.
+const FEET: Array[float] = [-33.0, -17.0, 15.0, 32.0]
+const KNEES: Array[Vector2] = [Vector2(-23.0, -17.0), Vector2(-14.5, -23.5), Vector2(14.5, -24.0), Vector2(24.0, -18.0)]
+
+## A leg: far up to a knee, over its head, and down to a point.
 func leg(pose: Pose, i: int, isFar: bool, body: Callable) -> void:
-	var hip: Vector2 = body.call(Vector2(HIPS[i] + (3.0 if isFar else 0.0), 11.5 if i in [0, 3] else 14.0))
+	var outward := -1.0 if i < 2 else 1.0
+	var hip: Vector2 = body.call(Vector2(outward * (5.0 if i in [1, 2] else 8.0), 3.0))
 	var beat := fposmod(pose.phase + (0.5 if (i % 2 == 0) != isFar else 0.0) + i * 0.06, 1.0)
-	var foot := Vector2(4.0 + FEET[i] + (4.0 if isFar else 0.0), FLOOR)
+	var foot := Vector2(FEET[i] * (0.72 if isFar else 1.0), FLOOR)
+	var start := foot.x
 	# On the ground it goes back as the body goes on; then up and ahead.
 	const DOWN_FOR := 0.6
+	var raised := 0.0
 	if beat < DOWN_FOR:
 		foot.x += lerpf(-1.0, 1.0, beat / DOWN_FOR) * pose.stride
 	else:
 		var over := (beat - DOWN_FOR) / (1.0 - DOWN_FOR)
 		foot.x += lerpf(1.0, -1.0, over) * pose.stride
-		foot.y -= sin(over * PI) * pose.stride * 0.6
+		raised = sin(over * PI) * pose.stride * 0.6
+		foot.y -= raised
 	if i == 0:
-		foot += Vector2(-pose.front * 0.7, -pose.front)
-	var outward := -1.0 if i < 2 else 1.0
-	foot += Vector2(outward * 7.0, -9.0 - 3.0 * i) * pose.splay
-	var high := 7.0 if i == 0 else 9.5 if i == 3 else 4.0
-	var knee := hip.lerp(foot, 0.48) + Vector2(outward * 3.5, -high)
+		foot += Vector2(-pose.front * 0.5, -pose.front)
+	foot += Vector2(outward * 5.0, -8.0 - 2.0 * i) * pose.splay
+	var knee := KNEES[i] * Vector2(0.72 if isFar else 1.0, 1.0)
+	knee += Vector2((foot.x - start) * 0.35 - pose.reach * 0.6, -pose.lift - raised * 0.5 + 9.0 * pose.splay - (pose.front * 0.5 if i == 0 else 0.0))
 	if pose.curl > 0.0: # in, over its belly
-		var shut := body.call(Vector2(HIPS[i] * 0.25 + (1.5 if isFar else 0.0), 25.0 - absf(HIPS[i]) * 0.1)) as Vector2
-		foot = foot.lerp(shut, pose.curl)
-		knee = knee.lerp(hip + Vector2(outward * 6.0, 7.0), pose.curl)
-	var points := drawn([hip, hip.lerp(knee, 0.55) + Vector2(0, -1.0), knee, knee.lerp(foot, 0.5) + Vector2(outward * 1.2, 0), foot], false, 0.2)
-	limb(points, 3.0, 0.9, SHADE * 0.75 if isFar else PAPER, PEN * 0.9)
+		foot = foot.lerp(Vector2(outward * (2.0 if i in [1, 2] else 5.0) + (1.5 if isFar else 0.0), 25.0), pose.curl)
+		knee = knee.lerp(Vector2(outward * (13.0 if i in [1, 2] else 19.0), 17.0), pose.curl)
+	var shin := knee.lerp(foot, 0.55) + Vector2(outward * 2.4, 0)
+	var points := drawn([hip, hip.lerp(knee, 0.55) + Vector2(outward * 0.8, -1.2), knee, shin, foot], false, 0.2)
+	limb(points, 1.9 if isFar else 2.5, 0.8, SHADE * 0.6 if isFar else PAPER, PEN * 0.8)
 
 # --- The void ----------------------------------------------------------------
 
