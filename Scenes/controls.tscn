@@ -6,7 +6,7 @@
 [ext_resource type="Script" path="res://Scenes/ink_focus.gd" id="4_focus"]
 [ext_resource type="PackedScene" path="res://Scenes/heading.tscn" id="5_heading"]
 [ext_resource type="Script" path="res://Scenes/ink_symbol.gd" id="6_symbol"]
-[ext_resource type="Script" path="res://Scenes/key_line.gd" id="7_keys"]
+[ext_resource type="Script" path="res://addons/wimi_ui/wimi_key_line.gd" id="7_keys"]
 
 [node name="controls" type="Node"]
 script = ExtResource("1_b5omt")

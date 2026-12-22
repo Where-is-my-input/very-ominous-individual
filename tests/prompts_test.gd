@@ -2,7 +2,6 @@ extends "res://tests/pad_case.gd"
 ## Prompts and the Controls screen name the buttons of the device used last,
 ## and change while they are on screen.
 
-const KeyLine := preload("res://Scenes/key_line.gd")
 
 func usePad() -> void:
 	button(JOY_BUTTON_RIGHT_STICK, true)
@@ -23,13 +22,13 @@ func test_the_controls_screen_follows_the_device() -> void:
 func checkList(expected: Array[String]) -> void:
 	var rows: Array[String] = ["%Move", "%Jump", "%Dash", "%Grab", "%Pause"]
 	for i in rows.size():
-		var line := get_tree().current_scene.get_node(rows[i]) as KeyLine
+		var line := get_tree().current_scene.get_node(rows[i]) as WimiKeyLine
 		check_eq(line.spoken(), expected[i], rows[i])
 
 func test_a_notice_follows_the_device_while_it_shows() -> void:
 	var hud := load("res://Scenes/hud.tscn").instantiate() as CanvasLayer
 	add_child(hud)
-	var notice := hud.get_node("%Line") as KeyLine
+	var notice := hud.get_node("%Line") as WimiKeyLine
 	Stats.grabTutorial.emit()
 	check(hud.get_node("notice").visible, "the notice shows")
 	check_eq(notice.spoken(), "Press / C / KeyPad 1 / Ctrl / to grab boxes or interact with levers", "keys")

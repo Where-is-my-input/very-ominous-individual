@@ -27,7 +27,7 @@ full release (saves, settings, translations), not new areas; the queue is in
   behind the page's loading bar, the rest a little a frame. `start()`: the black into the run, which stands still until it is seen.
   **A shader new to the levels goes in `Scenes/shaders.tscn`,** or a browser freezes when it is first seen; loops in it: see `void.gdshader`.
 - `prompts.gd` (autoload `Prompts`): the device used last (keyboard or pad) and the names of its
-  buttons, read from the Input Map (`list(action)`). `Scenes/key_line.gd` draws a sentence with them as keys;
+  buttons, read from the Input Map (`list(action)`). `WimiKeyLine` (`wimi_ui`) draws a sentence with them as keys;
   what shows one listens to `changed`.
 - The bindings, keyboard and pad, are in the Input Map (`project.godot`). A stick counts as a d-pad
   (`player.gd`): never a fraction of the speed. Esc and Start are `pause`; the pad's Y and Back are free.

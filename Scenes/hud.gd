@@ -2,12 +2,11 @@ extends CanvasLayer
 ## Over a run: the timer, and what the player just learned.
 
 const InkSymbol := preload("res://Scenes/ink_symbol.gd")
-const KeyLine := preload("res://Scenes/key_line.gd")
 
 @onready var timer: Label = $timer
 @onready var notice: Control = $notice
 @onready var symbol: InkSymbol = %Symbol
-@onready var line: KeyLine = %Line
+@onready var line: WimiKeyLine = %Line
 @onready var tmr_notice: Timer = $tmrNotice
 
 ## What a notice says: a sentence, and the action whose buttons stand in it, if any.
@@ -49,7 +48,7 @@ func showNotice() -> void:
 	if notices.is_empty():
 		return
 	var now := notices[0]
-	line.say(tr(now.sentence), Prompts.list(now.action) if now.action != &"" else PackedStringArray())
+	line.say(tr(now.sentence).replace("%s", "{keys}"), {"keys": Prompts.list(now.action) if now.action != &"" else PackedStringArray()})
 	# As small as what it says now.
 	notice.reset_size()
 

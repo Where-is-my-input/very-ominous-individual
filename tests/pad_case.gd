@@ -26,16 +26,10 @@ func after_each() -> void:
 	Prompts.padId = -1
 
 func send(event: InputEvent) -> void:
-	Input.parse_input_event(event)
-	Input.flush_buffered_events()
+	WimiTestInput.send(event)
 
 func button(index: JoyButton, pressed: bool, device: int = PAD) -> void:
-	var event := InputEventJoypadButton.new()
-	event.device = device
-	event.button_index = index
-	event.pressed = pressed
-	event.pressure = 1.0 if pressed else 0.0
-	send(event)
+	WimiTestInput.pad_button(index, pressed, device)
 
 ## Pressed and let go of, with frames between as a thumb needs.
 func tap(index: JoyButton, device: int = PAD) -> void:
@@ -45,11 +39,7 @@ func tap(index: JoyButton, device: int = PAD) -> void:
 	await settle()
 
 func push(axis: JoyAxis, value: float, device: int = PAD) -> void:
-	var event := InputEventJoypadMotion.new()
-	event.device = device
-	event.axis = axis
-	event.axis_value = value
-	send(event)
+	WimiTestInput.pad_axis(axis, value, device)
 
 ## The left stick: one event per axis, as a pad sends them.
 func stick(x: float, y: float) -> void:
@@ -57,11 +47,7 @@ func stick(x: float, y: float) -> void:
 	push(JOY_AXIS_LEFT_Y, y)
 
 func key(code: Key, pressed: bool) -> void:
-	var event := InputEventKey.new()
-	event.keycode = code
-	event.physical_keycode = code
-	event.pressed = pressed
-	send(event)
+	WimiTestInput.key(code, pressed)
 
 func tapKey(code: Key) -> void:
 	key(code, true)
