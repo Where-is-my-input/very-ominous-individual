@@ -44,11 +44,11 @@ full release (saves, settings, translations), not new areas; the queue is in
   line: either one, undone, lets a wall hold the player up in the air (`tests/walls_test.gd`).
 - `Scenes/light_meter.gd`: how bright a spot is, worked out from the lamps and what gives shade; nothing
   is drawn or read back. It finds them by group: `lamps` (the light in `light_bulb.tscn`), `shades`
-  (`LightOccluder2D`s) and `walls` (tile maps). Something new that shines or gives shade joins its group.
+  (`LightOccluder2D`s) and `walls` (the `TileMapLayer`s). Something new that shines or gives shade joins its group.
   The darkness (`AMBIENT`) and the player's sprite (`SKIN`) are constants there: change them with the
   world's DirectionalLight2D and `Art/Player.png`.
 - `Scenes/look.tscn` + `look.gd` (in `world_1.tscn` only, N18, on trial): the hand-drawn look. It draws the
-  walls over the tile map, whose own tiles are invisible there (`layer_0/modulate`) but still collide and
+  walls over the tile map, whose own tiles are invisible there (its `modulate`) but still collide and
   give shade, and lamps over the lamps. `backdrop.gdshader` is all that is behind the level, the liquid fog
   included: nothing of the look is in front of the player. `fog_field.gd` is the fog's memory, a grid worked
   out in the physics tick. Tunables: the exports of `look.gd`, the constants of `fog_field.gd`, the `tones`
@@ -56,7 +56,7 @@ full release (saves, settings, translations), not new areas; the queue is in
   `--import`.
 - `Scenes/main_menu.tscn` is the main scene; `controls.gd` (root) is the Controls screen's script.
 - `Scenes/debug_room.tscn`: a test room, not reachable from the menu.
-- No `config/version` yet.
+- `config/version` in `project.godot`: when it goes up is in ROADMAP.md.
 
 ## Running Godot
 
@@ -64,8 +64,7 @@ full release (saves, settings, translations), not new areas; the queue is in
   `G:\SteamLibrary\steamapps\common\Godot Engine\godot.windows.opt.tools.64.exe`.
   From Git Bash, use `"/g/SteamLibrary/steamapps/common/Godot Engine/godot.windows.opt.tools.64.exe"`.
 - **Run Godot from bash only**, with `--log-file <path under build/>` and a timeout.
-- The project is still marked 4.4. It imports and runs on 4.8, which rewrites the `.import` files
-  (N10): don't commit those rewrites with other work.
+- Opening or importing the project changes no file: if `git status` shows one after it, find out why.
 - Never kill Godot processes you didn't start. Check visual work with a windowed screenshot.
 
 ## Tests
@@ -75,13 +74,13 @@ areas (N2), timing (N3), the pause menu (N4), the light (N7), the settings (N14)
 the liquid fog (N18), hanging on walls and returning to a checkpoint (N19), what the build ships (N12: a file nothing loads
 goes in `exclude_filter`, in `export_presets.cfg`), and the game itself (N8): the levers and the way to the
 void, floor buttons with one thing on them (two wait for N6), moving platforms, power-ups, spiders and
-boxes, and a run from the menu to the ending and New Game+, without the platforming in between. Run them on a copy
-(`WIMI_TEST_COPY=1`, made in `build/`) until N10: the import step rewrites the `.import` files.
+boxes, and a run from the menu to the ending and New Game+, without the platforming in between. While the
+editor has the project open, run them on a copy: `WIMI_TEST_COPY=1` before the command (made in `build/`).
 
 ```
-WIMI_TEST_COPY=1 bash addons/wimi_test/run_tests.sh  # import + compile check + every suite
-WIMI_TEST_COPY=1 bash addons/wimi_test/run_tests.sh --test=<name>  # one suite
-WIMI_TEST_COPY=1 bash addons/wimi_test/run_tests.sh --test=res://tests  # only the game's own (about 1 min; all: 2-4 min)
+bash addons/wimi_test/run_tests.sh  # import + compile check + every suite
+bash addons/wimi_test/run_tests.sh --test=<name>  # one suite
+bash addons/wimi_test/run_tests.sh --test=res://tests  # only the game's own (about 1 min; all: 2-4 min)
 ```
 
 `tests/pad_case.gd` is the base with the simulated pad and keys.
@@ -90,7 +89,7 @@ helpers to load areas, put the player somewhere, pull a lever, pick up a power-u
 with its `soon()` (ticks), not `wait_until()` (this PC's clock).
 
 After changing a lamp, what gives shade, the player's sprite or `light_meter.gd`, check that the light that
-burns is the light on screen, everywhere. It draws, so it needs a window (1 min; on a copy, imported).
+burns is the light on screen, everywhere. It draws, so it needs a window (1 min; imported first).
 `--area=4` does one area, `--out=<dir>` saves the pictures; `--profile` keeps it off the player's settings:
 
 ```
