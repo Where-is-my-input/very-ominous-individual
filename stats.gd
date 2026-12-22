@@ -42,7 +42,7 @@ var msec: int = 0
 
 func _process(delta):
 	time += delta
-	msec = fmod(time, 1) * 100
+	msec = int(fmod(time, 1) * 1000)
 	seconds = fmod(time, 60)
 	minutes = fmod(time, 3600) / 60
-	hours = floor(time / 60 / 60 / 60)
+	hours = int(time / 3600)
