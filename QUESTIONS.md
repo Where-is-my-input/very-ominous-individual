@@ -23,4 +23,4 @@ taken in. So save, then say so.
   - Is `SFX/sfx_dash.wav` the "Jump Sound Effect (Yo Frankie!)" you credited?
   - Did you make all of these yourself: the player, the ending drawing, the title, the void, the
     buttons, the light and the power-up symbols? Which font is the title lettered in?
-  - Where is `SFX/fall.wav` from? Nothing uses it, so N12 deletes it unless you want it.
+  - Where is `SFX/fall.wav` from? Nothing uses it: it stays in the repo and out of the build.

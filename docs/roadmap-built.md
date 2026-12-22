@@ -146,6 +146,27 @@ open in these notes are gathered in [QUESTIONS.md](../QUESTIONS.md).
 
 ## B. Small improvements
 
+### N12. Leftover files out of the repo and the build
+
+- N12. **Leftover files out of the repo and the build (S).** Added 21 December 2026,
+  from the survey.
+  - Editor leftovers (`Scenes/*.tmp`), sounds kept in two or three formats, unused files
+    (`fall.wav`, `sfx.gd`, `sfxHandler.gd`), and `.psd` sources exported with "all resources".
+  - **Done when:** the build holds only what the game loads; the sources stay in the repo.
+  - ✅ **Built (22 December 2026).** The build holds only what the game loads. The Web preset leaves out
+    the tests, the modules' tests, the sources (`.psd`, `.flac`, `.m4a`), the debug room and the files
+    nothing uses.
+    - Deleted: seven editor leftovers (old autosaves of scenes that are still here), `sfx.gd`,
+      `sfxHandler.gd` and `Art/zipclick.flac`, the same file as `SFX/zipclick.flac`.
+    - Kept in the repo, out of the build: every source, `fall.wav`, `short wind sound.wav`, `icon.svg`,
+      the first `player.png` and the coloured tile sheet.
+    - **The numbers:** the exported pack goes from 64.1 to 62.6 MB. The music is 59 MB of that (a Loose
+      end, for N17).
+    - **Tests:** `export_test.gd` fails when the build would ship a file nothing loads, or leave out one
+      the game needs (it fails with the old settings). All 82 pass, and a real exported pack was read
+      back. It uses `wimi_release`, installed from the library. Built by Opus 5.6 in the main session.
+    - **Not verified:** the exported game was not played in a browser.
+
 ## C. Bigger improvements
 
 ## D. New features (last)

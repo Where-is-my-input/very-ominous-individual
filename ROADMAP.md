@@ -57,7 +57,6 @@ The queue at a glance, in its order.
 - N9 (S) - clearer effects when the player is getting hurt
 - N10 (S) - the project moves to Godot 4.8
 - N11 (S) - credits and licences in a file (built; the licences need you to open their pages)
-- N12 (S) - leftover files out of the repo and the build (being built: Claude)
 
 **Tier C**
 - N13 (M) - a UI that is easier to use and looks better (after N1, N4)
@@ -174,11 +173,8 @@ run, and R no longer does it); N18 has its look, its style and who makes it.
       QUESTIONS.md.
     - **Tests:** the screens suite passes. Built by an Opus agent at medium effort.
 
-- <a id="n12"></a>N12. **Leftover files out of the repo and the build (S).** Added 21 December 2026,
-  from the survey.
-  - Editor leftovers (`Scenes/*.tmp`), sounds kept in two or three formats, unused files
-    (`fall.wav`, `sfx.gd`, `sfxHandler.gd`), and `.psd` sources exported with "all resources".
-  - **Done when:** the build holds only what the game loads; the sources stay in the repo.
+- N12. Leftover files out of the repo and the build. ✅ Built 22 December 2026
+  ([notes](docs/roadmap-built.md#n12-leftover-files-out-of-the-repo-and-the-build)).
 
 #### C. Bigger improvements
 
@@ -245,8 +241,8 @@ run, and R no longer does it); N18 has its look, its style and who makes it.
 ### Loose ends
 Bugs and gaps found while building something else, not fixed on the way.
 - The movement row on the Controls screen says WASD on every keyboard layout (from N1).
-- `tests/` and the modules' own tests would ship in the Web build, which exports everything (from N1;
-  for N12 or N17).
+- The music is an uncompressed WAV: 59 MB of the 63 MB build, which a browser has to download before
+  playing (from N12; for N17).
 
 - A spider hit or a dash takes health without telling the bar, which catches up a moment later (from
   N3).
