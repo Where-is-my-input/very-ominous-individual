@@ -48,9 +48,8 @@ The queue at a glance, in its order.
 **Tier A**
 - N6 (S) - a second thing on a button doesn't undo it (waiting on your answer in QUESTIONS.md)
 
-- N19 (S) - no hanging on walls, and no returning to a checkpoint that isn't there (being built: Claude)
 
-- N20 (S) - Return to checkpoint in every run, and only in the pause menu (after N19)
+- N20 (S) - Return to checkpoint in every run, and only in the pause menu (after N19) (being built: Claude)
 
 **Tier B**
 - N8 (M) - automated tests
@@ -117,13 +116,8 @@ run, and R no longer does it); N18 has its look, its style and who makes it.
 - N7. Light detection costs less per frame. ✅ Built 21 December 2026
   ([notes](docs/roadmap-built.md#n7-light-detection-costs-less-per-frame)).
 
-- <a id="n19"></a>N19. **No hanging on walls, and no returning to a checkpoint that isn't there (S).** Added 21
-  December 2026, from two Loose ends of N2.
-  - Jumping while pushing against a wall can leave the player hanging in the air, even after letting go:
-    seen in area 1 near (3846, 146).
-  - Dying, or returning to a checkpoint, moves the player but loads no area and sets no camera limits. If
-    the checkpoint's area was freed, the player may drop into nothing. Read in the code, not reproduced.
-  - **Done when:** both are reproduced in a test, and fixed.
+- N19. No hanging on walls, and no returning to a checkpoint that isn't there. ✅ Built 22 December 2026
+  ([notes](docs/roadmap-built.md#n19-no-hanging-on-walls-and-no-returning-to-a-checkpoint-that-isnt-there)).
 
 - <a id="n20"></a>N20. **Return to checkpoint in every run, and only in the pause menu (S).** Added 21
   December 2026, from your answers to N4: also in the first run, "Yes"; the R key, "only on the pause

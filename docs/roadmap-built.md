@@ -144,6 +144,33 @@ open in these notes are gathered in [QUESTIONS.md](../QUESTIONS.md).
     - **Not verified:** a full run on foot, weaker graphics cards, browsers other than Chrome.
     - **Try by hand:** stand at the edge of a light, behind a box and under a moving platform.
 
+### N19. No hanging on walls, and no returning to a checkpoint that isn't there
+
+- N19. **No hanging on walls, and no returning to a checkpoint that isn't there (S).** Added 21
+  December 2026, from two Loose ends of N2.
+  - Jumping while pushing against a wall can leave the player hanging in the air, even after letting go:
+    seen in area 1 near (3846, 146).
+  - Dying, or returning to a checkpoint, moves the player but loads no area and sets no camera limits. If
+    the checkpoint's area was freed, the player may drop into nothing. Read in the code, not reproduced.
+  - **Done when:** both are reproduced in a test, and fixed.
+  - ✅ **Built (22 December 2026).** A wall no longer holds the player up, and the checkpoint's area is
+    always there on coming back.
+    - **The hang had two causes.** Pushing against a wall as the floor under you went (a platform, or a
+      dash into a gap) counted the wall as a floor: you sank slowly with every jump back. And in the
+      shaft between areas 1 and 6, one stands a pixel out of line, enough to stand on.
+    - The sighting at (3846, 146) was a false alarm: the tool that saw it looked at the same moment of
+      each jump.
+    - **Coming back to a freed area** dropped the player for ever, never dying. A checkpoint now remembers
+      its area and the areas loaded around it, and coming back restores them and the camera.
+    - What you'll notice: areas entered since the checkpoint start over (boxes, buttons, spiders; levers
+      and power-ups are kept), and a fall, knockback or dash no longer goes on after coming back.
+      Clinging to a wall gives no jumps back.
+    - **The numbers:** 1,817 wall faces in all 8 areas tried in 51,554 runs: nobody stays in the air.
+    - **Tests:** `walls_test.gd` and `checkpoint_test.gd` (all 23 checkpoints and the start; most fail on
+      the old code). All 108 pass. Built by an Opus agent at high effort.
+    - **Not verified:** a run on foot, a browser, how the camera looks gliding back from far away.
+    - **Try by hand:** in area 7, dash down and left into the gap in the floor; die far from a checkpoint.
+
 ## B. Small improvements
 
 ### N12. Leftover files out of the repo and the build
